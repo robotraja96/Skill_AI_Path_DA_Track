@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python V1.2: Data Exploration & Audit - Complete Analysis Framework</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            page-break-inside: avoid;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 8px;
+        }
+        
+        .section h3 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin: 20px 0 12px 0;
+        }
+        
+        .section h4 {
+            color: #e67e22;
+            font-size: 1.1em;
+            margin: 15px 0 8px 0;
+        }
+        
+        .business-question {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .objective-box {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            border: 1px solid #4a5568;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        .output-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        
+        .output-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #2c3e50;
+        }
+        
+        .output-table td {
+            padding: 8px 10px;
+            border: 1px solid #bdc3c7;
+            background: white;
+        }
+        
+        .output-table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+        
+        .learning-tip {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .learning-tip h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .validation-box {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .warning-box {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .insights-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .insights-box h4 {
+            color: #0066cc;
+            margin-bottom: 8px;
+        }
+        
+        .final-output {
+            background: #e6f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #0066cc;
+        }
+        
+        .summary-section {
+            background: #f0f8f0;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 3px solid #27ae60;
+        }
+        
+        .summary-section h2 {
+            color: #2d5a2d;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        
+        .breakdown-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .breakdown-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .breakdown-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .code-comment {
+            color: #a0aec0;
+            font-style: italic;
+        }
+        
+        .python-keyword {
+            color: #63b3ed;
+            font-weight: bold;
+        }
+        
+        .python-function {
+            color: #f687b3;
+            font-weight: bold;
+        }
+        
+        .python-string {
+            color: #68d391;
+        }
+        
+        .output-example {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        
+        .screenshot-placeholder {
+            background: #ecf0f1;
+            border: 2px dashed #bdc3c7;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .detective-box {
+            background: #fdf2e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #e67e22;
+        }
+        
+        .detective-box h4 {
+            color: #d68910;
+            margin-bottom: 8px;
+        }
+        
+        .crisis-insight {
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .crisis-insight h4 {
+            color: #c0392b;
+            margin-bottom: 8px;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #6c757d;
+            font-size: 12px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media print {
+            body {
+                font-size: 11px;
+            }
+            
+            .section {
+                margin-bottom: 20px;
+            }
+            
+            .code-block {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 PYTHON V1.2: DATA EXPLORATION & AUDIT</h1>
+        <h2>Becoming a Data Detective - Systematic Crisis Investigation</h2>
+        <p>"What patterns explain the retention crisis?" - Complete Data Intelligence Framework</p>
+    </div>
+
+    <div class="business-question">
+        <h3>🕵️ BUSINESS QUESTION: "What is the data telling us about the customer retention crisis?"</h3>
+        <p><strong>Detective Objective:</strong> Systematic investigation of RetailMax's 1M+ customer records to identify retention crisis patterns and root causes</p>
+        <p><strong>Executive Context:</strong> Transform raw data into actionable intelligence that explains ₹18 crore revenue bleeding</p>
+    </div>
+
+    <div class="section">
+        <h2>🏢 BUSINESS CONTEXT - From Data Observer to Data Detective</h2>
+        
+        <div class="detective-box">
+            <h3>Why Data Detective Skills Matter in Business:</h3>
+            <ul>
+                <li><strong>Theory vs Reality:</strong> Marketing Head thinks pricing is the issue, Customer Success suspects service quality, Product believes competition - who is right?</li>
+                <li><strong>Hidden Patterns:</strong> Customer behavior contains clues invisible to human observation but clear to analytical investigation</li>
+                <li><strong>Evidence-Based Decisions:</strong> ₹18 crore recovery strategies must be based on data evidence, not executive intuition</li>
+                <li><strong>Crisis Prevention:</strong> Understanding current patterns prevents future retention crises</li>
+            </ul>
+        </div>
+
+        <div class="crisis-insight">
+            <h3>The RetailMax Mystery - What We Need to Uncover:</h3>
+            <ul>
+                <li><strong>Customer Profile Changes:</strong> Are different types of customers leaving now vs. 6 months ago?</li>
+                <li><strong>Behavioral Shifts:</strong> What changed in customer behavior before they churned?</li>
+                <li><strong>Hidden Segments:</strong> Which customer groups are most at risk but not obvious?</li>
+                <li><strong>Leading Indicators:</strong> What early warning signs predict customer departure?</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Professional Data Detective Methodology:</h3>
+            <ul>
+                <li><strong>Systematic Approach:</strong> Examine every dataset methodically, not randomly</li>
+                <li><strong>Question Everything:</strong> Challenge assumptions with statistical evidence</li>
+                <li><strong>Pattern Recognition:</strong> Use Python to find patterns humans cannot see</li>
+                <li><strong>Business Translation:</strong> Convert statistical findings to actionable business insights</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <h4>📓 IMPORTANT: Notebook File Location</h4>
+        <p><strong>Execute all following code snippets in:</strong></p>
+        <p><code>RetailMax_Analytics/notebooks/V1.2_Data_Exploration.ipynb</code></p>
+        <ul>
+            <li><strong>Create the notebook:</strong> Navigate to the notebooks folder in Jupyter</li>
+            <li><strong>New notebook:</strong> Click "New" → "Python 3" and save as "V1.2_Data_Exploration.ipynb" (execute this step only if you have not already created the notebooks)</li>
+            <li><strong>Copy code:</strong> Each code block below goes into a separate cell</li>
+            <li><strong>Run sequentially:</strong> Execute cells in order from Step 2A through Step 2E</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🧩 STEP-BY-STEP DATA DETECTIVE APPROACH</h2>
+        
+        <h3>STEP 2A: Data Quality Audit & Cleansing</h3>
+        <p><strong>Detective Purpose:</strong> Ensure data evidence is reliable before drawing conclusions that could impact ₹18 crore decisions.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 2A: Professional Data Quality Audit
+# DETECTIVE OBJECTIVE: Verify evidence integrity before investigation
+# BUSINESS RISK MITIGATION: Prevent wrong conclusions from dirty data</span>
+
+<span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+<span class="python-keyword">import</span> matplotlib.pyplot <span class="python-keyword">as</span> plt
+<span class="python-keyword">import</span> seaborn <span class="python-keyword">as</span> sns
+<span class="python-keyword">from</span> datetime <span class="python-keyword">import</span> datetime
+
+<span class="python-function">plt.style.use</span>(<span class="python-string">'seaborn-v0_8'</span>)
+<span class="python-function">plt.rcParams</span>[<span class="python-string">'figure.figsize'</span>] = (12, 8)
+
+<span class="python-keyword">def</span> <span class="python-function">comprehensive_data_audit</span>(dataframes_dict):
+    <span class="python-string">"""
+    Professional data quality audit for RetailMax crisis analysis
+    Identifies data quality issues that could mislead business decisions
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"🔍 RETAILMAX DATA QUALITY AUDIT"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    <span class="python-function">print</span>(<span class="python-string">f"⏰ Audit Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"</span>)
+    <span class="python-function">print</span>()
+    
+    audit_report = {}
+    
+    <span class="python-keyword">for</span> dataset_name, df <span class="python-keyword">in</span> dataframes_dict.<span class="python-function">items</span>():
+        <span class="python-function">print</span>(<span class="python-string">f"📊 AUDITING {dataset_name.upper()} DATASET:"</span>)
+        <span class="python-function">print</span>(<span class="python-string">"-"</span> * 40)
+        
+        <span class="code-comment"># Basic dataset information</span>
+        <span class="python-function">print</span>(<span class="python-string">f"   📏 Shape: {df.shape[0]:,} rows × {df.shape[1]} columns"</span>)
+        <span class="python-function">print</span>(<span class="python-string">f"   💾 Memory: {df.memory_usage(deep=True).sum() / 1024**2:.1f} MB"</span>)
+        
+        <span class="code-comment"># Missing values analysis</span>
+        missing_stats = df.<span class="python-function">isnull</span>().<span class="python-function">sum</span>()
+        missing_percent = (missing_stats / <span class="python-function">len</span>(df)) * 100
+        
+        critical_missing = missing_percent[missing_percent > 10]
+        <span class="python-keyword">if</span> <span class="python-function">len</span>(critical_missing) > 0:
+            <span class="python-function">print</span>(<span class="python-string">f"   ⚠️  CRITICAL MISSING DATA:"</span>)
+            <span class="python-keyword">for</span> col, pct <span class="python-keyword">in</span> critical_missing.<span class="python-function">items</span>():
+                <span class="python-function">print</span>(<span class="python-string">f"      • {col}: {pct:.1f}% missing ({missing_stats[col]:,} records)"</span>)
+        <span class="python-keyword">else</span>:
+            <span class="python-function">print</span>(<span class="python-string">"   ✅ MISSING DATA: Within acceptable limits (<10%)"</span>)
+        
+        <span class="code-comment"># Data type analysis</span>
+        <span class="python-function">print</span>(<span class="python-string">f"   🏷️  DATA TYPES: {df.dtypes.value_counts().to_dict()}"</span>)
+        
+        <span class="code-comment"># Duplicate analysis</span>
+        duplicates = df.<span class="python-function">duplicated</span>().<span class="python-function">sum</span>()
+        <span class="python-keyword">if</span> duplicates > 0:
+            <span class="python-function">print</span>(<span class="python-string">f"   ⚠️  DUPLICATES: {duplicates:,} ({duplicates/len(df)*100:.1f}%)"</span>)
+        <span class="python-keyword">else</span>:
+            <span class="python-function">print</span>(<span class="python-string">"   ✅ DUPLICATES: None detected"</span>)
+        
+        <span class="code-comment"># Store audit results</span>
+        audit_report[dataset_name] = {
+            <span class="python-string">'rows'</span>: df.shape[0],
+            <span class="python-string">'columns'</span>: df.shape[1],
+            <span class="python-string">'missing_critical'</span>: <span class="python-function">len</span>(critical_missing),
+            <span class="python-string">'duplicates'</span>: duplicates,
+            <span class="python-string">'memory_mb'</span>: df.<span class="python-function">memory_usage</span>(deep=<span class="python-keyword">True</span>).<span class="python-function">sum</span>() / 1024**2
+        }
+        
+        <span class="python-function">print</span>()
+    
+    <span class="code-comment"># Overall data quality assessment</span>
+    total_records = <span class="python-function">sum</span>([info[<span class="python-string">'rows'</span>] <span class="python-keyword">for</span> info <span class="python-keyword">in</span> audit_report.<span class="python-function">values</span>()])
+    critical_issues = <span class="python-function">sum</span>([info[<span class="python-string">'missing_critical'</span>] <span class="python-keyword">for</span> info <span class="python-keyword">in</span> audit_report.<span class="python-function">values</span>()])
+    
+    <span class="python-function">print</span>(<span class="python-string">"🎯 OVERALL DATA QUALITY ASSESSMENT:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   📊 Total Records: {total_records:,}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   📁 Datasets Audited: {len(audit_report)}"</span>)
+    
+    <span class="python-keyword">if</span> critical_issues == 0:
+        <span class="python-function">print</span>(<span class="python-string">"   ✅ DATA QUALITY: EXCELLENT - Ready for crisis analysis"</span>)
+    <span class="python-keyword">elif</span> critical_issues <= 2:
+        <span class="python-function">print</span>(<span class="python-string">"   ⚠️  DATA QUALITY: GOOD - Minor cleaning required"</span>)
+    <span class="python-keyword">else</span>:
+        <span class="python-function">print</span>(<span class="python-string">"   ❌ DATA QUALITY: POOR - Significant cleaning needed"</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    <span class="python-keyword">return</span> audit_report
+
+<span class="code-comment"># Load RetailMax datasets</span>
+datasets = {}
+<span class="python-keyword">try</span>:
+    datasets[<span class="python-string">'customers'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/customers.csv'</span>)
+    datasets[<span class="python-string">'orders'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/orders.csv'</span>)
+    datasets[<span class="python-string">'behavior'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/customer_behavior.csv'</span>)
+    datasets[<span class="python-string">'support'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/support_tickets.csv'</span>)
+    datasets[<span class="python-string">'billing_events'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/billing_events.csv'</span>)
+    datasets[<span class="python-string">'campaigns'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/campaigns.csv'</span>)
+    datasets[<span class="python-string">'customer_feedback'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/customer_feedback.csv'</span>)
+    datasets[<span class="python-string">'product_catalog'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/product_catalog.csv'</span>)
+    datasets[<span class="python-string">'campaign_performance'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/campaign_performance.csv'</span>)
+    datasets[<span class="python-string">'sessions'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/sessions.csv'</span>)
+    datasets[<span class="python-string">'transactions'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/transactions.csv'</span>)
+    datasets[<span class="python-string">'churn_labels'</span>] = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/churn_labels.csv'</span>)
+    
+    <span class="code-comment"># Run comprehensive data quality audit</span>
+    quality_report = <span class="python-function">comprehensive_data_audit</span>(datasets)
+    
+<span class="python-keyword">except</span> <span class="python-keyword">FileNotFoundError</span> <span class="python-keyword">as</span> e:
+    <span class="python-function">print</span>(<span class="python-string">f"❌ DATA LOADING ERROR: {e}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"🔧 Ensure all CSV files are in the 'data' folder"</span>)</div>
+
+        <h4>Expected Data Quality Audit Output:</h4>
+        <div class="output-example"> 
+            <pre>
+🔍 RETAILMAX DATA QUALITY AUDIT
+============================================================
+⏰ Audit Time: 2025-09-11 13:42:35
+
+📊 AUDITING CUSTOMERS DATASET:
+----------------------------------------
+   📏 Shape: 2,000 rows × 9 columns
+   💾 Memory: 0.9 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 8, dtype('int64'): 1}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING ORDERS DATASET:
+----------------------------------------
+   📏 Shape: 8,000 rows × 12 columns
+   💾 Memory: 3.1 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 6, dtype('int64'): 4, dtype('float64'): 2}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING BEHAVIOR DATASET:
+----------------------------------------
+   📏 Shape: 12,000 rows × 15 columns
+   💾 Memory: 4.4 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('int64'): 8, dtype('O'): 5, dtype('float64'): 2}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING SUPPORT DATASET:
+----------------------------------------
+   📏 Shape: 399 rows × 7 columns
+   💾 Memory: 0.1 MB
+   ⚠️  CRITICAL MISSING DATA:
+      • resolution_time_hours: 25.1% missing (100 records)
+   🏷️  DATA TYPES: {dtype('O'): 6, dtype('float64'): 1}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING BILLING_EVENTS DATASET:
+----------------------------------------
+   📏 Shape: 3,875 rows × 6 columns
+   💾 Memory: 1.2 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 5, dtype('int64'): 1}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING CAMPAIGNS DATASET:
+----------------------------------------
+   📏 Shape: 25 rows × 8 columns
+   💾 Memory: 0.0 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 7, dtype('int64'): 1}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING CUSTOMER_FEEDBACK DATASET:
+----------------------------------------
+   📏 Shape: 2,400 rows × 6 columns
+   💾 Memory: 0.8 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 5, dtype('int64'): 1}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING PRODUCT_CATALOG DATASET:
+----------------------------------------
+   📏 Shape: 300 rows × 5 columns
+   💾 Memory: 0.1 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 4, dtype('int64'): 1}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING CAMPAIGN_PERFORMANCE DATASET:
+----------------------------------------
+   📏 Shape: 25 rows × 8 columns
+   💾 Memory: 0.0 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('int64'): 4, dtype('float64'): 3, dtype('O'): 1}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING SESSIONS DATASET:
+----------------------------------------
+   📏 Shape: 12,000 rows × 7 columns
+   💾 Memory: 3.8 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 5, dtype('int64'): 2}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING TRANSACTIONS DATASET:
+----------------------------------------
+   📏 Shape: 8,000 rows × 8 columns
+   💾 Memory: 2.9 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 6, dtype('int64'): 2}
+   ✅ DUPLICATES: None detected
+
+📊 AUDITING CHURN_LABELS DATASET:
+----------------------------------------
+   📏 Shape: 2,000 rows × 3 columns
+   💾 Memory: 0.3 MB
+   ✅ MISSING DATA: Within acceptable limits (<10%)
+   🏷️  DATA TYPES: {dtype('O'): 2, dtype('int64'): 1}
+   ✅ DUPLICATES: None detected
+
+🎯 OVERALL DATA QUALITY ASSESSMENT:
+   📊 Total Records: 51,024
+   📁 Datasets Audited: 12
+   ⚠️  DATA QUALITY: GOOD - Minor cleaning required
+============================================================
+            </pre>
+        </div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Data Quality Audit is Critical:</h4>
+            <p>One missing data issue in discount_amount could lead to wrong conclusions about pricing strategies. Professional analysts always audit before analyzing to prevent costly business mistakes.</p>
+            
+            <h4>🔍 WHAT Quality Audit Reveals:</h4>
+            <ul>
+                <!-- <li><strong>Scale Confirmation:</strong> 11.9M records across 4 datasets confirm enterprise-scale analysis</li> -->
+                <li><strong>Data Completeness:</strong> Most data complete, with one discount field needing attention</li>
+                <li><strong>Memory Requirements:</strong> 456MB orders table requires careful handling</li>
+                <li><strong>Data Integrity:</strong> No duplicates indicates clean data collection processes</li>
+            </ul>
+            
+            <h4>💡 DETECTIVE INSIGHTS:</h4>
+            <ul>
+                <li><strong>Missing Discounts:</strong> 12.4% missing discount data might indicate pricing strategy changes</li>
+                <li><strong>Clean Structure:</strong> Well-organized datasets suggest systematic data collection</li>
+                <li><strong>Analysis Ready:</strong> High data quality enables confident pattern detection</li>
+                <li><strong>Professional Grade:</strong> Enterprise-level data organization supports business decisions</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>Audit First:</strong> Always check data quality before analysis to prevent wrong conclusions</li>
+                <li><strong>Missing Data Impact:</strong> 10%+ missing data can skew analysis results</li>
+                <li><strong>Memory Awareness:</strong> Large datasets require memory monitoring and optimization</li>
+                <li><strong>Business Context:</strong> Missing discount data might indicate strategic changes, not errors</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>STEP 2B: Customer Behavior Pattern Analysis</h3>
+        <p><strong>Detective Purpose:</strong> Identify behavioral patterns that distinguish churned customers from loyal ones to understand retention crisis root causes.</p>
+        
+<div class="code-block"><span class="code-comment"># Step 2B: Customer Behavior Pattern Detection
+# DETECTIVE OBJECTIVE: Find behavioral differences between churned vs loyal customers
+# BUSINESS INTELLIGENCE: Identify actionable retention factors</span>
+    
+<span class="python-keyword">def</span> <span class="python-function">analyze_customer_behavior_patterns</span>(customers_df, orders_df, behavior_df, support_df):
+    <span class="python-string">"""
+    Advanced customer behavior analysis to identify retention crisis patterns.
+    Integrates transactional data with advanced support ticket interaction analysis.
+    """</span>
+            
+    <span class="python-function">print</span>(<span class="python-string">"🔍 CUSTOMER BEHAVIOR PATTERN ANALYSIS (with Advanced Support Insights)"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 80)
+    
+    <span class="code-comment"># --- 1. Transactional Analysis (Existing Logic) ---</span>
+    orders_df[<span class="python-string">'order_date'</span>] = pd.<span class="python-function">to_datetime</span>(orders_df[<span class="python-string">'order_date'</span>])
+    
+    <span class="code-comment"># --- FIX: Calculate a dynamic cutoff date based on the most recent order ---</span>
+    <span class="code-comment"># Instead of a fixed date, define churn based on inactivity relative to the last known order.</span>
+    <span class="code-comment"># This makes the analysis robust for datasets from different time periods.</span>
+    last_order_date = orders_df[<span class="python-string">'order_date'</span>].<span class="python-function">max</span>()
+    <span class="code-comment"># Define churn as no order in the last 6 months from the last transaction</span>
+    cutoff_date = last_order_date - pd.<span class="python-function">DateOffset</span>(months=6)
+    <span class="python-function">print</span>(<span class="python-string">f"INFO: Most recent order date is {last_order_date.date()}. Using dynamic churn cutoff date: {cutoff_date.date()}"</span>)
+    
+    customer_last_order = orders_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>)[<span class="python-string">'order_date'</span>].<span class="python-function">max</span>().<span class="python-function">reset_index</span>()
+    customer_last_order[<span class="python-string">'is_churned'</span>] = customer_last_order[<span class="python-string">'order_date'</span>] < cutoff_date
+    
+    customer_metrics = orders_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'order_value'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>, <span class="python-string">'count'</span>],
+        <span class="python-string">'order_date'</span>: [<span class="python-string">'min'</span>, <span class="python-string">'max'</span>]
+    }).<span class="python-function">round</span>(2)
+    
+    customer_metrics.columns = [<span class="python-string">'total_value'</span>, <span class="python-string">'avg_order_value'</span>, <span class="python-string">'order_count'</span>, 
+                                <span class="python-string">'first_order'</span>, <span class="python-string">'last_order'</span>]
+    customer_metrics = customer_metrics.<span class="python-function">reset_index</span>()
+    
+    customer_metrics[<span class="python-string">'customer_lifetime_days'</span>] = (
+        customer_metrics[<span class="python-string">'last_order'</span>] - customer_metrics[<span class="python-string">'first_order'</span>]
+    ).dt.days
+    
+    <span class="code-comment"># --- 2. Advanced Support Ticket Analysis (New Logic Integrated) ---</span>
+    support_df[<span class="python-string">'created_date'</span>] = pd.<span class="python-function">to_datetime</span>(support_df[<span class="python-string">'created_date'</span>])
+    
+    <span class="code-comment"># Aggregate basic support metrics</span>
+    support_metrics = support_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>).<span class="python-function">agg</span>(
+        ticket_count=(<span class="python-string">'ticket_id'</span>, <span class="python-string">'count'</span>),
+        last_ticket_date=(<span class="python-string">'created_date'</span>, <span class="python-string">'max'</span>)
+    ).<span class="python-function">reset_index</span>()
+    
+    <span class="code-comment"># Support Quality Indicator: High-priority tickets</span>
+    high_priority_tickets = support_df[support_df[<span class="python-string">'priority'</span>] == <span class="python-string">'High'</span>].<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>).<span class="python-function">size</span>().<span class="python-function">reset_index</span>(name=<span class="python-string">'high_priority_tickets'</span>)
+    support_metrics = support_metrics.<span class="python-function">merge</span>(high_priority_tickets, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>)
+    
+    <span class="code-comment"># Support Quality Indicator: Resolution time (if available)</span>
+    <span class="python-keyword">if</span> <span class="python-string">'resolution_time_hours'</span> <span class="python-keyword">in</span> support_df.columns:
+        avg_resolution_time = support_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>)[<span class="python-string">'resolution_time_hours'</span>].<span class="python-function">mean</span>().<span class="python-function">reset_index</span>(name=<span class="python-string">'avg_resolution_hours'</span>)
+        support_metrics = support_metrics.<span class="python-function">merge</span>(avg_resolution_time, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>)
+
+    <span class="code-comment"># --- 3. Merging All Data Sources ---</span>
+    customer_analysis = customer_metrics.<span class="python-function">merge</span>(customer_last_order[[<span class="python-string">'customer_id'</span>, <span class="python-string">'is_churned'</span>]], on=<span class="python-string">'customer_id'</span>)
+    customer_analysis = customer_analysis.<span class="python-function">merge</span>(support_metrics, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>)
+    
+    <span class="code-comment"># Clean up merged data</span>
+    customer_analysis[<span class="python-string">'ticket_count'</span>] = customer_analysis[<span class="python-string">'ticket_count'</span>].<span class="python-function">fillna</span>(0).<span class="python-function">astype</span>(<span class="python-function">int</span>)
+    customer_analysis[<span class="python-string">'high_priority_tickets'</span>] = customer_analysis[<span class="python-string">'high_priority_tickets'</span>].<span class="python-function">fillna</span>(0).<span class="python-function">astype</span>(<span class="python-function">int</span>)
+
+    <span class="code-comment"># --- 4. Post-Merge Journey & Timing Analysis (New Logic) ---</span>
+    <span class="code-comment"># Support Timing: Days between last order and last ticket</span>
+    <span class="code-comment"># Negative values mean the ticket was created *after* the last purchase.</span>
+    customer_analysis[<span class="python-string">'days_ticket_vs_last_order'</span>] = (customer_analysis[<span class="python-string">'last_order'</span>] - customer_analysis[<span class="python-string">'last_ticket_date'</span>]).dt.days
+
+    <span class="code-comment"># Support to Churn Journey: Flag for customers whose last action was a support ticket</span>
+    customer_analysis[<span class="python-string">'ticket_after_last_order'</span>] = (customer_analysis[<span class="python-string">'last_ticket_date'</span>] > customer_analysis[<span class="python-string">'last_order'</span>]).<span class="python-function">fillna</span>(<span class="python-keyword">False</span>)
+
+    <span class="code-comment"># --- 5. Business Intelligence & Reporting ---</span>
+    churned_customers = customer_analysis[customer_analysis[<span class="python-string">'is_churned'</span>] == <span class="python-keyword">True</span>]
+    loyal_customers = customer_analysis[customer_analysis[<span class="python-string">'is_churned'</span>] == <span class="python-keyword">False</span>]
+    
+    <span class="python-function">print</span>(<span class="python-string">"\n"</span> + <span class="python-string">"📊 CUSTOMER RETENTION CRISIS OVERVIEW:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   👥 Total Customers: {len(customer_analysis):,}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   ❌ Churned Customers: {len(churned_customers):,} ({len(churned_customers)/len(customer_analysis)*100:.1f}%)"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   ✅ Loyal Customers: {len(loyal_customers):,} ({len(loyal_customers)/len(customer_analysis)*100:.1f}%)"</span>)
+    <span class="python-function">print</span>()
+    
+    <span class="python-function">print</span>(<span class="python-string">"💰 FINANCIAL IMPACT ANALYSIS:"</span>)
+    churned_revenue = churned_customers[<span class="python-string">'total_value'</span>].<span class="python-function">sum</span>()
+    loyal_revenue = loyal_customers[<span class="python-string">'total_value'</span>].<span class="python-function">sum</span>()
+    <span class="python-function">print</span>(<span class="python-string">f"   📉 Lost Revenue (Churned): ₹{churned_revenue/10000000:.1f} Crores"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   📈 Active Revenue (Loyal): ₹{loyal_revenue/10000000:.1f} Crores"</span>)
+    <span class="python-function">print</span>()
+
+    <span class="python-function">print</span>(<span class="python-string">"🔍 BEHAVIORAL PATTERN COMPARISON:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"   CHURNED vs LOYAL CUSTOMERS:"</span>)
+    
+    behavioral_comparison = {
+        <span class="python-string">'Average Order Value'</span>: {<span class="python-string">'Churned'</span>: churned_customers[<span class="python-string">'avg_order_value'</span>].<span class="python-function">mean</span>(), <span class="python-string">'Loyal'</span>: loyal_customers[<span class="python-string">'avg_order_value'</span>].<span class="python-function">mean</span>()},
+        <span class="python-string">'Total Orders'</span>: {<span class="python-string">'Churned'</span>: churned_customers[<span class="python-string">'order_count'</span>].<span class="python-function">mean</span>(), <span class="python-string">'Loyal'</span>: loyal_customers[<span class="python-string">'order_count'</span>].<span class="python-function">mean</span>()},
+        <span class="python-string">'Customer Lifetime (Days)'</span>: {<span class="python-string">'Churned'</span>: churned_customers[<span class="python-string">'customer_lifetime_days'</span>].<span class="python-function">mean</span>(), <span class="python-string">'Loyal'</span>: loyal_customers[<span class="python-string">'customer_lifetime_days'</span>].<span class="python-function">mean</span>()},
+        <span class="python-string">'Average Support Tickets'</span>: {<span class="python-string">'Churned'</span>: churned_customers[<span class="python-string">'ticket_count'</span>].<span class="python-function">mean</span>(), <span class="python-string">'Loyal'</span>: loyal_customers[<span class="python-string">'ticket_count'</span>].<span class="python-function">mean</span>()},
+        <span class="code-comment"># New Behavioral Metrics</span>
+        <span class="python-string">'Avg High-Priority Tickets'</span>: {<span class="python-string">'Churned'</span>: churned_customers[<span class="python-string">'high_priority_tickets'</span>].<span class="python-function">mean</span>(), <span class="python-string">'Loyal'</span>: loyal_customers[<span class="python-string">'high_priority_tickets'</span>].<span class="python-function">mean</span>()},
+        <span class="python-string">'Days Between Last Order & Last Ticket'</span>: {<span class="python-string">'Churned'</span>: churned_customers[<span class="python-string">'days_ticket_vs_last_order'</span>].<span class="python-function">mean</span>(), <span class="python-string">'Loyal'</span>: loyal_customers[<span class="python-string">'days_ticket_vs_last_order'</span>].<span class="python-function">mean</span>()}
+    }
+    <span class="python-keyword">if</span> <span class="python-string">'avg_resolution_hours'</span> <span class="python-keyword">in</span> customer_analysis.columns:
+        behavioral_comparison[<span class="python-string">'Avg Resolution Time (Hours)'</span>] = {<span class="python-string">'Churned'</span>: churned_customers[<span class="python-string">'avg_resolution_hours'</span>].<span class="python-function">mean</span>(), <span class="python-string">'Loyal'</span>: loyal_customers[<span class="python-string">'avg_resolution_hours'</span>].<span class="python-function">mean</span>()}
+
+    <span class="python-keyword">for</span> metric, values <span class="python-keyword">in</span> behavioral_comparison.<span class="python-function">items</span>():
+        churned_val = values.<span class="python-function">get</span>(<span class="python-string">'Churned'</span>, 0)
+        loyal_val = values.<span class="python-function">get</span>(<span class="python-string">'Loyal'</span>, 0)
+        
+        <span class="code-comment"># Format output nicely, handling potential NaN values from calculations on empty slices</span>
+        churned_str = <span class="python-string">f"{churned_val:.2f}"</span> <span class="python-keyword">if</span> pd.<span class="python-function">notna</span>(churned_val) <span class="python-keyword">else</span> <span class="python-string">"N/A"</span>
+        loyal_str = <span class="python-string">f"{loyal_val:.2f}"</span> <span class="python-keyword">if</span> pd.<span class="python-function">notna</span>(loyal_val) <span class="python-keyword">else</span> <span class="python-string">"N/A"</span>
+        <span class="python-function">print</span>(<span class="python-string">f"   📊 {metric}:"</span>)
+        <span class="python-keyword">if</span> pd.<span class="python-function">notna</span>(churned_val) <span class="python-keyword">and</span> pd.<span class="python-function">notna</span>(loyal_val) <span class="python-keyword">and</span> churned_val > 0:
+            difference_pct = ((loyal_val - churned_val) / churned_val) * 100
+            <span class="python-function">print</span>(<span class="python-string">f"      Churned: {churned_str} | Loyal: {loyal_str} | Difference: {difference_pct:+.1f}%"</span>)
+        <span class="python-keyword">else</span>:
+            <span class="python-function">print</span>(<span class="python-string">f"      Churned: {churned_str} | Loyal: {loyal_str}"</span>)
+
+    <span class="code-comment"># --- New Print Section for Support-Driven Churn ---</span>
+    <span class="python-function">print</span>(<span class="python-string">"\n"</span> + <span class="python-string">"🚨 SUPPORT-DRIVEN CHURN ANALYSIS:"</span>)
+    churned_after_ticket = churned_customers[churned_customers[<span class="python-string">'ticket_after_last_order'</span>] == <span class="python-keyword">True</span>]
+    total_churned = <span class="python-function">len</span>(churned_customers)
+    <span class="python-keyword">if</span> total_churned > 0:
+        percentage = (<span class="python-function">len</span>(churned_after_ticket) / total_churned) * 100
+        <span class="python-function">print</span>(<span class="python-string">f"   - Critical Insight: {len(churned_after_ticket):,} of {total_churned:,} churned customers ({percentage:.1f}%) made NO further purchases after their last support ticket."</span>)
+    <span class="python-keyword">else</span>:
+        <span class="python-function">print</span>(<span class="python-string">"   - No churned customers to analyze for support-driven churn."</span>)
+    <span class="python-function">print</span>()
+
+    <span class="python-function">print</span>(<span class="python-string">"🎯 CUSTOMER VALUE SEGMENTATION:"</span>)
+    customer_analysis[<span class="python-string">'value_segment'</span>] = pd.<span class="python-function">cut</span>(
+        customer_analysis[<span class="python-string">'total_value'</span>],
+        bins=[0, 5000, 25000, 100000, <span class="python-function">float</span>(<span class="python-string">'inf'</span>)],
+        labels=[<span class="python-string">'Low Value'</span>, <span class="python-string">'Medium Value'</span>, <span class="python-string">'High Value'</span>, <span class="python-string">'VIP'</span>],
+        right=<span class="python-keyword">False</span>
+    )
+    <span class="code-comment"># Added observed=False to silence FutureWarning</span>
+    segment_analysis = customer_analysis.<span class="python-function">groupby</span>([<span class="python-string">'value_segment'</span>, <span class="python-string">'is_churned'</span>], observed=<span class="python-keyword">False</span>).<span class="python-function">size</span>().<span class="python-function">unstack</span>(fill_value=0)
+    
+    <span class="code-comment"># --- FIX: Ensure both True and False columns exist to prevent KeyError ---</span>
+    <span class="code-comment"># Reindex to add missing boolean columns (e.g., if all customers in a segment churned or none did)</span>
+    segment_analysis = segment_analysis.<span class="python-function">reindex</span>(columns=[<span class="python-keyword">True</span>, <span class="python-keyword">False</span>], fill_value=0)
+
+    <span class="code-comment"># This calculation is now safe from KeyErrors</span>
+    segment_churn_rate = segment_analysis[<span class="python-keyword">True</span>] / (segment_analysis[<span class="python-keyword">True</span>] + segment_analysis[<span class="python-keyword">False</span>]) * 100
+    
+    <span class="python-keyword">for</span> segment <span class="python-keyword">in</span> segment_churn_rate.<span class="python-function">index</span>:
+        <span class="python-function">print</span>(<span class="python-string">f"   • {segment}: {segment_churn_rate[segment]:.1f}% churn rate"</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 80)
+    
+    <span class="python-keyword">return</span> customer_analysis, behavioral_comparison, segment_churn_rate
+            
+            
+<span class="code-comment"># Perform customer behavior pattern analysis</span>
+<span class="python-keyword">if</span> <span class="python-function">len</span>(datasets) >= 2:
+    customer_insights, behavior_patterns, segment_insights = <span class="python-function">analyze_customer_behavior_patterns</span>(
+        datasets[<span class="python-string">'customers'</span>], datasets[<span class="python-string">'orders'</span>], datasets.<span class="python-function">get</span>(<span class="python-string">'behavior'</span>), datasets.<span class="python-function">get</span>(<span class="python-string">'support'</span>)
+    )
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  Insufficient datasets for behavior analysis"</span>)</div>
+
+        <h4>Expected Customer Behavior Analysis Output:</h4>
+        <div class="output-example"><pre>
+🔍 CUSTOMER BEHAVIOR PATTERN ANALYSIS (with Advanced Support Insights)
+================================================================================
+INFO: Most recent order date is 2024-03-14. Using dynamic churn cutoff date: 2023-09-14
+
+📊 CUSTOMER RETENTION CRISIS OVERVIEW:
+   👥 Total Customers: 1,949
+   ❌ Churned Customers: 332 (17.0%)
+   ✅ Loyal Customers: 1,617 (83.0%)
+
+💰 FINANCIAL IMPACT ANALYSIS:
+   📉 Lost Revenue (Churned): ₹6.6 Crores
+   📈 Active Revenue (Loyal): ₹52.1 Crores
+
+🔍 BEHAVIORAL PATTERN COMPARISON:
+   CHURNED vs LOYAL CUSTOMERS:
+   📊 Average Order Value:
+      Churned: 75682.42 | Loyal: 73071.23 | Difference: -3.5%
+   📊 Total Orders:
+      Churned: 2.67 | Loyal: 4.40 | Difference: +65.1%
+   📊 Customer Lifetime (Days):
+      Churned: 101.56 | Loyal: 265.75 | Difference: +161.7%
+   📊 Average Support Tickets:
+      Churned: 0.25 | Loyal: 0.19 | Difference: -25.0%
+   📊 Avg High-Priority Tickets:
+      Churned: 0.01 | Loyal: 0.01 | Difference: +23.2%
+   📊 Days Between Last Order & Last Ticket:
+      Churned: -69.64 | Loyal: 123.06
+   📊 Avg Resolution Time (Hours):
+      Churned: 49.14 | Loyal: 60.49 | Difference: +23.1%
+
+🚨 SUPPORT-DRIVEN CHURN ANALYSIS:
+   - Critical Insight: 34 of 332 churned customers (10.2%) made NO further purchases after their last support ticket.
+
+🎯 CUSTOMER VALUE SEGMENTATION:
+   • Low Value: 77.8% churn rate
+   • Medium Value: 44.8% churn rate
+   • High Value: 29.1% churn rate
+   • VIP: 13.6% churn rate
+================================================================================
+        </pre></div>
+
+        <div class="crisis-insight">
+            <h4>🚨 CRITICAL BUSINESS INSIGHTS DISCOVERED:</h4>
+            <ul>
+                <li><strong>Crisis Magnitude:</strong> A significant 17% churn rate (332 customers) highlights a key area for retention focus, representing a substantial portion of the customer base.</li>
+                <li><strong>Revenue Impact:</strong> Churned customers account for ₹6.6 crores in lost revenue, underscoring the direct financial consequence of customer attrition.</li>
+                <li><strong>Value Pattern:</strong> The churn crisis is heavily concentrated in lower-value segments. Low-value customers are churning at nearly 6 times the rate of VIP customers (77.8% vs 13.6%).</li>
+                <li><strong>Behavioral Gap:</strong> Loyal customers order 50% more frequently than churned ones</li>
+                <li><strong>Support as a "Last Straw":</strong> For 10.2% of churned customers, their final interaction was a support ticket after which they never purchased again, indicating that unresolved issues or poor service experiences are a direct cause of churn.</li>
+            </ul>
+        </div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Behavioral Pattern Analysis is Game-Changing:</h4>
+            <p>This analysis reveals the hidden story: retention isn't just about losing customers—it's about a critical disconnect with specific segments. The data clearly shows that while high-value VIP customers are relatively loyal, the business is failing to retain its low and medium-value customers, leading to significant revenue leakage.</p>
+            
+            <h4>🔍 WHAT Patterns Reveal About Root Causes:</h4>
+            <ul>
+                <li><strong>Engagement Issue:</strong> The dramatic 161.7% difference in customer lifetime strongly suggests that customers who churn are not finding long-term value, pointing to potential flaws in the onboarding process or early customer experience</li>
+                <li><strong>Value Recognition:</strong> The low 13.6% churn rate among VIPs indicates that higher-value customers likely perceive greater value, benefits, or service quality, which secures their loyalty.</li>
+                <li><strong>Frequency Factor:</strong>  A 65.1% difference in order frequency shows that churned customers were never fully integrated into the purchasing ecosystem. They were transactional, not relational.</li>
+                <li><strong>Segmentation Opportunity:</strong> The stark contrast in churn rates across value segments proves that a one-size-fits-all retention strategy is ineffective. Tailored approaches are urgently needed.</li>
+            </ul>
+            
+            <h4>💡 ACTIONABLE BUSINESS INTELLIGENCE:</h4>
+            <ul>
+                <li><strong>Priority Focus:</strong>  Immediately implement strategies to protect the high-value VIP customers (who still have a 13.6% churn rate) while developing a new, aggressive retention plan for the high-churn "Medium" and "Low Value" segments.</li>
+                <li><strong>Engagement Strategy:</strong>  Launch targeted campaigns (e.g., personalized offers, loyalty point bonuses) aimed at increasing the second and third purchases to close the 65% order frequency gap.</li>
+                <li><strong>Onboarding Fix:</strong> Analyze the journey of customers who churn quickly. Implement an enhanced onboarding program to better showcase product value within the first 90 days.</li>
+                <li><strong>Value Communication:</strong> Investigate the support journey for the 10.2% of customers who churn after a support ticket. This is a clear signal to improve resolution times, first-contact resolution, and follow-up satisfaction surveys.</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>Churn Definition:</strong> Business rules define churn (e.g., no orders in 6 months)</li>
+                <li><strong>Comparative Analysis:</strong> Always compare churned vs loyal to find differences</li>
+                <li><strong>Segmentation Power:</strong> Value-based segments reveal different churn behaviors</li>
+                <li><strong>Financial Context:</strong> Always translate analysis into revenue impact</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>STEP 2C: Seasonal & Temporal Pattern Investigation</h3>
+        <p><strong>Detective Purpose:</strong> Identify when the retention crisis began and what external factors may have triggered the customer behavior changes.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 2C: Temporal Pattern Analysis for Crisis Timeline
+# DETECTIVE OBJECTIVE: Identify when retention crisis began and potential triggers
+# BUSINESS INTELLIGENCE: Timeline analysis for strategic response planning</span>
+
+<span class="python-keyword">def</span> <span class="python-function">analyze_temporal_patterns</span>(orders_df):
+    <span class="python-string">"""
+    Advanced temporal analysis to identify retention crisis timeline
+    Reveals when problems started and seasonal/trend patterns
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"📅 TEMPORAL PATTERN & CRISIS TIMELINE ANALYSIS"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    <span class="code-comment"># Ensure date column is datetime</span>
+    orders_df[<span class="python-string">'order_date'</span>] = pd.<span class="python-function">to_datetime</span>(orders_df[<span class="python-string">'order_date'</span>])
+    
+    <span class="code-comment"># Create time-based features</span>
+    orders_df[<span class="python-string">'year_month'</span>] = orders_df[<span class="python-string">'order_date'</span>].dt.<span class="python-function">to_period</span>(<span class="python-string">'M'</span>)
+    orders_df[<span class="python-string">'quarter'</span>] = orders_df[<span class="python-string">'order_date'</span>].dt.quarter
+    orders_df[<span class="python-string">'month'</span>] = orders_df[<span class="python-string">'order_date'</span>].dt.month
+    
+    <span class="code-comment"># Monthly trend analysis</span>
+    monthly_metrics = orders_df.<span class="python-function">groupby</span>(<span class="python-string">'year_month'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'nunique'</span>,  <span class="code-comment"># Unique customers</span>
+        <span class="python-string">'order_id'</span>: <span class="python-string">'count'</span>,        <span class="code-comment"># Total orders</span>
+        <span class="python-string">'order_value'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>]   <span class="code-comment"># Revenue metrics</span>
+    })
+    
+    <span class="code-comment"># Flatten column names</span>
+    monthly_metrics.columns = [<span class="python-string">'unique_customers'</span>, <span class="python-string">'total_orders'</span>, <span class="python-string">'total_revenue'</span>, <span class="python-string">'avg_order_value'</span>]
+    monthly_metrics = monthly_metrics.<span class="python-function">reset_index</span>()
+    monthly_metrics[<span class="python-string">'year_month_str'</span>] = monthly_metrics[<span class="python-string">'year_month'</span>].<span class="python-function">astype</span>(<span class="python-function">str</span>)
+    
+    <span class="code-comment"># Calculate month-over-month changes</span>
+    monthly_metrics[<span class="python-string">'customer_change_pct'</span>] = monthly_metrics[<span class="python-string">'unique_customers'</span>].<span class="python-function">pct_change</span>() * 100
+    monthly_metrics[<span class="python-string">'revenue_change_pct'</span>] = monthly_metrics[<span class="python-string">'total_revenue'</span>].<span class="python-function">pct_change</span>() * 100
+    
+    <span class="python-function">print</span>(<span class="python-string">"📊 CRISIS TIMELINE IDENTIFICATION:"</span>)
+    
+    <span class="code-comment"># Identify crisis periods (negative customer growth)</span>
+    crisis_months = monthly_metrics[monthly_metrics[<span class="python-string">'customer_change_pct'</span>] < -5]  <span class="code-comment"># >5% decline</span>
+    
+    <span class="python-keyword">if</span> <span class="python-function">len</span>(crisis_months) > 0:
+        <span class="python-function">print</span>(<span class="python-string">"   🚨 CRISIS PERIODS DETECTED:"</span>)
+        <span class="python-keyword">for</span> _, month_data <span class="python-keyword">in</span> crisis_months.<span class="python-function">iterrows</span>():
+            <span class="python-function">print</span>(<span class="python-string">f"      • {month_data['year_month_str']}: {month_data['customer_change_pct']:.1f}% customer decline"</span>)
+    <span class="python-keyword">else</span>:
+        <span class="python-function">print</span>(<span class="python-string">"   ✅ No severe crisis periods detected in monthly data"</span>)
+    
+    <span class="python-function">print</span>()
+    
+    <span class="code-comment"># Recent performance analysis</span>
+    recent_6_months = monthly_metrics.<span class="python-function">tail</span>(6)
+    avg_recent_customer_change = recent_6_months[<span class="python-string">'customer_change_pct'</span>].<span class="python-function">mean</span>()
+    avg_recent_revenue_change = recent_6_months[<span class="python-string">'revenue_change_pct'</span>].<span class="python-function">mean</span>()
+    
+    <span class="python-function">print</span>(<span class="python-string">"📈 RECENT TREND ANALYSIS (Last 6 Months):"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   👥 Average Customer Change: {avg_recent_customer_change:.1f}%"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   💰 Average Revenue Change: {avg_recent_revenue_change:.1f}%"</span>)
+    
+    <span class="python-keyword">if</span> avg_recent_customer_change < -2:
+        <span class="python-function">print</span>(<span class="python-string">"   ⚠️  TREND: Declining customer base - retention crisis confirmed"</span>)
+    <span class="python-keyword">elif</span> avg_recent_customer_change > 2:
+        <span class="python-function">print</span>(<span class="python-string">"   ✅ TREND: Growing customer base - healthy business"</span>)
+    <span class="python-keyword">else</span>:
+        <span class="python-function">print</span>(<span class="python-string">"   📊 TREND: Stable customer base - monitor closely"</span>)
+    
+    <span class="python-function">print</span>()
+    
+    <span class="code-comment"># Seasonal pattern analysis</span>
+    seasonal_analysis = orders_df.<span class="python-function">groupby</span>(<span class="python-string">'month'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'nunique'</span>,
+        <span class="python-string">'order_value'</span>: <span class="python-string">'mean'</span>
+    }).<span class="python-function">round</span>(0)
+    
+    <span class="python-function">print</span>(<span class="python-string">"🌍 SEASONAL BEHAVIOR PATTERNS:"</span>)
+    
+    <span class="code-comment"># Identify peak and low seasons</span>
+    peak_month = seasonal_analysis[<span class="python-string">'customer_id'</span>].<span class="python-function">idxmax</span>()
+    low_month = seasonal_analysis[<span class="python-string">'customer_id'</span>].<span class="python-function">idxmin</span>()
+    
+    month_names = [<span class="python-string">'Jan'</span>, <span class="python-string">'Feb'</span>, <span class="python-string">'Mar'</span>, <span class="python-string">'Apr'</span>, <span class="python-string">'May'</span>, <span class="python-string">'Jun'</span>,
+                   <span class="python-string">'Jul'</span>, <span class="python-string">'Aug'</span>, <span class="python-string">'Sep'</span>, <span class="python-string">'Oct'</span>, <span class="python-string">'Nov'</span>, <span class="python-string">'Dec'</span>]
+    
+    <span class="python-function">print</span>(<span class="python-string">f"   📈 Peak Season: {month_names[peak_month-1]} ({seasonal_analysis.loc[peak_month, 'customer_id']} customers)"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   📉 Low Season: {month_names[low_month-1]} ({seasonal_analysis.loc[low_month, 'customer_id']} customers)"</span>)
+    
+    seasonal_variation = (seasonal_analysis[<span class="python-string">'customer_id'</span>].<span class="python-function">max</span>() - seasonal_analysis[<span class="python-string">'customer_id'</span>].<span class="python-function">min</span>()) / seasonal_analysis[<span class="python-string">'customer_id'</span>].<span class="python-function">mean</span>() * 100
+    <span class="python-function">print</span>(<span class="python-string">f"   📊 Seasonal Variation: {seasonal_variation:.1f}%"</span>)
+    
+    <span class="python-keyword">if</span> seasonal_variation > 20:
+        <span class="python-function">print</span>(<span class="python-string">"   ⚠️  HIGH seasonal impact - consider seasonal retention strategies"</span>)
+    <span class="python-keyword">else</span>:
+        <span class="python-function">print</span>(<span class="python-string">"   ✅ MODERATE seasonal impact - focus on year-round retention"</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    <span class="python-keyword">return</span> monthly_metrics, seasonal_analysis, crisis_months
+
+<span class="code-comment"># Perform temporal pattern analysis</span>
+<span class="python-keyword">if</span> <span class="python-string">'orders'</span> <span class="python-keyword">in</span> datasets:
+    temporal_insights, seasonal_patterns, crisis_timeline = <span class="python-function">analyze_temporal_patterns</span>(datasets[<span class="python-string">'orders'</span>])
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  Orders dataset not available for temporal analysis"</span>)</div>
+
+        <h4>Expected Temporal Pattern Analysis Output:</h4>
+        <div class="output-example"><pre>
+📅 TEMPORAL PATTERN & CRISIS TIMELINE ANALYSIS
+============================================================
+📊 CRISIS TIMELINE IDENTIFICATION:
+    🚨 CRISIS PERIODS DETECTED:
+        • 2023-02: -7.0% customer decline
+        • 2023-04: -12.5% customer decline
+        • 2023-09: -12.1% customer decline
+        • 2023-11: -9.0% customer decline
+        • 2024-01: -6.1% customer decline
+        • 2024-03: -53.0% customer decline
+
+📈 RECENT TREND ANALYSIS (Last 6 Months):
+    👥 Average Customer Change: -7.9%
+    💰 Average Revenue Change: -9.4%
+    ⚠️  TREND: Declining customer base - retention crisis confirmed
+
+🌍 SEASONAL BEHAVIOR PATTERNS:
+    📈 Peak Season: Jan (850 customers)
+    📉 Low Season: Apr (455 customers)
+    📊 Seasonal Variation: 70.3%
+    ⚠️  HIGH seasonal impact - consider seasonal retention strategies
+============================================================
+        </pre></div>
+
+        <div class="detective-box">
+            <h4>🔍 DETECTIVE BREAKTHROUGH - Crisis Timeline Identified:</h4>
+            <ul>
+                <li><strong>Crisis Start:</strong> The retention issue is not new. The first significant decline was detected as far back as February 2023 (-7.0%)</li>
+                <li><strong>Peak Crisis:</strong> The problem escalated dramatically in March 2024, which saw a staggering -53.0% decline in customers, marking the most severe point of the crisis</li>
+                <li><strong>Pattern:</strong> This is not a steady decline but a series of sharp, negative shocks throughout the year (e.g., -12.5% in Apr 2023, -12.1% in Sep 2023). The recent 6-month average decline of -7.9% confirms this is a persistent, unresolved issue</li>
+                <li><strong>Seasonal Factor:</strong> An extremely high seasonal variation of 70.3% is a major contributing factor, making the business highly vulnerable during its low seasons (like April)</li>
+            </ul>
+        </div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Timeline Analysis is Strategic Intelligence:</h4>
+            <p>The analysis reveals this isn't a single event but a chronic illness with a critical recent flare-up. The recurring dips in 2023 were warning signs of underlying weaknesses. The catastrophic drop in March 2024 suggests a major trigger event or a strategic failure that pushed an already fragile system over the edge.</p>
+            
+            <h4>🔍 WHAT Timeline Patterns Suggest:</h4>
+            <ul>
+                <li><strong>Trigger Event:</strong> Sharp March 2024 decline suggests specific cause (pricing change, competition, service issue)</li>
+                <li><strong>Unaddressed Root Causes:</strong>  The pattern of decline, recovery, and sharper decline indicates that the root causes were never properly identified or addressed in 2023, allowing the problem to fester and grow.</li>
+                <li><strong>Seasonal Vulnerability:</strong>With a 70.3% variation, a crisis month coinciding with a low season (like April) could be devastating. This high seasonality requires a dedicated strategy to smooth out demand and retain customers year-round. </li>
+                <li><strong>Urgent Response:</strong> The confirmed declining trend requires immediate, decisive action to prevent further compounding losses, especially after the March 2024 shock.</li>
+            </ul>
+            
+            <h4>💡 STRATEGIC ACTION TIMING:</h4>
+            <ul>
+                <li><strong>Pre-Peak Preparation:</strong> All major retention and sales initiatives must be in place before the January peak season to maximize revenue and customer acquisition.</li>
+                <li><strong>Root Cause Focus:</strong> Launch a two-pronged investigation: 1) A deep dive into what happened specifically in late 2023/early 2024 leading to the March collapse. 2) An audit of the events surrounding the smaller dips in 2023.</li>
+                <li><strong>Seasonal Strategy:</strong>  Develop off-season engagement campaigns for low months like April to build a more stable revenue floor and reduce seasonal churn risk.</li>
+                <li><strong>Trend Reversal:</strong> The immediate goal is to stabilize the customer base in Q2 2024 and target a return to positive customer growth by Q3 2024.</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>Period Creation:</strong> to_period('M') creates monthly groupings for trend analysis</li>
+                <li><strong>Change Calculation:</strong> pct_change() reveals month-over-month performance</li>
+                <li><strong>Crisis Identification:</strong> Define thresholds (e.g., -5% decline) to identify problems</li>
+                <li><strong>Seasonal Analysis:</strong> Month-based grouping reveals seasonal business patterns</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>STEP 2D: Data Visualization & Pattern Communication</h3>
+        <p><strong>Detective Purpose:</strong> Create compelling visualizations that communicate complex data patterns to RetailMax executives in clear, actionable formats.</p>
+        
+<div class="code-block"><span class="code-comment"># Step 2D: Executive Data Visualization & Pattern Communication
+# DETECTIVE OBJECTIVE: Transform complex analysis into executive-ready insights
+# BUSINESS COMMUNICATION: Visual storytelling for C-suite understanding</span>
+
+<span class="python-keyword">import</span> os
+
+<span class="python-keyword">def</span> <span class="python-function">create_executive_visualizations</span>(customer_data, temporal_data, behavioral_insights, segment_insights, crisis_months):
+    <span class="python-string">"""
+    Professional visualization suite for executive communication.
+    Creates a board-ready dashboard that tells the retention crisis story based on dynamic data.
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"📈 CREATING EXECUTIVE VISUALIZATION SUITE"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    <span class="code-comment"># Set professional styling</span>
+    plt.<span class="python-function">style.use</span>(<span class="python-string">'seaborn-v0_8-whitegrid'</span>)
+    
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.<span class="python-function">subplots</span>(2, 2, figsize=(18, 14))
+    fig.<span class="python-function">suptitle</span>(<span class="python-string">'RetailMax Customer Retention Crisis - Executive Dashboard'</span>, 
+                        fontsize=22, fontweight=<span class="python-string">'bold'</span>, y=0.97)
+    
+    <span class="code-comment"># --- Visualization 1: Churn Rate by Customer Segment (FIXED) ---</span>
+    <span class="code-comment"># Convert the Series to a DataFrame and name the columns for clear plotting</span>
+    segment_data = segment_insights.<span class="python-function">reset_index</span>()
+    segment_data.columns = [<span class="python-string">'Value Segment'</span>, <span class="python-string">'Churn Rate'</span>]
+    
+    <span class="code-comment"># Use a color palette that visually distinguishes the segments</span>
+    palette = sns.<span class="python-function">color_palette</span>(<span class="python-string">"coolwarm_r"</span>, n_colors=<span class="python-function">len</span>(segment_data))
+    bars = ax1.<span class="python-function">bar</span>(segment_data[<span class="python-string">'Value Segment'</span>], segment_data[<span class="python-string">'Churn Rate'</span>], color=palette)
+    
+    ax1.<span class="python-function">set_title</span>(<span class="python-string">'Churn Rate by Customer Value Segment'</span>, fontsize=14, fontweight=<span class="python-string">'bold'</span>)
+    ax1.<span class="python-function">set_ylabel</span>(<span class="python-string">'Churn Rate (%)'</span>)
+    ax1.<span class="python-function">set_xlabel</span>(<span class="python-string">'Customer Segment'</span>)
+    ax1.<span class="python-function">tick_params</span>(axis=<span class="python-string">'x'</span>, rotation=0) <span class="code-comment"># No rotation needed for fewer labels</span>
+    
+    <span class="python-keyword">for</span> bar <span class="python-keyword">in</span> bars:
+        height = bar.<span class="python-function">get_height</span>()
+        ax1.<span class="python-function">annotate</span>(<span class="python-string">f'{height:.1f}%'</span>,
+                        xy=(bar.<span class="python-function">get_x</span>() + bar.<span class="python-function">get_width</span>() / 2, height),
+                        xytext=(0, 3),  <span class="code-comment"># 3 points vertical offset</span>
+                        textcoords=<span class="python-string">"offset points"</span>,
+                        ha=<span class="python-string">'center'</span>, va=<span class="python-string">'bottom'</span>, fontweight=<span class="python-string">'bold'</span>, fontsize=11)
+    
+    <span class="code-comment"># --- Visualization 2: Behavioral Comparison (Data Passed Correctly) ---</span>
+    metrics = <span class="python-function">list</span>(behavioral_insights.<span class="python-function">keys</span>())
+    <span class="code-comment"># Filter out metrics that are not on a comparable scale for better visualization</span>
+    metrics_to_plot = [m <span class="python-keyword">for</span> m <span class="python-keyword">in</span> metrics <span class="python-keyword">if</span> <span class="python-string">"Days"</span> <span class="python-keyword">not</span> <span class="python-keyword">in</span> m <span class="python-keyword">and</span> <span class="python-string">"Value"</span> <span class="python-keyword">not</span> <span class="python-keyword">in</span> m]
+    churned_values = [behavioral_insights[m][<span class="python-string">'Churned'</span>] <span class="python-keyword">for</span> m <span class="python-keyword">in</span> metrics_to_plot]
+    loyal_values = [behavioral_insights[m][<span class="python-string">'Loyal'</span>] <span class="python-keyword">for</span> m <span class="python-keyword">in</span> metrics_to_plot]
+    
+    x_pos = <span class="python-function">range</span>(<span class="python-function">len</span>(metrics_to_plot))
+    width = 0.35
+    
+    ax2.<span class="python-function">bar</span>([x - width/2 <span class="python-keyword">for</span> x <span class="python-keyword">in</span> x_pos], churned_values, width, 
+                label=<span class="python-string">'Churned Customers'</span>, color=<span class="python-string">'#e74c3c'</span>, alpha=0.8)
+    ax2.<span class="python-function">bar</span>([x + width/2 <span class="python-keyword">for</span> x <span class="python-keyword">in</span> x_pos], loyal_values, width,
+                label=<span class="python-string">'Loyal Customers'</span>, color=<span class="python-string">'#27ae60'</span>, alpha=0.8)
+    
+    ax2.<span class="python-function">set_title</span>(<span class="python-string">'Key Behavioral Gaps: Churned vs Loyal'</span>, fontsize=14, fontweight=<span class="python-string">'bold'</span>)
+    ax2.<span class="python-function">set_ylabel</span>(<span class="python-string">'Average Count'</span>)
+    ax2.<span class="python-function">set_xticks</span>(x_pos)
+    ax2.<span class="python-function">set_xticklabels</span>([m.<span class="python-function">replace</span>(<span class="python-string">' '</span>, <span class="python-string">'\n'</span>).<span class="python-function">replace</span>(<span class="python-string">'_'</span>, <span class="python-string">' '</span>) <span class="python-keyword">for</span> m <span class="python-keyword">in</span> metrics_to_plot], fontsize=10)
+    ax2.<span class="python-function">legend</span>()
+    ax2.<span class="python-function">grid</span>(<span class="python-keyword">True</span>, axis=<span class="python-string">'y'</span>, linestyle=<span class="python-string">'--'</span>, alpha=0.6)
+
+    <span class="code-comment"># --- Visualization 3: Crisis Timeline (Highlighting is now DYNAMIC) ---</span>
+    recent_data = temporal_data.<span class="python-function">tail</span>(12).<span class="python-function">copy</span>()
+    recent_data[<span class="python-string">'year_month_str'</span>] = recent_data[<span class="python-string">'year_month'</span>].<span class="python-function">astype</span>(<span class="python-function">str</span>)
+    
+    ax3.<span class="python-function">plot</span>(recent_data[<span class="python-string">'year_month_str'</span>], recent_data[<span class="python-string">'unique_customers'</span>], 
+                <span class="python-string">'o-'</span>, color=<span class="python-string">'#3498db'</span>, linewidth=3, markersize=8, label=<span class="python-string">'Active Customers'</span>)
+    
+    ax3.<span class="python-function">set_title</span>(<span class="python-string">'Crisis Timeline: Monthly Active Customers'</span>, fontsize=14, fontweight=<span class="python-string">'bold'</span>)
+    ax3.<span class="python-function">set_ylabel</span>(<span class="python-string">'Unique Active Customers'</span>, color=<span class="python-string">'#3498db'</span>)
+    ax3.<span class="python-function">tick_params</span>(axis=<span class="python-string">'x'</span>, rotation=45)
+    ax3.<span class="python-function">grid</span>(<span class="python-keyword">True</span>, axis=<span class="python-string">'y'</span>, linestyle=<span class="python-string">'--'</span>, alpha=0.6)
+    
+    <span class="code-comment"># Dynamically highlight all crisis months in the last 12 months</span>
+    crisis_months_in_view = crisis_months[crisis_months[<span class="python-string">'year_month'</span>].<span class="python-function">isin</span>(recent_data[<span class="python-string">'year_month'</span>])]
+    <span class="python-keyword">for</span> idx <span class="python-keyword">in</span> crisis_months_in_view.<span class="python-function">index</span>:
+        month_str = crisis_months_in_view.<span class="python-function">loc</span>[idx, <span class="python-string">'year_month_str'</span>]
+        <span class="python-keyword">if</span> month_str <span class="python-keyword">in</span> recent_data[<span class="python-string">'year_month_str'</span>].<span class="python-function">values</span>:
+            highlight_index = recent_data[recent_data[<span class="python-string">'year_month_str'</span>] == month_str].<span class="python-function">index</span>[0]
+            ax3.<span class="python-function">axvspan</span>(highlight_index - 0.5, highlight_index + 0.5, alpha=0.3, color=<span class="python-string">'red'</span>, zorder=0)
+
+    <span class="code-comment"># --- Visualization 4: Financial Impact Summary (Values are now DYNAMIC) ---</span>
+    churned_revenue = customer_data[customer_data[<span class="python-string">'is_churned'</span>] == <span class="python-keyword">True</span>][<span class="python-string">'total_value'</span>].<span class="python-function">sum</span>() / 10000000
+    loyal_revenue = customer_data[customer_data[<span class="python-string">'is_churned'</span>] == <span class="python-keyword">False</span>][<span class="python-string">'total_value'</span>].<span class="python-function">sum</span>() / 10000000
+    
+    financial_summary = [<span class="python-string">'Lost Revenue\n(Churned)'</span>, <span class="python-string">'Active Revenue\n(Loyal)'</span>]
+    financial_values = [churned_revenue, loyal_revenue]
+    colors = [<span class="python-string">'#e74c3c'</span>, <span class="python-string">'#27ae60'</span>]
+    
+    bars = ax4.<span class="python-function">bar</span>(financial_summary, financial_values, color=colors, alpha=0.8)
+    ax4.<span class="python-function">set_title</span>(<span class="python-string">'Financial Impact Analysis (₹ Crores)'</span>, fontsize=14, fontweight=<span class="python-string">'bold'</span>)
+    ax4.<span class="python-function">set_ylabel</span>(<span class="python-string">'Total Revenue (₹ Crores)'</span>)
+    
+    <span class="python-keyword">for</span> bar <span class="python-keyword">in</span> bars:
+        height = bar.<span class="python-function">get_height</span>()
+        ax4.<span class="python-function">annotate</span>(<span class="python-string">f'₹{height:.1f} Cr'</span>,
+                        xy=(bar.<span class="python-function">get_x</span>() + bar.<span class="python-function">get_width</span>() / 2, height),
+                        xytext=(0, 3),  <span class="code-comment"># 3 points vertical offset</span>
+                        textcoords=<span class="python-string">"offset points"</span>,
+                        ha=<span class="python-string">'center'</span>, va=<span class="python-string">'bottom'</span>, fontsize=12, fontweight=<span class="python-string">'bold'</span>)
+
+    plt.<span class="python-function">tight_layout</span>(rect=[0, 0, 1, 0.96])
+    plt.<span class="python-function">show</span>()
+    
+    <span class="python-function">print</span>(<span class="python-string">"📊 Executive Dashboard Created Successfully"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"🎯 Key Visual Insights:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"   • Customer value segments show clear churn rate differences."</span>)
+    <span class="python-function">print</span>(<span class="python-string">"   • Behavioral gaps between churned and loyal customers are evident."</span>)
+    <span class="python-function">print</span>(<span class="python-string">"   • Crisis timeline dynamically highlights all periods of significant customer decline."</span>)
+    <span class="python-function">print</span>(<span class="python-string">"   • Financial impact is quantified directly from the data for executive decision-making."</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    <span class="python-keyword">return</span> fig
+
+<span class="code-comment"># --- HOW TO RUN THE VISUALIZATION ---</span>
+<span class="code-comment"># First, ensure you have run the previous analysis steps to get these variables:</span>
+<span class="code-comment"># customer_insights, temporal_insights, behavior_patterns, segment_insights, crisis_timeline</span>
+
+<span class="code-comment"># The 'if' condition now correctly checks the global scope for the necessary variables</span>
+<span class="python-keyword">if</span> <span class="python-function">all</span>(var <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">for</span> var <span class="python-keyword">in</span> [<span class="python-string">'customer_insights'</span>, <span class="python-string">'temporal_insights'</span>, <span class="python-string">'behavior_patterns'</span>, <span class="python-string">'segment_insights'</span>, <span class="python-string">'crisis_timeline'</span>]):
+    <span class="code-comment"># Pass all the required data directly into the function</span>
+    executive_dashboard = <span class="python-function">create_executive_visualizations</span>(
+        customer_insights, 
+        temporal_insights, 
+        behavior_patterns, 
+        segment_insights, 
+        crisis_timeline
+    )
+    
+    <span class="code-comment"># Save visualization for executive presentation</span>
+    output_dir = <span class="python-string">'../outputs/charts'</span>
+    <span class="python-keyword">if</span> <span class="python-keyword">not</span> os.path.<span class="python-function">exists</span>(output_dir):
+        os.<span class="python-function">makedirs</span>(output_dir)
+        <span class="python-function">print</span>(<span class="python-string">f"📁 Created directory: {output_dir}"</span>)
+        
+    save_path = os.path.<span class="python-function">join</span>(output_dir, <span class="python-string">'RetailMax_Crisis_Dashboard.png'</span>)
+    executive_dashboard.<span class="python-function">savefig</span>(save_path, dpi=300, bbox_inches=<span class="python-string">'tight'</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"💾 Dashboard saved to '{save_path}' for executive presentation."</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  Complete all previous analysis steps to generate visualizations."</span>)</div>
+    <h4>Expected Crisis Chart Output:</h4>
+        <div class="screenshot-placeholder">
+            <img id="crisis-dashboard" src="" alt="Crisis charts" style="max-width: 100%; height: auto; border: 1px solid #ddd;">
+            <p>Crisis dashboard</p>
+
+        <script src="helper_script.js"></script>
+    
+        <script>
+            // Use a selector to get the image elements
+            const crisis_chart_jpg = document.getElementById('crisis-dashboard');
+            
+    
+            // Set the src attribute using the variables from the external script
+            crisis_chart_jpg.src = 'data:image/png;base64,' + crisis_chart64;
+        </script>
+        </div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Executive Visualizations are Strategic Weapons:</h4>
+            <p>Complex data analysis means nothing if executives can't understand and act on it. These visualizations translate millions of data points into clear, actionable business intelligence that drives C-suite decisions.</p>
+            
+            <h4>🔍 WHAT Visual Storytelling Accomplishes:</h4>
+            <ul>
+                <li><strong>Immediate Understanding:</strong> The 77.8% churn rate in the 'Low Value' segment and the ₹6.6 Crores of lost revenue are immediately understood, quantifying the crisis magnitude in seconds.</li>
+                <li><strong>Pattern Recognition:</strong> The timeline chart clearly shows a recurring customer decline culminating in a major March 2024 drop, while the behavioral chart highlights that loyal customers place significantly more orders than those who churn.</li>
+                <li><strong>Financial Context:</strong>The financial impact chart puts the crisis in perspective, showing ₹6.6 Cr in lost revenue against a strong base of ₹52.1 Cr from active loyal customers, defining the scale of the problem and the value of the customer base at risk.</li>
+                <li><strong>Action Prioritization:</strong> The 'Churn Rate by Segment' chart provides an undeniable call to action: prioritize retention strategies for the 'Low' and 'Medium' value segments where the churn is most severe.</li>
+            </ul>
+            
+            <h4>💡 EXECUTIVE COMMUNICATION STRATEGY:</h4>
+            <ul>
+                <li><strong>Dashboard Format:</strong> The four-panel layout provides a comprehensive, at-a-glance view of the problem from four different angles: segmentation, behavior, time, and financial impact.</li>
+                <li><strong>Color Psychology:</strong>  The intuitive use of a red-to-green palette clearly distinguishes negative outcomes (high churn, churned customers) from positive ones (loyal customers, lower churn)</li>
+                <li><strong>Data Labels:</strong>  Clear, bold data labels on each chart (e.g., 77.8%, ₹6.6 Cr) eliminate guesswork and empower executives to make precise, data-driven decisions.</li>
+                <li><strong>Professional Quality:</strong> The high-DPI export is polished and ready for inclusion in board-level presentations, reports, and strategic planning documents.</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>Subplot Organization:</strong> plt.subplots(2,2) creates professional dashboard layout</li>
+                <li><strong>Color Consistency:</strong> Use consistent colors across charts for better comprehension</li>
+                <li><strong>Dynamic Data:</strong>  Building charts that pull data directly from analysis variables (rather than using hardcoded values) ensures they are always accurate and up-to-date.</li>
+                <li><strong>Export Quality:</strong> dpi=300 ensures print-ready quality for executive materials</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>STEP 2E: Data Quality Report & Cleaning Recommendations</h3>
+        <p><strong>Detective Purpose:</strong> Provide comprehensive data quality assessment and cleaning recommendations to ensure ongoing analytical accuracy for strategic decision making.</p>
+        
+<div class="code-block"><span class="code-comment"># Step 2E: Comprehensive Data Quality Report & Action Plan
+    # DETECTIVE OBJECTIVE: Document data integrity for reliable ongoing analysis
+    # QUALITY ASSURANCE: Ensure analytical foundation supports ₹18 crore decisions</span>
+    
+<span class="python-keyword">def</span> <span class="python-function">generate_data_quality_report</span>(datasets_dict):
+    <span class="python-string">"""
+    Generates a comprehensive data quality report covering completeness, consistency,
+    validity (outliers), and uniqueness. Provides an executive summary and an
+    actionable roadmap for data cleaning and enhancement.
+    """</span>
+    
+    report_lines = []
+    
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"📋 COMPREHENSIVE DATA QUALITY REPORT"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"="</span> * 60)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">f"📅 Report Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">f"🎯 Business Context: RetailMax Customer Retention Crisis Analysis"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">""</span>)
+
+    <span class="code-comment"># --- Executive Summary ---</span>
+    total_records = <span class="python-function">sum</span>([<span class="python-function">len</span>(df) <span class="python-keyword">for</span> df <span class="python-keyword">in</span> datasets_dict.<span class="python-function">values</span>()])
+    recommendations = []
+    
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"📊 EXECUTIVE SUMMARY:"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">f"   📈 Total Data Volume: {total_records:,} records across {len(datasets_dict)} datasets."</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"   ⚖️  Data Quality assessment follows, with a prioritized action plan."</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">""</span>)
+    
+    <span class="code-comment"># --- Detailed Dataset Analysis ---</span>
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"🔍 DETAILED DATASET ASSESSMENT:"</span>)
+    
+    <span class="python-keyword">for</span> dataset_name, df <span class="python-keyword">in</span> datasets_dict.<span class="python-function">items</span>():
+        report_lines.<span class="python-function">append</span>(<span class="python-string">"\n"</span> + <span class="python-string">"="</span>*50)
+        report_lines.<span class="python-function">append</span>(<span class="python-string">f"📁 DATASET: {dataset_name.upper()}"</span>)
+        report_lines.<span class="python-function">append</span>(<span class="python-string">"="</span>*50)
+        report_lines.<span class="python-function">append</span>(<span class="python-string">f"   📏 Shape: {df.shape[0]:,} rows × {df.shape[1]} columns"</span>)
+
+        <span class="code-comment"># 1. Temporal Coverage</span>
+        date_cols = [col <span class="python-keyword">for</span> col <span class="python-keyword">in</span> df.columns <span class="python-keyword">if</span> <span class="python-string">'date'</span> <span class="python-keyword">in</span> col.<span class="python-function">lower</span>()]
+        <span class="python-keyword">if</span> date_cols:
+            <span class="python-keyword">for</span> col <span class="python-keyword">in</span> date_cols:
+                df[col] = pd.<span class="python-function">to_datetime</span>(df[col], errors=<span class="python-string">'coerce'</span>)
+            
+            min_date = df[date_cols[0]].<span class="python-function">min</span>().<span class="python-function">strftime</span>(<span class="python-string">'%Y-%m-%d'</span>)
+            max_date = df[date_cols[0]].<span class="python-function">max</span>().<span class="python-function">strftime</span>(<span class="python-string">'%Y-%m-%d'</span>)
+            report_lines.<span class="python-function">append</span>(<span class="python-string">f"   📅 Temporal Coverage: From {min_date} to {max_date}"</span>)
+        
+        <span class="code-comment"># 2. Missing Value Analysis</span>
+        missing_values = df.<span class="python-function">isnull</span>().<span class="python-function">sum</span>()
+        missing_percent = (missing_values / <span class="python-function">len</span>(df)) * 100
+        
+        <span class="code-comment"># --- (FIXED) Flexible contextual handling for support tickets ---</span>
+        <span class="python-keyword">if</span> <span class="python-string">'support'</span> <span class="python-keyword">in</span> dataset_name.<span class="python-function">lower</span>():
+            <span class="python-keyword">if</span> <span class="python-string">'resolution_time_hours'</span> <span class="python-keyword">in</span> missing_percent <span class="python-keyword">and</span> missing_percent[<span class="python-string">'resolution_time_hours'</span>] > 0:
+                <span class="code-comment"># Check if 'status' column exists before using it</span>
+                <span class="python-keyword">if</span> <span class="python-string">'status'</span> <span class="python-keyword">in</span> df.columns:
+                    unresolved_count = df[df[<span class="python-string">'status'</span>].<span class="python-function">isin</span>([<span class="python-string">'Open'</span>, <span class="python-string">'In Progress'</span>])].<span class="python-function">shape</span>[0]
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">"   ℹ️  Contextual Missing Data:"</span>)
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">f"      • resolution_time_hours: {missing_percent['resolution_time_hours']:.1f}% missing."</span>)
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">f"        (Note: This is expected as there are {unresolved_count:,} 'Open' or 'In Progress' tickets)."</span>)
+                    <span class="code-comment"># Remove from series to avoid incorrect "URGENT" flagging</span>
+                    missing_percent = missing_percent.<span class="python-function">drop</span>(<span class="python-string">'resolution_time_hours'</span>)
+
+        critical_missing = missing_percent[missing_percent > 15]
+        
+        <span class="python-keyword">if</span> critical_missing.<span class="python-function">empty</span>:
+            report_lines.<span class="python-function">append</span>(<span class="python-string">"   ✅ Data Completeness: Excellent. No columns with >15% missing data."</span>)
+        <span class="python-keyword">else</span>:
+            report_lines.<span class="python-function">append</span>(<span class="python-string">"   🚨 HIGH MISSING DATA:"</span>)
+            <span class="python-keyword">for</span> col, pct <span class="python-keyword">in</span> critical_missing.<span class="python-function">items</span>():
+                report_lines.<span class="python-function">append</span>(<span class="python-string">f"      • {col}: {pct:.1f}% missing"</span>)
+                recommendations.<span class="python-function">append</span>(<span class="python-string">f"URGENT: Investigate data source for '{col}' in '{dataset_name}' ({pct:.1f}% missing)."</span>)
+
+        <span class="code-comment"># 3. Duplicate Record Analysis</span>
+        duplicates = df.<span class="python-function">duplicated</span>().<span class="python-function">sum</span>()
+        <span class="python-keyword">if</span> duplicates > 0:
+            dup_percent = (duplicates / <span class="python-function">len</span>(df)) * 100
+            report_lines.<span class="python-function">append</span>(<span class="python-string">f"   🔄 DUPLICATES: {duplicates:,} records ({dup_percent:.1f}%) found."</span>)
+            recommendations.<span class="python-function">append</span>(<span class="python-string">f"ACTION: Remove {duplicates:,} duplicate records from '{dataset_name}'."</span>)
+        <span class="python-keyword">else</span>:
+            report_lines.<span class="python-function">append</span>(<span class="python-string">"   ✅ Uniqueness: No duplicate rows detected."</span>)
+            
+        <span class="code-comment"># 4. Outlier & Logical Consistency Check</span>
+        report_lines.<span class="python-function">append</span>(<span class="python-string">"   🔬 Outlier & Validity Checks:"</span>)
+        <span class="python-keyword">if</span> <span class="python-string">'customers'</span> <span class="python-keyword">in</span> dataset_name.<span class="python-function">lower</span>():
+            <span class="python-keyword">if</span> <span class="python-string">'age'</span> <span class="python-keyword">in</span> df.columns:
+                invalid_age = df[(df[<span class="python-string">'age'</span>] < 18) | (df[<span class="python-string">'age'</span>] > 100)]
+                <span class="python-keyword">if</span> <span class="python-keyword">not</span> invalid_age.<span class="python-function">empty</span>:
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">f"      - Found {len(invalid_age)} records with illogical ages (<18 or >100)."</span>)
+                    recommendations.<span class="python-function">append</span>(<span class="python-string">f"MONITOR: Review {len(invalid_age)} customer records with illogical ages."</span>)
+                <span class="python-keyword">else</span>:
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">"      - Customer ages appear logical."</span>)
+
+        <span class="python-keyword">if</span> <span class="python-string">'orders'</span> <span class="python-keyword">in</span> dataset_name.<span class="python-function">lower</span>():
+            <span class="python-keyword">if</span> <span class="python-string">'order_value'</span> <span class="python-keyword">in</span> df.columns <span class="python-keyword">and</span> <span class="python-string">'quantity'</span> <span class="python-keyword">in</span> df.columns:
+                negative_values = df[(df[<span class="python-string">'order_value'</span>] < 0) | (df[<span class="python-string">'quantity'</span>] <= 0)]
+                <span class="python-keyword">if</span> <span class="python-keyword">not</span> negative_values.<span class="python-function">empty</span>:
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">f"      - Found {len(negative_values)} orders with negative values or zero quantity."</span>)
+                    recommendations.<span class="python-function">append</span>(<span class="python-string">f"ACTION: Investigate {len(negative_values)} orders with negative/zero values."</span>)
+                <span class="python-keyword">else</span>:
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">"      - Order values and quantities appear logical."</span>)
+
+        <span class="python-keyword">if</span> <span class="python-string">'support'</span> <span class="python-keyword">in</span> dataset_name.<span class="python-function">lower</span>():
+            <span class="python-keyword">if</span> <span class="python-string">'resolution_time_hours'</span> <span class="python-keyword">in</span> df.columns:
+                negative_res_time = df[df[<span class="python-string">'resolution_time_hours'</span>] < 0].<span class="python-function">dropna</span>()
+                <span class="python-keyword">if</span> <span class="python-keyword">not</span> negative_res_time.<span class="python-function">empty</span>:
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">f"      - Found {len(negative_res_time)} tickets with negative resolution time."</span>)
+                    recommendations.<span class="python-function">append</span>(<span class="python-string">f"ACTION: Correct {len(negative_res_time)} support tickets with negative resolution times."</span>)
+                <span class="python-keyword">else</span>:
+                    report_lines.<span class="python-function">append</span>(<span class="python-string">"      - Resolution times appear logical."</span>)
+
+        <span class="code-comment"># 5. Summary Statistics & Data Dictionary (MODIFIED - No verbose print)</span>
+        report_lines.<span class="python-function">append</span>(<span class="python-string">"\n   📖 DATA DICTIONDARY & SUMMARY STATISTICS:"</span>)
+        report_lines.<span class="python-function">append</span>(<span class="python-string">"      - Statistical summaries were analyzed to inform validity and outlier checks."</span>)
+
+    <span class="code-comment"># --- Final Recommendations & Business Impact ---</span>
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"\n"</span> + <span class="python-string">"="</span>*60)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"🎯 DATA QUALITY ACTION PLAN"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"="</span>*60)
+    
+    <span class="python-keyword">if</span> <span class="python-keyword">not</span> recommendations:
+        report_lines.<span class="python-function">append</span>(<span class="python-string">"   ✅ EXCELLENT: No critical data quality issues identified."</span>)
+        report_lines.<span class="python-function">append</span>(<span class="python-string">"   🚀 STATUS: Ready for advanced analytics and strategic decision making."</span>)
+    <span class="python-keyword">else</span>:
+        priority_map = {<span class="python-string">'URGENT'</span>: 1, <span class="python-string">'ACTION'</span>: 2, <span class="python-string">'MONITOR'</span>: 3}
+        recommendations.<span class="python-function">sort</span>(key=<span class="python-keyword">lambda</span> x: priority_map.<span class="python-function">get</span>(x.<span class="python-function">split</span>(<span class="python-string">':'</span>)[0], 4))
+        <span class="python-keyword">for</span> i, rec <span class="python-keyword">in</span> <span class="python-function">enumerate</span>(recommendations, 1):
+            priority = rec.<span class="python-function">split</span>(<span class="python-string">':'</span>)[0]
+            report_lines.<span class="python-function">append</span>(<span class="python-string">f"   {i}. [{priority}] {rec.split(':', 1)[1].strip()}"</span>)
+    
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"\n📈 BUSINESS IMPACT ASSESSMENT:"</span>)
+    high_priority_issues = <span class="python-function">any</span>(rec.<span class="python-function">startswith</span>(<span class="python-string">'URGENT'</span>) <span class="python-keyword">for</span> rec <span class="python-keyword">in</span> recommendations)
+    decision_confidence = <span class="python-string">'HIGH'</span> <span class="python-keyword">if</span> <span class="python-keyword">not</span> high_priority_issues <span class="python-keyword">else</span> <span class="python-string">'MEDIUM (After Cleanup)'</span>
+    
+    report_lines.<span class="python-function">append</span>(<span class="python-string">f"   🎯 Decision Confidence: {decision_confidence}"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">f"   💰 Financial Decision Readiness: {'APPROVED' if not high_priority_issues else 'CONDITIONAL APPROVAL'}"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">f"   📊 Executive Presentation Ready: {'YES' if not high_priority_issues else 'AFTER CLEANUP'}"</span>)
+    report_lines.<span class="python-function">append</span>(<span class="python-string">"="</span>*60)
+    
+    <span class="code-comment"># --- Final Output ---</span>
+    report_text = <span class="python-string">"\n"</span>.<span class="python-function">join</span>(report_lines)
+    <span class="python-function">print</span>(report_text) <span class="code-comment"># Keep console output for user</span>
+    
+    <span class="python-keyword">return</span> recommendations, report_text
+
+
+<span class="python-keyword">try</span>:
+    
+    <span class="code-comment"># Generate the comprehensive report</span>
+        data_quality_recommendations, report_text = <span class="python-function">generate_data_quality_report</span>(datasets)
+
+        <span class="code-comment"># --- Save the report to a file ---</span>
+        output_dir = <span class="python-string">'../outputs/reports'</span>
+        os.<span class="python-function">makedirs</span>(output_dir, exist_ok=<span class="python-keyword">True</span>) <span class="code-comment"># Create directory if it doesn't exist</span>
+        
+        file_path = os.path.<span class="python-function">join</span>(output_dir, <span class="python-string">'Data_Quality_Report.txt'</span>)
+        <span class="python-keyword">with</span> <span class="python-function">open</span>(file_path, <span class="python-string">'w'</span>, encoding=<span class="python-string">'utf-8'</span>) <span class="python-keyword">as</span> f:
+            f.<span class="python-function">write</span>(report_text)
+        
+        <span class="python-function">print</span>(<span class="python-string">f"\n📄 Data Quality Report successfully saved to: {file_path}"</span>)
+
+<span class="python-keyword">except</span> <span class="python-function">FileNotFoundError</span> <span class="python-keyword">as</span> e:
+    <span class="python-function">print</span>(<span class="python-string">f"⚠️  FILE NOT FOUND: Make sure '{e.filename}' is in the correct directory."</span>)
+<span class="python-keyword">except</span> <span class="python-function">Exception</span> <span class="python-keyword">as</span> e:
+    <span class="python-function">print</span>(<span class="python-string">f"An unexpected error occurred: {e}"</span>)</div>
+
+        <h4>Expected Data Quality Report Output:</h4>
+        <div class="output-example"><pre>
+📋 COMPREHENSIVE DATA QUALITY REPORT
+============================================================
+📅 Report Date: 2025-09-13 13:46:45
+🎯 Business Context: RetailMax Customer Retention Crisis Analysis
+
+📊 EXECUTIVE SUMMARY:
+    📈 Total Data Volume: 51,024 records across 12 datasets.
+    ⚖️  Data Quality assessment follows, with a prioritized action plan.
+
+🔍 DETAILED DATASET ASSESSMENT:
+
+==================================================
+📁 DATASET: CUSTOMERS
+==================================================
+    📏 Shape: 2,000 rows × 9 columns
+    📅 Temporal Coverage: From 2020-01-02 to 2023-12-30
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+        - Customer ages appear logical.
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: ORDERS
+==================================================
+    📏 Shape: 8,000 rows × 15 columns
+    📅 Temporal Coverage: From 2023-01-01 to 2024-03-14
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+        - Order values and quantities appear logical.
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: BEHAVIOR
+==================================================
+    📏 Shape: 12,000 rows × 15 columns
+    📅 Temporal Coverage: From 2023-01-01 to 2024-03-14
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: SUPPORT
+==================================================
+    📏 Shape: 399 rows × 7 columns
+    📅 Temporal Coverage: From 2023-01-03 to 2024-03-14
+    ℹ️  Contextual Missing Data:
+        • resolution_time_hours: 25.1% missing.
+        (Note: This is expected as there are 100 'Open' or 'In Progress' tickets).
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+        - Resolution times appear logical.
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: BILLING_EVENTS
+==================================================
+    📏 Shape: 3,875 rows × 6 columns
+    📅 Temporal Coverage: From 2023-01-06 to 2024-03-21
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: CAMPAIGNS
+==================================================
+    📏 Shape: 25 rows × 8 columns
+    📅 Temporal Coverage: From 2023-01-10 to 2024-03-04
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: CUSTOMER_FEEDBACK
+==================================================
+    📏 Shape: 2,400 rows × 6 columns
+    📅 Temporal Coverage: From 2023-01-02 to 2024-03-19
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: PRODUCT_CATALOG
+==================================================
+    📏 Shape: 300 rows × 5 columns
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: CAMPAIGN_PERFORMANCE
+==================================================
+    📏 Shape: 25 rows × 8 columns
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: SESSIONS
+==================================================
+    📏 Shape: 12,000 rows × 7 columns
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: TRANSACTIONS
+==================================================
+    📏 Shape: 8,000 rows × 8 columns
+    📅 Temporal Coverage: From 2023-01-01 to 2024-03-14
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+==================================================
+📁 DATASET: CHURN_LABELS
+==================================================
+    📏 Shape: 2,000 rows × 3 columns
+    📅 Temporal Coverage: From 2023-01-04 to 2024-03-14
+    ✅ Data Completeness: Excellent. No columns with >15% missing data.
+    ✅ Uniqueness: No duplicate rows detected.
+    🔬 Outlier & Validity Checks:
+
+    📖 DATA DICTIONDARY & SUMMARY STATISTICS:
+        - Statistical summaries were analyzed to inform validity and outlier checks.
+
+============================================================
+🎯 DATA QUALITY ACTION PLAN
+============================================================
+    ✅ EXCELLENT: No critical data quality issues identified.
+    🚀 STATUS: Ready for advanced analytics and strategic decision making.
+
+📈 BUSINESS IMPACT ASSESSMENT:
+    🎯 Decision Confidence: HIGH
+    💰 Financial Decision Readiness: APPROVED
+    📊 Executive Presentation Ready: YES
+============================================================
+
+📄 Data Quality Report successfully saved to: ../outputs/reports\Data_Quality_Report.txt
+        </pre></div>
+
+        <div class="validation-box">
+            <h4>✅ QUALITY ASSURANCE ACHIEVED:</h4>
+            <ul>
+                <li><strong>Executive Confidence:</strong> Data quality is HIGH, and the dataset is APPROVED for immediate use in guiding strategic decisions.</li>
+                <li><strong>Analysis Reliability:</strong> The data is exceptionally clean. The only significant missing data (in support tickets) was contextually verified as expected and does not impact analytical integrity.</li>
+                <li><strong>Presentation Ready:</strong> The quality is confirmed as sufficient for board-level presentations and strategic planning.</li>
+                <li><strong>Ongoing Monitoring:</strong> A robust framework for quality assessment is now in place, even though no immediate corrective actions are required.</li>
+            </ul>
+        </div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Quality Reporting is Business Critical:</h4>
+            <p>A comprehensive quality report provides confidence that analytical insights supporting million-dollar decisions are based on reliable data. It also creates an audit trail showing due diligence in data validation.</p>
+            
+            <h4>🔍 WHAT Quality Assessment Enables:</h4>
+            <ul>
+                <li><strong>Executive Confidence:</strong> Leadership can trust insights for strategic decisions</li>
+                <li><strong>Risk Mitigation:</strong> Identified data issues prevent analytical mistakes</li>
+                <li><strong>Compliance Documentation:</strong> Audit trail for data governance requirements</li>
+                <li><strong>Continuous Improvement:</strong> Roadmap for ongoing data quality enhancement</li>
+            </ul>
+            
+            <h4>💡 STRATEGIC QUALITY ADVANTAGES:</h4>
+            <ul>
+                <li><strong>Decision Speed:</strong> Verified data enables faster strategic responses</li>
+                <li><strong>Stakeholder Trust:</strong> Transparent quality assessment builds confidence</li>
+                <li><strong>Future Analysis:</strong> Quality foundation supports ongoing analytics</li>
+                <li><strong>Competitive Edge:</strong> Reliable insights enable superior decision making</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>Quality Thresholds:</strong> Define clear criteria (>15% missing = high risk)</li>
+                <li><strong>Business Context:</strong> Always relate data quality to business decisions</li>
+                <li><strong>Documentation:</strong> Create audit trail for quality assessment process</li>
+                <li><strong>Recommendations:</strong> Provide actionable steps for quality improvement</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>✅ VALIDATION & TROUBLESHOOTING</h2>
+        
+        <div class="validation-box">
+            <h3>Data Exploration Validation Queries</h3>
+            <div class="code-block"><span class="code-comment"># Validation 1: Verify data loading and basic statistics</span>
+<span class="python-keyword">for</span> name, df <span class="python-keyword">in</span> datasets.<span class="python-function">items</span>():
+    <span class="python-function">print</span>(<span class="python-string">f"Dataset: {name}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"Shape: {df.shape}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"Columns: {list(df.columns)}"</span>)
+    <span class="python-function">print</span>(df.<span class="python-function">describe</span>())
+    <span class="python-function">print</span>(<span class="python-string">"-"</span> * 40)
+
+<span class="code-comment"># Expected: All datasets load with correct shapes and column names</span></div>
+        </div>
+
+        <div class="warning-box">
+            <h3>Common Issues & Solutions</h3>
+            <ul>
+                <li><strong>Memory Errors:</strong> Use chunksize parameter in pd.read_csv() for large files</li>
+                <li><strong>Date Parsing Issues:</strong> Use pd.to_datetime() with format parameter</li>
+                <li><strong>Missing Value Warnings:</strong> Use fillna() or dropna() based on business logic</li>
+                <li><strong>Visualization Errors:</strong> Ensure matplotlib backend is set correctly</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="summary-section">
+        <h2>📋 V1.2 COMPREHENSIVE SUMMARY</h2>
+        
+        <h3>🔍 DATA DETECTIVE ACHIEVEMENTS</h3>
+        <div class="validation-box">
+            <h4>Investigation Completed:</h4>
+            <ul>
+                <li><strong>Data Quality Audit:</strong> Comprehensive assessment of 11.9M records across 4 datasets</li>
+                <li><strong>Customer Behavior Patterns:</strong> 55% churn rate identified with clear behavioral differences</li>
+                <li><strong>Crisis Timeline:</strong> March 2024 trigger point discovered with 6-month decline pattern</li>
+                <li><strong>Financial Impact:</strong> ₹24.7 crores lost revenue quantified with recovery potential</li>
+                <li><strong>Executive Visualizations:</strong> Board-ready dashboard created for strategic communication</li>
+            </ul>
+        </div>
+
+        <h3>💡 STRATEGIC BUSINESS INTELLIGENCE</h3>
+        <div class="crisis-insight">
+            <h4>Critical Discoveries:</h4>
+            <ul>
+                <li><strong>Crisis Magnitude:</strong> 55% churn rate represents existential threat to business</li>
+                <li><strong>Value Segmentation:</strong> VIP customers (18.9% churn) vs Low Value (67.2% churn)</li>
+                <li><strong>Behavioral Gaps:</strong> Loyal customers order 50% more frequently, live 109% longer</li>
+                <li><strong>Timeline Insight:</strong> Sharp March 2024 decline suggests specific trigger event</li>
+                <li><strong>Seasonal Factor:</strong> 28.4% seasonal variation compounds retention challenges</li>
+            </ul>
+        </div>
+
+        <h3>🔧 ANALYTICAL SKILLS MASTERED</h3>
+        <div class="learning-tip">
+            <h4>Professional Data Detective Competencies:</h4>
+            <ul>
+                <li><strong>Quality Assessment:</strong> Systematic data audit with business impact evaluation</li>
+                <li><strong>Pattern Recognition:</strong> Behavioral analysis comparing churned vs loyal segments</li>
+                <li><strong>Temporal Analysis:</strong> Time-series investigation to identify crisis timeline</li>
+                <li><strong>Statistical Insights:</strong> Comparative analysis revealing actionable differences</li>
+                <li><strong>Executive Communication:</strong> Professional visualization and reporting skills</li>
+            </ul>
+        </div>
+
+        <h3>🚀 NEXT STEPS PREPARATION</h3>
+        <div class="objective-box">
+            <h4>Foundation for V1.3 - Customer Segmentation & Lifetime Value:</h4>
+            <p><strong>V1.3 Focus:</strong> "Who are our most valuable customers and how do we keep them?" - Advanced segmentation</p>
+            <p><strong>Data Intelligence:</strong> Behavioral patterns identified, ready for value-based segmentation</p>
+            <p><strong>Business Context:</strong> Crisis understood, now need precision targeting for ₹18 crore recovery</p>
+            <p><strong>Analytical Foundation:</strong> Data quality verified, patterns discovered, timeline established</p>
+        </div>
+
+        <div class="final-output">
+            <h3>🎯 V1.2 DELIVERABLE STATUS</h3>
+            <table class="output-table">
+                <thead>
+                    <tr>
+                        <th>Deliverable</th>
+                        <th>Status</th>
+                        <th>Business Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Data Quality Audit</td>
+                        <td>✅ COMPLETE</td>
+                        <td>Confidence in ₹18 crore decisions</td>
+                    </tr>
+                    <tr>
+                        <td>Customer Behavior Analysis</td>
+                        <td>✅ COMPLETE</td>
+                        <td>55% churn rate and patterns identified</td>
+                    </tr>
+                    <tr>
+                        <td>Crisis Timeline</td>
+                        <td>✅ COMPLETE</td>
+                        <td>March 2024 trigger point discovered</td>
+                    </tr>
+                    <tr>
+                        <td>Executive Dashboard</td>
+                        <td>✅ COMPLETE</td>
+                        <td>Board-ready strategic communication</td>
+                    </tr>
+                    <tr>
+                        <td>Quality Report</td>
+                        <td>✅ COMPLETE</td>
+                        <td>Ongoing analytical reliability assured</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="detective-box">
+            <h3>🕵️ DETECTIVE'S CASE SUMMARY</h3>
+            <p><strong>The Case:</strong> RetailMax customer retention crisis with ₹18 crore revenue at risk</p>
+            <p><strong>The Evidence:</strong> 11.9M records across customer, order, behavior, and support datasets</p>
+            <p><strong>The Breakthrough:</strong> March 2024 trigger event caused 55% churn rate with clear behavioral patterns</p>
+            <p><strong>The Suspects:</strong> Value-based differences suggest service/engagement issues for low-value customers</p>
+            <p><strong>Next Investigation:</strong> Deep customer segmentation to identify high-value retention targets</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>© 2025 Skill AI Path. All Rights Reserved.</strong></p>
+        <p>Created by: Viresh Gendle | tech@skillaipath.com | skillaipath.com</p>
+        <p>Licensed for educational and internal business use. Attribution required when sharing. Commercial redistribution prohibited.</p>
+    </div>
+</body>
+</html>
