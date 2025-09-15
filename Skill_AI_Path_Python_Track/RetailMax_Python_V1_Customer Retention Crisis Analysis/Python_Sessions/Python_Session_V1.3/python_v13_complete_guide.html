@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python V1.3: Customer Segmentation & Lifetime Value - Complete Analysis Framework</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            page-break-inside: avoid;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 8px;
+        }
+        
+        .section h3 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin: 20px 0 12px 0;
+        }
+        
+        .section h4 {
+            color: #2980b9;
+            font-size: 1.1em;
+            margin: 15px 0 8px 0;
+        }
+        
+        .business-question {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .objective-box {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            border: 1px solid #4a5568;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        .output-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        
+        .output-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #2c3e50;
+        }
+        
+        .output-table td {
+            padding: 8px 10px;
+            border: 1px solid #bdc3c7;
+            background: white;
+        }
+        
+        .output-table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+        
+        .learning-tip {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .learning-tip h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .validation-box {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .warning-box {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .insights-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .insights-box h4 {
+            color: #0066cc;
+            margin-bottom: 8px;
+        }
+        
+        .final-output {
+            background: #e6f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #0066cc;
+        }
+        
+        .summary-section {
+            background: #f0f8f0;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 3px solid #27ae60;
+        }
+        
+        .summary-section h2 {
+            color: #2d5a2d;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        
+        .breakdown-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .breakdown-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .breakdown-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .code-comment {
+            color: #a0aec0;
+            font-style: italic;
+        }
+        
+        .python-keyword {
+            color: #63b3ed;
+            font-weight: bold;
+        }
+        
+        .python-function {
+            color: #f687b3;
+            font-weight: bold;
+        }
+        
+        .python-string {
+            color: #68d391;
+        }
+        
+        .output-example {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        
+        .screenshot-placeholder {
+            background: #ecf0f1;
+            border: 2px dashed #bdc3c7;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #6c757d;
+            font-size: 12px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media print {
+            body {
+                font-size: 11px;
+            }
+            
+            .section {
+                margin-bottom: 20px;
+            }
+            
+            .code-block {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐍 PYTHON V1.3: CUSTOMER SEGMENTATION & LIFETIME VALUE</h1>
+        <h2>Strategic Customer Analysis & Value-Based Prioritization</h2>
+        <p>"Who are our most valuable customers and how do we save them?" - Complete Segmentation Framework</p>
+    </div>
+
+    <div class="business-question">
+        <h3>📋 BUSINESS QUESTION: "Which customers should we prioritize in our retention efforts?"</h3>
+        <p><strong>Segmentation Objective:</strong> Identify and classify RetailMax's customers by value and behavior to optimize recovery strategy</p>
+        <p><strong>Executive Context:</strong> Not all customers are equal - focus retention budget on highest-value segments for maximum ROI</p>
+    </div>
+
+    <div class="section">
+        <h2>🏢 BUSINESS CONTEXT - The Strategic Imperative of Customer Segmentation</h2>
+        
+        <div class="objective-box">
+            <h3>Why Customer Segmentation is Critical for RetailMax:</h3>
+            <ul>
+                <li><strong>Resource Allocation:</strong> Limited retention budget requires strategic focus on highest-value customers</li>
+                <li><strong>Pareto Principle:</strong> 20% of customers likely generate 80% of revenue - identify and protect them</li>
+                <li><strong>Tailored Strategies:</strong> Different customer segments require different retention approaches</li>
+                <li><strong>ROI Optimization:</strong> Save more revenue per rupee spent on retention efforts</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h3>The Cost of Generic Retention Strategies:</h3>
+            <ul>
+                <li><strong>Budget Waste:</strong> Spending equally on all customers dilutes impact on high-value segments</li>
+                <li><strong>Missed Priorities:</strong> Low-value customer focus while VIPs churn unattended</li>
+                <li><strong>Wrong Messaging:</strong> One-size-fits-all campaigns fail to resonate with diverse needs</li>
+                <li><strong>Executive Disappointment:</strong> Poor retention ROI leads to reduced marketing budgets</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Strategic Value of Customer Lifetime Value (CLV):</h3>
+            <ul>
+                <li><strong>Future Revenue Prediction:</strong> Estimate total value each customer will bring over time</li>
+                <li><strong>Investment Guidance:</strong> Justify retention spending based on customer worth</li>
+                <li><strong>Segment Prioritization:</strong> Rank customers by long-term business impact</li>
+                <li><strong>Churn Impact Assessment:</strong> Quantify revenue loss from specific customer departures</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <h4>📓 IMPORTANT: Notebook File Location</h4>
+        <p><strong>Execute all following code snippets in:</strong></p>
+        <p><code>RetailMax_Analytics/notebooks/V1.3_Customer_Segmentation.ipynb</code></p>
+        <ul>
+            <li><strong>Create the notebook:</strong> Navigate to the notebooks folder in Jupyter</li>
+            <li><strong>New notebook:</strong> Click "New" → "Python 3" and save as "V1.3_Customer_Segmentation.ipynb" (execute this step only if you have not already created the notebooks)</li>
+            <li><strong>Copy code:</strong> Each code block below goes into a separate cell</li>
+            <li><strong>Run sequentially:</strong> Execute cells in order from Step 3A through Step 3E</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🧩 STEP-BY-STEP ANALYTICAL APPROACH</h2>
+        
+        <h3>STEP 3A: Customer Transaction Analysis & Behavior Profiling</h3>
+        <p><strong>Analytical Purpose:</strong> Calculate key behavioral metrics for each customer to understand purchasing patterns, frequency, and monetary value that drive segmentation.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 3A: Customer Behavioral Analysis Foundation
+# BUSINESS OBJECTIVE: Profile each customer's purchasing behavior
+# ANALYTICAL FRAMEWORK: RFM Analysis (Recency, Frequency, Monetary)</span>
+
+<span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+<span class="python-keyword">from</span> datetime <span class="python-keyword">import</span> datetime, timedelta
+
+<span class="code-comment"># Load RetailMax datasets</span>
+customers_df = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/customers.csv'</span>)
+orders_df = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/orders.csv'</span>)
+
+<span class="code-comment"># Convert date columns for proper analysis</span>
+orders_df[<span class="python-string">'order_date'</span>] = pd.<span class="python-function">to_datetime</span>(orders_df[<span class="python-string">'order_date'</span>])
+customers_df[<span class="python-string">'registration_date'</span>] = pd.<span class="python-function">to_datetime</span>(customers_df[<span class="python-string">'registration_date'</span>])
+
+<span class="python-keyword">def</span> <span class="python-function">analyze_customer_behavior</span>(customers, orders):
+    <span class="python-string">"""
+    Comprehensive customer behavioral analysis
+    Returns: DataFrame with RFM metrics and behavioral indicators
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"🔍 ANALYZING CUSTOMER BEHAVIORAL PATTERNS"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+    
+    <span class="code-comment"># Define analysis date (latest date in dataset)</span>
+    analysis_date = orders[<span class="python-string">'order_date'</span>].<span class="python-function">max</span>()
+    <span class="python-function">print</span>(<span class="python-string">f"📅 Analysis Reference Date: {analysis_date.strftime('%Y-%m-%d')}"</span>)
+    
+    <span class="code-comment"># Calculate RFM metrics for each customer</span>
+    customer_metrics = orders.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'order_date'</span>: [
+            <span class="python-keyword">lambda</span> x: (analysis_date - x.<span class="python-function">max</span>()).<span class="python-function">days</span>,  <span class="code-comment"># Recency</span>
+            <span class="python-string">'count'</span>,                                               <span class="code-comment"># Frequency</span>
+            <span class="python-keyword">lambda</span> x: (x.<span class="python-function">max</span>() - x.<span class="python-function">min</span>()).<span class="python-function">days</span>           <span class="code-comment"># Customer Lifespan</span>
+        ],
+        <span class="python-string">'order_value'</span>: [
+            <span class="python-string">'sum'</span>,                                                <span class="code-comment"># Total Monetary Value</span>
+            <span class="python-string">'mean'</span>,                                               <span class="code-comment"># Average Order Value</span>
+            <span class="python-string">'std'</span>                                                <span class="code-comment"># Order Value Consistency</span>
+        ]
+    })
+    
+    <span class="code-comment"># Flatten column names</span>
+    customer_metrics.<span class="python-function">columns</span> = [
+        <span class="python-string">'recency_days'</span>, <span class="python-string">'frequency'</span>, <span class="python-string">'lifespan_days'</span>,
+        <span class="python-string">'total_monetary'</span>, <span class="python-string">'avg_order_value'</span>, <span class="python-string">'order_consistency'</span>
+    ]
+    
+    <span class="code-comment"># Calculate additional behavioral metrics</span>
+    customer_metrics[<span class="python-string">'purchase_frequency_monthly'</span>] = customer_metrics[<span class="python-string">'frequency'</span>] / (customer_metrics[<span class="python-string">'lifespan_days'</span>] / 30.44)
+    customer_metrics[<span class="python-string">'purchase_frequency_monthly'</span>] = customer_metrics[<span class="python-string">'purchase_frequency_monthly'</span>].<span class="python-function">fillna</span>(0)
+    
+    <span class="code-comment"># Reset index to make customer_id a column</span>
+    customer_metrics = customer_metrics.<span class="python-function">reset_index</span>()
+    
+    <span class="code-comment"># Add customer registration information</span>
+    customer_behavior = customer_metrics.<span class="python-function">merge</span>(
+        customers[[<span class="python-string">'customer_id'</span>, <span class="python-string">'registration_date'</span>, <span class="python-string">'loyalty_status'</span>]], 
+        on=<span class="python-string">'customer_id'</span>, 
+        how=<span class="python-string">'left'</span>
+    )
+    
+    <span class="code-comment"># Calculate customer tenure</span>
+    customer_behavior[<span class="python-string">'tenure_days'</span>] = (analysis_date - customer_behavior[<span class="python-string">'registration_date'</span>]).<span class="python-function">dt</span>.<span class="python-function">days</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">f"📊 Behavioral Analysis Complete: {len(customer_behavior):,} customers"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"📈 Average Recency: {customer_behavior['recency_days'].mean():.1f} days"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"🛒 Average Frequency: {customer_behavior['frequency'].mean():.1f} orders"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"💰 Average Monetary: ₹{customer_behavior['total_monetary'].mean():,.0f}"</span>)
+    
+    <span class="python-keyword">return</span> customer_behavior
+
+<span class="code-comment"># Execute behavioral analysis</span>
+customer_behavior_df = <span class="python-function">analyze_customer_behavior</span>(customers_df, orders_df)
+
+<span class="code-comment"># Display sample of behavioral metrics</span>
+<span class="python-function">print</span>(<span class="python-string">"\n📋 SAMPLE CUSTOMER BEHAVIORAL METRICS:"</span>)
+<span class="python-function">print</span>(customer_behavior_df[[ 
+    <span class="python-string">'customer_id'</span>, <span class="python-string">'recency_days'</span>, <span class="python-string">'frequency'</span>, 
+    <span class="python-string">'total_monetary'</span>, <span class="python-string">'avg_order_value'</span>, <span class="python-string">'loyalty_status'</span>
+]].<span class="python-function">head</span>(10))</div>
+
+        <h4>Expected Behavioral Analysis Output:</h4>
+        <div class="output-example"><pre>
+🔍 ANALYZING CUSTOMER BEHAVIORAL PATTERNS
+==================================================
+📅 Analysis Reference Date: 2024-03-14
+📊 Behavioral Analysis Complete: 1,949 customers
+📈 Average Recency: 100.2 days
+🛒 Average Frequency: 4.1 orders
+💰 Average Monetary: ₹301,451
+
+📋 SAMPLE CUSTOMER BEHAVIORAL METRICS:
+customer_id	recency_days	frequency	total_monetary	avg_order_value	loyalty_status
+CUST_000001	    39	            5	        169129	    33825.80	    Bronze
+CUST_000002	    159	            2	        57808	    28904.00	    Gold
+CUST_000003	    39	            4	        546389	    136597.25	    Bronze
+CUST_000004	    155	            2	        169282	    84641.00	    Bronze
+CUST_000005	    384	            1	        8207	    8207.00	        Silver
+CUST_000006	    43	            8	        518575	    64821.88	    Bronze
+CUST_000007	    116	            1	        69177	    69177.00	    Gold
+CUST_000008	    52	            6	        521668	    86944.67	    Bronze
+CUST_000009	    35	            4	        264084	    66021.00	    Bronze
+CUST_000010	    152	            4	        277771	    69442.75	    Silver
+        </pre></div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Behavioral Analysis Matters:</h4>
+            <p>RFM analysis reveals the three most important dimensions of customer value: how recently they purchased (engagement), how frequently they buy (loyalty), and how much they spend (monetary impact).</p>
+            
+            <h4>🔍 WHAT Behavioral Metrics Reveal:</h4>
+            <ul>
+                <li><strong>Recency (100.2 days avg):</strong> Shows customer engagement levels and churn risk</li>
+                <li><strong>Frequency (4.1 orders avg):</strong> Indicates customer loyalty and buying habits</li>
+                <li><strong>Monetary (₹301,451 avg):</strong> Quantifies actual customer value to business</li>
+                <li><strong>Purchase Patterns:</strong> Monthly frequency (which can be calculated from your dataframe) reveals customer lifecycle behavior.</li>
+            </ul>
+            
+            <h4>💡 STRATEGIC IMPLICATIONS:</h4>
+            <ul>
+                <li><strong>Engagement Levels:</strong> Recent purchasers (low recency) are easier to retain</li>
+                <li><strong>Loyalty Indicators:</strong> High-frequency customers show strong engagement</li>
+                <li><strong>Value Distribution:</strong> Wide range in monetary value reveals segmentation opportunity</li>
+                <li><strong>Churn Signals:</strong> High recency + low frequency indicates at-risk customers</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>RFM Framework:</strong> Standard business method for customer behavior analysis</li>
+                <li><strong>Date Calculations:</strong> Subtracting dates gives timedelta objects with .days attribute</li>
+                <li><strong>GroupBy Aggregation:</strong> Multiple aggregation functions applied to same grouped data</li>
+                <li><strong>Data Enrichment:</strong> Merging datasets to combine behavioral and demographic data</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>STEP 3B: Customer Lifetime Value (CLV) Calculation</h3>
+        <p><strong>Analytical Purpose:</strong> Calculate the projected total value each customer will bring to RetailMax over their lifetime, enabling investment decisions for retention efforts.</p>
+        
+<div class="code-block"><span class="code-comment"># Step 3B: Customer Lifetime Value Calculation
+# BUSINESS OBJECTIVE: Quantify each customer's total business value
+# STRATEGIC PURPOSE: Justify retention investment based on customer worth</span>
+
+<span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+<span class="python-keyword">from</span> datetime <span class="python-keyword">import</span> datetime
+
+<span class="python-keyword">def</span> <span class="python-function">add_customer_status</span>(customer_behavior_df, churn_threshold_days=180):
+    <span class="python-string">"""
+    Add customer status based on recency and business rules
+    
+    Parameters:
+    customer_behavior_df: DataFrame from analyze_customer_behavior function
+    churn_threshold_days: Days since last order to consider customer churned
+    
+    Returns:
+    DataFrame with current_status column added
+    """</span>
+    df = customer_behavior_df.<span class="python-function">copy</span>()
+    
+    <span class="code-comment"># Define customer status based on recency</span>
+    <span class="python-keyword">def</span> <span class="python-function">determine_status</span>(recency_days):
+        <span class="python-keyword">if</span> recency_days > churn_threshold_days:
+            <span class="python-keyword">return</span> <span class="python-string">'Churned'</span>
+        <span class="python-keyword">elif</span> recency_days <= 30:
+            <span class="python-keyword">return</span> <span class="python-string">'Highly Active'</span>
+        <span class="python-keyword">elif</span> recency_days <= 90:
+            <span class="python-keyword">return</span> <span class="python-string">'Active'</span>
+        <span class="python-keyword">else</span>:
+            <span class="python-keyword">return</span> <span class="python-string">'At Risk'</span>
+    
+    df[<span class="python-string">'current_status'</span>] = df[<span class="python-string">'recency_days'</span>].<span class="python-function">apply</span>(determine_status)
+    
+    <span class="python-keyword">return</span> df
+
+<span class="python-keyword">def</span> <span class="python-function">calculate_customer_lifetime_value</span>(customer_behavior_df, 
+                                    analysis_date=<span class="python-keyword">None</span>,
+                                    churn_threshold_days=180,
+                                    future_projection_years={<span class="python-string">'Highly Active'</span>: 4.0, 
+                                                           <span class="python-string">'Active'</span>: 3.0, 
+                                                           <span class="python-string">'At Risk'</span>: 2.0, 
+                                                           <span class="python-string">'Churned'</span>: 0}):
+    <span class="python-string">"""
+    Calculate comprehensive Customer Lifetime Value using behavioral metrics
+    
+    Parameters:
+    customer_behavior_df: Output from analyze_customer_behavior function
+    analysis_date: Reference date for calculations (uses max order date if None)
+    churn_threshold_days: Days to consider customer churned
+    future_projection_years: Estimated future lifespan by customer status
+    
+    Returns:
+    DataFrame with CLV metrics and detailed breakdown
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"💰 CALCULATING CUSTOMER LIFETIME VALUE"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    <span class="code-comment"># Create working copy and add customer status</span>
+    clv_data = <span class="python-function">add_customer_status</span>(customer_behavior_df.<span class="python-function">copy</span>(), churn_threshold_days)
+    
+    <span class="code-comment"># Use provided analysis date or derive from data</span>
+    <span class="python-keyword">if</span> analysis_date <span class="python-keyword">is</span> <span class="python-keyword">None</span>:
+        <span class="code-comment"># Assume the analysis_date used in behavioral analysis</span>
+        analysis_date = datetime.<span class="python-function">now</span>()  <span class="code-comment"># You might want to pass this from the first function</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">f"📅 Analysis Reference Date: {analysis_date.strftime('%Y-%m-%d')}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"🎯 Churn Threshold: {churn_threshold_days} days"</span>)
+    
+    <span class="code-comment"># Calculate annual metrics for more stable CLV
+    # Standard formula: convert historical frequency to annual frequency</span>
+    clv_data[<span class="python-string">'annual_frequency'</span>] = np.<span class="python-function">where</span>(
+        clv_data[<span class="python-string">'tenure_days'</span>] > 0,
+        clv_data[<span class="python-string">'frequency'</span>] * (365.25 / clv_data[<span class="python-string">'tenure_days'</span>]),  <span class="code-comment"># Standard annualization</span>
+        clv_data[<span class="python-string">'frequency'</span>] * 12  <span class="code-comment"># For very new customers, assume monthly frequency becomes annual</span>
+    )
+    
+    <span class="code-comment"># Handle edge cases - cap at reasonable maximum (daily purchases)</span>
+    clv_data[<span class="python-string">'annual_frequency'</span>] = np.<span class="python-function">where</span>(
+        clv_data[<span class="python-string">'annual_frequency'</span>] > 365,  <span class="code-comment"># Cap at daily purchases</span>
+        365,
+        clv_data[<span class="python-string">'annual_frequency'</span>]
+    )
+    
+    <span class="code-comment"># Calculate more sophisticated lifespan estimates</span>
+    <span class="python-keyword">def</span> <span class="python-function">estimate_customer_lifespan</span>(row):
+        <span class="python-string">"""
+        Estimate customer lifespan based on status and historical patterns
+        """</span>
+        status = row[<span class="python-string">'current_status'</span>]
+        historical_years = <span class="python-function">max</span>(0.1, row[<span class="python-string">'tenure_days'</span>] / 365.25)
+        
+        <span class="python-keyword">if</span> status == <span class="python-string">'Churned'</span>:
+            <span class="code-comment"># For churned customers, use actual historical lifespan</span>
+            <span class="python-keyword">return</span> historical_years
+        <span class="python-keyword">else</span>:
+            <span class="code-comment"># For active customers, project future based on engagement</span>
+            base_projection = future_projection_years.<span class="python-function">get</span>(status, 2.0)
+            
+            <span class="code-comment"># Adjust based on loyalty status if available</span>
+            loyalty_multiplier = 1.0
+            <span class="python-keyword">if</span> <span class="python-string">'loyalty_status'</span> <span class="python-keyword">in</span> row <span class="python-keyword">and</span> pd.<span class="python-function">notna</span>(row[<span class="python-string">'loyalty_status'</span>]):
+                loyalty_map = {<span class="python-string">'Gold'</span>: 1.3, <span class="python-string">'Silver'</span>: 1.1, <span class="python-string">'Bronze'</span>: 1.0}
+                loyalty_multiplier = loyalty_map.<span class="python-function">get</span>(row[<span class="python-string">'loyalty_status'</span>], 1.0)
+            
+            <span class="code-comment"># Adjust based on order consistency (if customer has consistent orders, they're more likely to continue)</span>
+            consistency_multiplier = 1.0
+            <span class="python-keyword">if</span> pd.<span class="python-function">notna</span>(row[<span class="python-string">'order_consistency'</span>]) <span class="python-keyword">and</span> row[<span class="python-string">'order_consistency'</span>] > 0:
+                <span class="code-comment"># Lower standard deviation (more consistent) = higher retention</span>
+                cv = row[<span class="python-string">'order_consistency'</span>] / <span class="python-function">max</span>(1, row[<span class="python-string">'avg_order_value'</span>])  <span class="code-comment"># Coefficient of variation</span>
+                consistency_multiplier = <span class="python-function">max</span>(0.8, <span class="python-function">min</span>(1.2, 2 - cv))  <span class="code-comment"># Inverse relationship</span>
+            
+            projected_years = base_projection * loyalty_multiplier * consistency_multiplier
+            
+            <span class="code-comment"># For very new customers, be more conservative</span>
+            <span class="python-keyword">if</span> historical_years < 0.25:  <span class="code-comment"># Less than 3 months</span>
+                projected_years = <span class="python-function">min</span>(projected_years, 2.0)
+            
+            <span class="python-keyword">return</span> projected_years
+    
+    clv_data[<span class="python-string">'estimated_lifespan_years'</span>] = clv_data.<span class="python-function">apply</span>(estimate_customer_lifespan, axis=1)
+    
+    <span class="code-comment"># Calculate CLV components</span>
+    clv_data[<span class="python-string">'annual_value'</span>] = clv_data[<span class="python-string">'avg_order_value'</span>] * clv_data[<span class="python-string">'annual_frequency'</span>]
+    clv_data[<span class="python-string">'customer_lifetime_value'</span>] = clv_data[<span class="python-string">'annual_value'</span>] * clv_data[<span class="python-string">'estimated_lifespan_years'</span>]
+    
+    <span class="code-comment"># Calculate additional CLV metrics</span>
+    clv_data[<span class="python-string">'historical_value'</span>] = clv_data[<span class="python-string">'total_monetary'</span>]  <span class="code-comment"># What they've already spent</span>
+    clv_data[<span class="python-string">'projected_future_value'</span>] = clv_data[<span class="python-string">'customer_lifetime_value'</span>] - clv_data[<span class="python-string">'historical_value'</span>]
+    clv_data[<span class="python-string">'projected_future_value'</span>] = np.<span class="python-function">maximum</span>(0, clv_data[<span class="python-string">'projected_future_value'</span>])  <span class="code-comment"># Ensure non-negative</span>
+    
+    <span class="code-comment"># Handle edge cases</span>
+    clv_data[<span class="python-string">'customer_lifetime_value'</span>] = clv_data[<span class="python-string">'customer_lifetime_value'</span>].<span class="python-function">fillna</span>(0)
+    clv_data.<span class="python-function">loc</span>[clv_data[<span class="python-string">'customer_lifetime_value'</span>] < 0, <span class="python-string">'customer_lifetime_value'</span>] = 0
+    
+    <span class="code-comment"># Add CLV segments</span>
+    clv_data[<span class="python-string">'clv_percentile'</span>] = clv_data[<span class="python-string">'customer_lifetime_value'</span>].<span class="python-function">rank</span>(pct=<span class="python-keyword">True</span>)
+    
+    <span class="python-keyword">def</span> <span class="python-function">assign_clv_segment</span>(percentile):
+        <span class="python-keyword">if</span> percentile >= 0.95:
+            <span class="python-keyword">return</span> <span class="python-string">'VIP'</span>
+        <span class="python-keyword">elif</span> percentile >= 0.80:
+            <span class="python-keyword">return</span> <span class="python-string">'High Value'</span>
+        <span class="python-keyword">elif</span> percentile >= 0.50:
+            <span class="python-keyword">return</span> <span class="python-string">'Medium Value'</span>
+        <span class="python-keyword">elif</span> percentile >= 0.20:
+            <span class="python-keyword">return</span> <span class="python-string">'Low Value'</span>
+        <span class="python-keyword">else</span>:
+            <span class="python-keyword">return</span> <span class="python-string">'At Risk'</span>
+    
+    clv_data[<span class="python-string">'clv_segment'</span>] = clv_data[<span class="python-string">'clv_percentile'</span>].<span class="python-function">apply</span>(assign_clv_segment)
+    
+    <span class="code-comment"># Calculate portfolio metrics</span>
+    total_portfolio_clv = clv_data[<span class="python-string">'customer_lifetime_value'</span>].<span class="python-function">sum</span>()
+    active_customers = clv_data[clv_data[<span class="python-string">'current_status'</span>] != <span class="python-string">'Churned'</span>]
+    active_portfolio_clv = active_customers[<span class="python-string">'customer_lifetime_value'</span>].<span class="python-function">sum</span>()
+    total_historical_value = clv_data[<span class="python-string">'historical_value'</span>].<span class="python-function">sum</span>()
+    total_projected_value = clv_data[<span class="python-string">'projected_future_value'</span>].<span class="python-function">sum</span>()
+    
+    <span class="code-comment"># Print comprehensive summary</span>
+    <span class="python-function">print</span>(<span class="python-string">f"\n📊 CLV CALCULATION SUMMARY:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"👥 Total Customers Analyzed: {len(clv_data):,}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Active Customers: {len(active_customers):,} ({len(active_customers)/len(clv_data)*100:.1f}%)"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"❌ Churned Customers: {len(clv_data[clv_data['current_status'] == 'Churned']):,}"</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n💰 PORTFOLIO VALUE BREAKDOWN:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"📈 Total Portfolio CLV: ₹{total_portfolio_clv:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Active Customer CLV: ₹{active_portfolio_clv:,.0f} ({active_portfolio_clv/total_portfolio_clv*100:.1f}%)"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"📊 Historical Value (Realized): ₹{total_historical_value:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"🔮 Projected Future Value: ₹{total_projected_value:,.0f}"</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n📈 AVERAGE METRICS:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"💎 Average CLV per Customer: ₹{clv_data['customer_lifetime_value'].mean():,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"🔝 Highest Individual CLV: ₹{clv_data['customer_lifetime_value'].max():,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"📊 Average Annual Value: ₹{clv_data['annual_value'].mean():,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"⏱️ Average Estimated Lifespan: {clv_data['estimated_lifespan_years'].mean():.1f} years"</span>)
+    
+    <span class="code-comment"># Print status distribution</span>
+    <span class="python-function">print</span>(<span class="python-string">f"\n👥 CUSTOMER STATUS DISTRIBUTION:"</span>)
+    status_summary = clv_data.<span class="python-function">groupby</span>(<span class="python-string">'current_status'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+        <span class="python-string">'customer_lifetime_value'</span>: [<span class="python-string">'mean'</span>, <span class="python-string">'sum'</span>]
+    }).<span class="python-function">round</span>(0)
+    status_summary.columns = [<span class="python-string">'Count'</span>, <span class="python-string">'Avg_CLV'</span>, <span class="python-string">'Total_CLV'</span>]
+    <span class="python-function">print</span>(status_summary)
+    
+    <span class="code-comment"># Print CLV segment distribution</span>
+    <span class="python-function">print</span>(<span class="python-string">f"\n🎯 CLV SEGMENT DISTRIBUTION:"</span>)
+    segment_summary = clv_data.<span class="python-function">groupby</span>(<span class="python-string">'clv_segment'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+        <span class="python-string">'customer_lifetime_value'</span>: [<span class="python-string">'mean'</span>, <span class="python-string">'sum'</span>]
+    }).<span class="python-function">round</span>(0)
+    segment_summary.columns = [<span class="python-string">'Count'</span>, <span class="python-string">'Avg_CLV'</span>, <span class="python-string">'Total_CLV'</span>]
+    <span class="python-function">print</span>(segment_summary)
+    
+    <span class="python-keyword">return</span> clv_data
+
+
+customer_clv_df = <span class="python-function">calculate_customer_lifetime_value</span>(customer_behavior_df)</div>
+
+        <h4>Expected CLV Analysis Output:</h4>
+        <div class="output-example">💰 <pre>
+💰 CALCULATING CUSTOMER LIFETIME VALUE
+============================================================
+📅 Analysis Reference Date: 2025-09-14
+🎯 Churn Threshold: 180 days
+
+📊 CLV CALCULATION SUMMARY:
+👥 Total Customers Analyzed: 1,949
+✅ Active Customers: 1,611 (82.7%)
+❌ Churned Customers: 338
+
+💰 PORTFOLIO VALUE BREAKDOWN:
+📈 Total Portfolio CLV: ₹1,372,823,029
+✅ Active Customer CLV: ₹1,304,687,581 (95.0%)
+📊 Historical Value (Realized): ₹587,528,254
+🔮 Projected Future Value: ₹812,430,916
+
+📈 AVERAGE METRICS:
+💎 Average CLV per Customer: ₹704,373
+🔝 Highest Individual CLV: ₹15,745,298
+📊 Average Annual Value: ₹224,754
+⏱️ Average Estimated Lifespan: 3.1 years
+
+👥 CUSTOMER STATUS DISTRIBUTION:
+                Count    Avg_CLV    Total_CLV
+current_status                               
+Active            653   813883.0  531465462.0
+At Risk           484   464738.0  224933186.0
+Churned           338   201584.0   68135448.0
+Highly Active     474  1156728.0  548288933.0
+
+🎯 CLV SEGMENT DISTRIBUTION:
+              Count    Avg_CLV    Total_CLV
+clv_segment                                
+At Risk         389    73846.0   28726201.0
+High Value      292  1424222.0  415872703.0
+Low Value       585   246462.0  144180198.0
+Medium Value    585   575410.0  336614766.0
+VIP              98  4565604.0  447429160.0
+        </pre></div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY CLV Calculation is Strategic:</h4>
+            <p>CLV quantifies the total business value of each customer, enabling data-driven retention investment decisions. A customer worth ₹50 lakhs deserves a fundamentally different retention strategy than one worth ₹50,000.</p>
+            
+            <h4>🔍 WHAT CLV Analysis Reveals:</h4>
+            <ul>
+                <li><strong>Portfolio Value:</strong> The total portfolio has a projected lifetime value of ₹137.3 crores, highlighting the enormous long-term asset your customer base represents.</li>
+                <li><strong>Active Risk:</strong> Over ₹130 crores (95%) of the total portfolio value resides in your currently active customer base, making retention the single most critical business lever.</li>
+                <li><strong>Value Distribution:</strong> The value is highly concentrated. The top 5% of customers ('VIP' segment) are worth an average of over ₹45 lakhs each.</li>
+                <li><strong>Investment Guidance:</strong>  The average CLV of ₹704,373 provides a strong baseline for justifying significant investment in marketing, service, and retention programs.</li>
+            </ul>
+            
+            <h4>💡 RETENTION INVESTMENT IMPLICATIONS:</h4>
+            <ul>
+                <li><strong>Budget Allocation:</strong>Spending up to 10% of the average CLV on retention (₹70,437 per customer) is a strategically sound investment to protect future revenue.</li>
+                <li><strong>Segment Focus:</strong> The top 20% of customers ('VIP' and 'High Value' segments) account for over 62% of the total portfolio value. Resources should be heavily focused here.</li>
+                <li><strong>Churn Impact:</strong> Losing a single 'High Value' customer can cost the business over ₹14 lakhs in unrealized lifetime revenue.</li>
+                <li><strong>ROI Framework:</strong> These metrics provide a clear financial framework for calculating the ROI of new customer experience initiatives and retention campaigns.</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>CLV Formula:</strong> Average Order Value × Annual Frequency × Customer Lifespan</li>
+                <li><strong>Conditional Logic:</strong> apply() function with custom functions for complex calculations</li>
+                <li><strong>Statistical Analysis:</strong> describe() with custom percentiles for distribution understanding</li>
+                <li><strong>Business Logic:</strong> Different lifespan estimates based on customer engagement status</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>STEP 3C: Strategic Customer Segmentation Framework</h3>
+        <p><strong>Analytical Purpose:</strong> Create actionable customer segments based on CLV and behavioral patterns to guide targeted retention strategies and resource allocation.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 3C: Strategic Customer Segmentation
+# BUSINESS OBJECTIVE: Group customers into actionable segments for targeted strategies
+# FRAMEWORK: Value-based segmentation with behavioral characteristics</span>
+
+<span class="python-keyword">def</span> <span class="python-function">create_customer_segments</span>(customer_data):
+    <span class="python-string">"""
+    Create strategic customer segments based on CLV and behavioral patterns
+    Returns: DataFrame with segment assignments and characteristics
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"🎯 CREATING STRATEGIC CUSTOMER SEGMENTS"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+    
+    <span class="code-comment"># Create working copy</span>
+    segment_data = customer_data.<span class="python-function">copy</span>()
+    
+    <span class="code-comment"># Define CLV percentile thresholds for segmentation</span>
+    clv_thresholds = segment_data[<span class="python-string">'customer_lifetime_value'</span>].<span class="python-function">quantile</span>([0.75, 0.90, 0.95])
+    
+    <span class="python-function">print</span>(<span class="python-string">"💰 CLV SEGMENTATION THRESHOLDS:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   High Value (Top 25%): ₹{clv_thresholds[0.75]:,.0f}+"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   Premium (Top 10%): ₹{clv_thresholds[0.90]:,.0f}+"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   VIP (Top 5%): ₹{clv_thresholds[0.95]:,.0f}+"</span>)
+    
+    <span class="code-comment"># Create comprehensive customer segments</span>
+    <span class="python-keyword">def</span> <span class="python-function">assign_customer_segment</span>(row):
+        clv = row[<span class="python-string">'customer_lifetime_value'</span>]
+        recency = row[<span class="python-string">'recency_days'</span>]
+        frequency = row[<span class="python-string">'frequency'</span>]
+        status = row[<span class="python-string">'current_status'</span>]
+        
+        <span class="code-comment"># VIP Customers: Top 5% CLV</span>
+        <span class="python-keyword">if</span> clv >= clv_thresholds[0.95]:
+            <span class="python-keyword">if</span> status == <span class="python-string">'Active'</span> <span class="python-keyword">and</span> recency <= 45:
+                <span class="python-keyword">return</span> <span class="python-string">'VIP Champions'</span>
+            <span class="python-keyword">elif</span> status == <span class="python-string">'Active'</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'VIP At-Risk'</span>
+            <span class="python-keyword">else</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'VIP Lost'</span>
+        
+        <span class="code-comment"># Premium Customers: Top 10% CLV</span>
+        <span class="python-keyword">elif</span> clv >= clv_thresholds[0.90]:
+            <span class="python-keyword">if</span> status == <span class="python-string">'Active'</span> <span class="python-keyword">and</span> recency <= 60:
+                <span class="python-keyword">return</span> <span class="python-string">'Premium Loyal'</span>
+            <span class="python-keyword">elif</span> status == <span class="python-string">'Active'</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'Premium At-Risk'</span>
+            <span class="python-keyword">else</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'Premium Lost'</span>
+        
+        <span class="code-comment"># High Value Customers: Top 25% CLV</span>
+        <span class="python-keyword">elif</span> clv >= clv_thresholds[0.75]:
+            <span class="python-keyword">if</span> status == <span class="python-string">'Active'</span> <span class="python-keyword">and</span> recency <= 90:
+                <span class="python-keyword">return</span> <span class="python-string">'High Value Stable'</span>
+            <span class="python-keyword">elif</span> status == <span class="python-string">'Active'</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'High Value At-Risk'</span>
+            <span class="python-keyword">else</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'High Value Lost'</span>
+        
+        <span class="code-comment"># Medium Value Customers: 25-75% CLV</span>
+        <span class="python-keyword">else</span>:
+            <span class="python-keyword">if</span> status == <span class="python-string">'Active'</span> <span class="python-keyword">and</span> frequency >= 5:
+                <span class="python-keyword">return</span> <span class="python-string">'Medium Value Regular'</span>
+            <span class="python-keyword">elif</span> status == <span class="python-string">'Active'</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'Medium Value Occasional'</span>
+            <span class="python-keyword">else</span>:
+                <span class="python-keyword">return</span> <span class="python-string">'Medium Value Lost'</span>
+    
+    <span class="code-comment"># Apply segmentation</span>
+    segment_data[<span class="python-string">'customer_segment'</span>] = segment_data.<span class="python-function">apply</span>(assign_customer_segment, axis=1)
+    
+    <span class="code-comment"># Calculate segment statistics</span>
+    segment_analysis = segment_data.<span class="python-function">groupby</span>(<span class="python-string">'customer_segment'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+        <span class="python-string">'customer_lifetime_value'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>],
+        <span class="python-string">'total_monetary'</span>: <span class="python-string">'mean'</span>,
+        <span class="python-string">'frequency'</span>: <span class="python-string">'mean'</span>,
+        <span class="python-string">'recency_days'</span>: <span class="python-string">'mean'</span>
+    }).<span class="python-function">round</span>(0)
+    
+    <span class="code-comment"># Flatten column names</span>
+    segment_analysis.<span class="python-function">columns</span> = [
+        <span class="python-string">'customer_count'</span>, <span class="python-string">'total_clv'</span>, <span class="python-string">'avg_clv'</span>, 
+        <span class="python-string">'avg_historical_value'</span>, <span class="python-string">'avg_frequency'</span>, <span class="python-string">'avg_recency'</span>
+    ]
+    
+    <span class="code-comment"># Calculate segment business impact</span>
+    segment_analysis[<span class="python-string">'clv_percentage'</span>] = (segment_analysis[<span class="python-string">'total_clv'</span>] / segment_analysis[<span class="python-string">'total_clv'</span>].<span class="python-function">sum</span>() * 100).<span class="python-function">round</span>(1)
+    segment_analysis[<span class="python-string">'customer_percentage'</span>] = (segment_analysis[<span class="python-string">'customer_count'</span>] / segment_analysis[<span class="python-string">'customer_count'</span>].<span class="python-function">sum</span>() * 100).<span class="python-function">round</span>(1)
+    
+    <span class="code-comment"># Sort by CLV importance</span>
+    segment_analysis = segment_analysis.<span class="python-function">sort_values</span>(<span class="python-string">'total_clv'</span>, ascending=<span class="python-keyword">False</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n📊 CUSTOMER SEGMENTATION RESULTS:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"Total Customers Segmented: {len(segment_data):,}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"Number of Segments: {segment_data['customer_segment'].nunique()}"</span>)
+    
+    <span class="python-keyword">return</span> segment_data, segment_analysis
+
+<span class="code-comment"># Execute customer segmentation</span>
+customer_segments_df, segment_summary = <span class="python-function">create_customer_segments</span>(customer_clv_df)
+
+<span class="code-comment"># Display detailed segment analysis</span>
+<span class="python-function">print</span>(<span class="python-string">"\n🎯 DETAILED SEGMENT ANALYSIS:"</span>)
+<span class="python-function">print</span>(segment_summary)</div>
+
+        <h4>Expected Segmentation Analysis Output:</h4>
+        <div class="output-example"><pre>
+🎯 CREATING STRATEGIC CUSTOMER SEGMENTS
+==================================================
+💰 CLV SEGMENTATION THRESHOLDS:
+   High Value (Top 25%): ₹747,627+
+   Premium (Top 10%): ₹1,555,180+
+   VIP (Top 5%): ₹2,488,728+
+
+📊 CUSTOMER SEGMENTATION RESULTS:
+Total Customers Segmented: 1,949
+Number of Segments: 11
+
+🎯 DETAILED SEGMENT ANALYSIS:
+                         customer_count    total_clv    avg_clv  \
+customer_segment                                                  
+VIP Lost                             57  287052475.0  5036008.0   
+Medium Value Lost                  1013  270687188.0   267213.0   
+High Value Lost                     176  186432582.0  1059276.0   
+High Value Stable                   117  121557996.0  1038957.0   
+VIP At-Risk                          30  118409049.0  3946968.0   
+Premium Lost                         50   97185322.0  1943706.0   
+Medium Value Occasional             265   82658291.0   311918.0   
+Medium Value Regular                183   75331545.0   411648.0   
+Premium Loyal                        24   48135976.0  2005666.0   
+Premium At-Risk                      23   43404969.0  1887173.0   
+VIP Champions                        11   41967636.0  3815240.0   
+
+                         avg_historical_value  avg_frequency  avg_recency  \
+customer_segment                                                            
+VIP Lost                             631117.0            6.0         37.0   
+Medium Value Lost                    229384.0            3.0        142.0   
+High Value Lost                      452383.0            5.0         49.0   
+High Value Stable                    432035.0            5.0         57.0   
+VIP At-Risk                          542984.0            6.0         67.0   
+Premium Lost                         455621.0            6.0         41.0   
+Medium Value Occasional              208282.0            3.0         60.0   
+Medium Value Regular                 356897.0            6.0         58.0   
+Premium Loyal                        511688.0            5.0         44.0   
+Premium At-Risk                      426346.0            5.0         75.0   
+VIP Champions                        668797.0            6.0         37.0   
+
+                         clv_percentage  customer_percentage  
+customer_segment                                              
+VIP Lost                           20.9                  2.9  
+Medium Value Lost                  19.7                 52.0  
+High Value Lost                    13.6                  9.0  
+High Value Stable                   8.9                  6.0  
+VIP At-Risk                         8.6                  1.5  
+Premium Lost                        7.1                  2.6  
+Medium Value Occasional             6.0                 13.6  
+Medium Value Regular                5.5                  9.4  
+Premium Loyal                       3.5                  1.2  
+Premium At-Risk                     3.2                  1.2  
+VIP Champions                       3.1                  0.6  
+        </pre></div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Strategic Segmentation is Powerful:</h4>
+            <p>Customer segmentation transforms a mass of nearly 2,000 customers into actionable groups with specific characteristics. Each segment requires a different approach to maximize ROI, whether through retention, growth, or win-back campaigns.</p>
+            
+            <h4>🔍 WHAT Segmentation Analysis Reveals:</h4>
+            <ul>
+                <li><strong>Major Value Leakage:</strong> The most critical finding is the value locked in inactive customers. The 'VIP Lost' segment, representing just 2.9% of customers, accounts for a staggering 20.9% of the total portfolio CLV—the single largest concentration of value.</li>
+                <li><strong>VIP Champions (0.6% customers, 3.1% CLV):</strong> This small but elite group is highly engaged and extremely valuable. They should be protected and nurtured at all costs.</li>
+                <li><strong>VIP At-Risk (1.5% customers, 8.6% CLV):</strong> This group represents the most immediate and high-stakes retention opportunity. Though small, they hold a significant portion of the active portfolio's value and are showing signs of disengagement.</li>
+                <li><strong>Clear Priorities:</strong>  The top three active segments ('High Value Stable', 'VIP At-Risk', and 'Medium Value Occasional') represent 21.1% of customers and 23.5% of the total CLV.</li>
+            </ul>
+            
+            <h4>💡 RETENTION STRATEGY IMPLICATIONS:</h4>
+            <ul>
+                <li><strong>Reactivation is Critical:</strong> The massive value in the 'Lost' segments signals an urgent need for targeted win-back campaigns, especially for the 'VIP Lost' and 'High Value Lost' groups.</li>
+                <li><strong>Immediate Action:</strong>'VIP At-Risk' customers require immediate, personal outreach to prevent them from becoming 'VIP Lost'</li>
+                <li><strong>Differentiated Service:</strong> Active segments like 'VIP Champions' and 'Premium Loyal' need loyalty programs and exclusive perks, while 'Medium Value Regulars' could be targeted with upselling strategies.</li>
+                <li><strong>ROI Focus:</strong> The value disparity is stark. Saving one 'VIP Champion' (avg CLV ₹38 lakhs) is worth more than saving 12 'Medium Value Occasional' customers (avg CLV ₹3.1 lakhs).</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>Quantile-based Thresholds:</strong> Using statistical percentiles for objective segmentation</li>
+                <li><strong>Complex Conditional Logic:</strong> Multi-factor decision making with nested if-elif statements</li>
+                <li><strong>GroupBy Analysis:</strong> Calculating segment statistics with multiple aggregations</li>
+                <li><strong>Business Impact Calculation:</strong> Converting segments to percentage impact for prioritization</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <h3>STEP 3C2: Geographic Value Distribution Analysis</h3>
+        <p><strong>Analytical Purpose:</strong> Analyze the geographic distribution of valuable customers to identify regional opportunities and optimize resource allocation for retention efforts.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 3C2: Geographic Customer Value Analysis
+# BUSINESS OBJECTIVE: Understand where our most valuable customers are located
+# STRATEGIC PURPOSE: Optimize regional resource allocation and identify expansion opportunities</span>
+
+<span class="python-keyword">def</span> <span class="python-function">analyze_geographic_distribution</span>(customer_segments_df, customers_df):
+    <span class="python-string">"""
+    Analyze customer value distribution across geographic regions
+    Returns: Geographic analysis with CLV and segment insights
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"🗺️ ANALYZING GEOGRAPHIC VALUE DISTRIBUTION"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+    
+    <span class="code-comment"># Merge customer data with geographic information</span>
+    geo_analysis = customer_segments_df.<span class="python-function">merge</span>(
+        customers_df[[<span class="python-string">'customer_id'</span>, <span class="python-string">'region'</span>]], 
+        on=<span class="python-string">'customer_id'</span>, 
+        how=<span class="python-string">'left'</span>
+    )
+    
+    <span class="code-comment"># Region-level analysis</span>
+    region_analysis = geo_analysis.<span class="python-function">groupby</span>(<span class="python-string">'region'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+        <span class="python-string">'customer_lifetime_value'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>],
+        <span class="python-string">'total_monetary'</span>: <span class="python-string">'mean'</span>,
+        <span class="python-string">'frequency'</span>: <span class="python-string">'mean'</span>
+    }).<span class="python-function">round</span>(0)
+    
+    region_analysis.<span class="python-function">columns</span> = [<span class="python-string">'customer_count'</span>, <span class="python-string">'total_clv'</span>, <span class="python-string">'avg_clv'</span>, <span class="python-string">'avg_spent'</span>, <span class="python-string">'avg_frequency'</span>]
+    region_analysis = region_analysis.<span class="python-function">sort_values</span>(<span class="python-string">'total_clv'</span>, ascending=<span class="python-keyword">False</span>)
+    
+    <span class="code-comment"># Calculate region-wise CLV percentage</span>
+    region_analysis[<span class="python-string">'clv_percentage'</span>] = (region_analysis[<span class="python-string">'total_clv'</span>] / region_analysis[<span class="python-string">'total_clv'</span>].<span class="python-function">sum</span>() * 100).<span class="python-function">round</span>(1)
+    region_analysis[<span class="python-string">'customer_percentage'</span>] = (region_analysis[<span class="python-string">'customer_count'</span>] / region_analysis[<span class="python-string">'customer_count'</span>].<span class="python-function">sum</span>() * 100).<span class="python-function">round</span>(1)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"📊 Regional Customer Value Distribution:"</span>)
+    <span class="python-function">print</span>(region_analysis)
+    
+    <span class="code-comment"># VIP customer geographic concentration</span>
+    vip_geo = geo_analysis[geo_analysis[<span class="python-string">'clv_segment'</span>] == <span class="python-string">'VIP'</span>].<span class="python-function">groupby</span>(<span class="python-string">'region'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+        <span class="python-string">'customer_lifetime_value'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>]
+    }).<span class="python-function">round</span>(0)
+    
+    vip_geo.<span class="python-function">columns</span> = [<span class="python-string">'vip_customers'</span>, <span class="python-string">'vip_total_clv'</span>, <span class="python-string">'vip_avg_clv'</span>]
+    vip_geo = vip_geo.<span class="python-function">sort_values</span>(<span class="python-string">'vip_total_clv'</span>, ascending=<span class="python-keyword">False</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n👑 VIP Customer Regional Distribution:"</span>)
+    <span class="python-function">print</span>(vip_geo)
+    
+    <span class="code-comment"># At-Risk customers by region for targeted intervention</span>
+    at_risk_geo = geo_analysis[geo_analysis[<span class="python-string">'current_status'</span>] == <span class="python-string">'At Risk'</span>].<span class="python-function">groupby</span>(<span class="python-string">'region'</span>).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+        <span class="python-string">'customer_lifetime_value'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>]
+    }).<span class="python-function">round</span>(0)
+    
+    at_risk_geo.<span class="python-function">columns</span> = [<span class="python-string">'at_risk_customers'</span>, <span class="python-string">'at_risk_total_clv'</span>, <span class="python-string">'at_risk_avg_clv'</span>]
+    at_risk_geo = at_risk_geo.<span class="python-function">sort_values</span>(<span class="python-string">'at_risk_total_clv'</span>, ascending=<span class="python-keyword">False</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n⚠️ At-Risk Customer Value by Region:"</span>)
+    <span class="python-function">print</span>(at_risk_geo)
+    
+    <span class="code-comment"># Regional churn analysis by segment</span>
+    churn_by_region = geo_analysis.<span class="python-function">groupby</span>([<span class="python-string">'region'</span>, <span class="python-string">'current_status'</span>]).<span class="python-function">agg</span>({
+        <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>
+    }).<span class="python-function">unstack</span>(fill_value=0)
+    
+    churn_by_region.<span class="python-function">columns</span> = churn_by_region.<span class="python-function">columns</span>.<span class="python-function">droplevel</span>(0)
+    churn_by_region[<span class="python-string">'churn_rate'</span>] = (churn_by_region[<span class="python-string">'Churned'</span>] / churn_by_region.<span class="python-function">sum</span>(axis=1) * 100).<span class="python-function">round</span>(1)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n📉 Regional Churn Analysis:"</span>)
+    <span class="python-function">print</span>(churn_by_region[[<span class="python-string">'Active'</span>, <span class="python-string">'At Risk'</span>, <span class="python-string">'Churned'</span>, <span class="python-string">'churn_rate'</span>]])
+    
+    <span class="python-keyword">return</span> region_analysis, vip_geo, at_risk_geo, churn_by_region
+
+<span class="code-comment"># Execute geographic analysis</span>
+regional_data, vip_regional, at_risk_regional, regional_churn = <span class="python-function">analyze_geographic_distribution</span>(customer_segments_df, customers_df)
+
+<span class="code-comment"># Calculate geographic concentration metrics</span>
+total_regions = <span class="python-function">len</span>(regional_data)
+top_3_regions_clv = regional_data.<span class="python-function">head</span>(3)[<span class="python-string">'clv_percentage'</span>].<span class="python-function">sum</span>()
+highest_churn_region = regional_churn[<span class="python-string">'churn_rate'</span>].<span class="python-function">max</span>()
+
+<span class="python-function">print</span>(<span class="python-string">f"\n📈 REGIONAL CONCENTRATION INSIGHTS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📍 Total Regions Covered: {total_regions}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Top 3 Regions represent {top_3_regions_clv:.1f}% of total CLV"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"⚠️ Highest Regional Churn Rate: {highest_churn_region:.1f}%"</span>)</div>
+
+        <h4>Expected Geographic Analysis Output:</h4>
+        <div class="output-example"><pre>
+🗺️ ANALYZING GEOGRAPHIC VALUE DISTRIBUTION
+==================================================
+📊 Regional Customer Value Distribution:
+               customer_count    total_clv   avg_clv  avg_spent  \
+region                                                            
+Pune                      162  130540002.0  805802.0   333727.0   
+Mumbai                    163  118879287.0  729321.0   307395.0   
+Delhi                     139  116063447.0  834989.0   327159.0   
+Bangalore                 142  107582081.0  757620.0   296432.0   
+Hyderabad                 157   96482653.0  614539.0   319252.0   
+Ahmedabad                 169   94694540.0  560323.0   284731.0   
+Chennai                   155   86707112.0  559401.0   256014.0   
+Jaipur                     72   61125590.0  848967.0   307551.0   
+Bhopal                     74   60852104.0  822326.0   318648.0   
+Patna                      81   60001323.0  740757.0   296185.0   
+Ludhiana                   61   56288620.0  922764.0   278616.0   
+Indore                     61   51657683.0  846847.0   300712.0   
+Visakhapatnam              66   48112894.0  728983.0   315420.0   
+Lucknow                    68   45058973.0  662632.0   325750.0   
+Nagpur                     65   44084572.0  678224.0   315858.0   
+Kanpur                     68   43341703.0  637378.0   283904.0   
+Vadodara                   64   42760895.0  668139.0   278120.0   
+Kolkata                    64   41186830.0  643544.0   300078.0   
+Coimbatore                 65   34717423.0  534114.0   271598.0   
+Thane                      53   32685299.0  616704.0   289611.0   
+
+               avg_frequency  clv_percentage  customer_percentage  
+region                                                             
+Pune                     4.0             9.5                  8.3  
+Mumbai                   4.0             8.7                  8.4  
+Delhi                    4.0             8.5                  7.1  
+Bangalore                4.0             7.8                  7.3  
+Hyderabad                4.0             7.0                  8.1  
+Ahmedabad                4.0             6.9                  8.7  
+Chennai                  4.0             6.3                  8.0  
+Jaipur                   4.0             4.5                  3.7  
+Bhopal                   4.0             4.4                  3.8  
+Patna                    4.0             4.4                  4.2  
+Ludhiana                 4.0             4.1                  3.1  
+Indore                   4.0             3.8                  3.1  
+Visakhapatnam            4.0             3.5                  3.4  
+Lucknow                  4.0             3.3                  3.5  
+Nagpur                   4.0             3.2                  3.3  
+Kanpur                   4.0             3.2                  3.5  
+Vadodara                 4.0             3.1                  3.3  
+Kolkata                  4.0             3.0                  3.3  
+Coimbatore               4.0             2.5                  3.3  
+Thane                    4.0             2.4                  2.7  
+
+👑 VIP Customer Regional Distribution:
+               vip_customers  vip_total_clv  vip_avg_clv
+region                                                  
+Delhi                     12     54795374.0    4566281.0
+Pune                       9     53473852.0    5941539.0
+Bangalore                  6     32406154.0    5401026.0
+Ahmedabad                  9     28533928.0    3170436.0
+Chennai                    6     27470484.0    4578414.0
+Mumbai                     7     25560714.0    3651531.0
+Indore                     5     25436664.0    5087333.0
+Ludhiana                   3     25399697.0    8466566.0
+Hyderabad                  5     25276573.0    5055315.0
+Jaipur                     4     23190088.0    5797522.0
+Bhopal                     4     20481875.0    5120469.0
+Patna                      5     18634126.0    3726825.0
+Visakhapatnam              4     17784733.0    4446183.0
+Vadodara                   4     15915199.0    3978800.0
+Nagpur                     4     12896854.0    3224213.0
+Kanpur                     4     12880191.0    3220048.0
+Kolkata                    2      8868371.0    4434186.0
+Lucknow                    2      7631683.0    3815841.0
+Coimbatore                 1      5564145.0    5564145.0
+Thane                      2      5228455.0    2614228.0
+
+⚠️ At-Risk Customer Value by Region:
+               at_risk_customers  at_risk_total_clv  at_risk_avg_clv
+region                                                              
+Delhi                         34         25615616.0         753400.0
+Patna                         22         19643214.0         892873.0
+Pune                          43         19324043.0         449396.0
+Mumbai                        36         16952686.0         470908.0
+Bhopal                        19         16904908.0         889732.0
+Chennai                       43         15016554.0         349222.0
+Ludhiana                      18         13719890.0         762216.0
+Bangalore                     34         13619940.0         400586.0
+Ahmedabad                     43         13533200.0         314726.0
+Vadodara                      22         11970951.0         544134.0
+Hyderabad                     37         11738968.0         317269.0
+Indore                        15          7178446.0         478563.0
+Lucknow                       15          5799086.0         386606.0
+Nagpur                        14          5652531.0         403752.0
+Jaipur                        16          5640735.0         352546.0
+Kolkata                       17          5287206.0         311012.0
+Coimbatore                    15          4850503.0         323367.0
+Kanpur                        16          4597756.0         287360.0
+Visakhapatnam                 14          4513465.0         322390.0
+Thane                         11          3373488.0         306681.0
+
+📉 Regional Churn Analysis:
+current_status  Active  At Risk  Churned  churn_rate
+region                                              
+Ahmedabad           55       43       38        22.5
+Bangalore           56       34       15        10.6
+Bhopal              23       19       14        18.9
+Chennai             51       43       27        17.4
+Coimbatore          26       15       14        21.5
+Delhi               45       34       25        18.0
+Hyderabad           44       37       32        20.4
+Indore              20       15       10        16.4
+Jaipur              21       16       15        20.8
+Kanpur              20       16       12        17.6
+Kolkata             31       17        5         7.8
+Lucknow             19       15       15        22.1
+Ludhiana            20       18       10        16.4
+Mumbai              61       36       21        12.9
+Nagpur              20       14       13        20.0
+Patna               29       22       12        14.8
+Pune                55       43       32        19.8
+Thane               19       11        9        17.0
+Vadodara            18       22       10        15.6
+Visakhapatnam       20       14        9        13.6
+
+📈 REGIONAL CONCENTRATION INSIGHTS:
+📍 Total Regions Covered: 20
+🎯 Top 3 Regions represent 26.7% of total CLV
+⚠️ Highest Regional Churn Rate: 22.5%
+        </pre></div>
+
+        <div class="insights-box">
+    <h4>🎯 WHY Geographic Analysis is Strategic:</h4>
+    <p>Understanding where your most valuable customers are located enables targeted resource allocation, regional retention strategies, and identifies expansion opportunities. Geographic concentration reveals operational priorities and market penetration patterns.</p>
+    
+    <h4>🔍 WHAT Geographic Analysis Reveals:</h4>
+    <ul>
+        <li><strong>Market Concentration:</strong> The top 3 regions (<strong>Pune, Mumbai, and Delhi</strong>) represent <strong>26.7% of total CLV</strong>, indicating a significant concentration of value in major commercial centers.</li>
+        <li><strong>Metro Dominance:</strong> Top-tier cities like <strong>Ludhiana (₹9.2 lakhs)</strong>, <strong>Jaipur (₹8.5 lakhs)</strong>, and <strong>Delhi (₹8.3 lakhs)</strong> show the highest average CLV per customer, confirming that urban customers are the most valuable.</li>
+        <li><strong>VIP Clustering:</strong> VIP customers are heavily concentrated in key hubs, with <strong>Delhi</strong> alone housing <strong>12 of the 98 total VIP customers (12.2%)</strong>.</li>
+        <li><strong>At-Risk Hotspots:</strong> <strong>Delhi</strong> and <strong>Patna</strong> have the highest amount of at-risk customer value (<strong>₹2.56 and ₹1.96 crores</strong> respectively), making them priority regions for immediate retention efforts.</li>
+    </ul>
+    
+    <h4>💡 OPERATIONAL IMPLICATIONS:</h4>
+    <ul>
+        <li><strong>Resource Allocation:</strong> Deploy premium retention teams and resources in <strong>Pune, Mumbai, and Delhi</strong>, where <strong>26.7% of total CLV</strong> is concentrated.</li>
+        <li><strong>Regional Strategies:</strong> High-value metro cities require personalized service and premium engagement, while other regions can be managed with more scalable, automated campaigns.</li>
+        <li><strong>Expansion Planning:</strong> Regions with a high average CLV but a smaller customer base (like <strong>Ludhiana at ₹9.2L avg CLV</strong>) represent strong untapped market opportunities.</li>
+        <li><strong>Emergency Response:</strong> At-risk customers in the top 3 regions (Delhi, Patna, Pune) represent <strong>₹6.45 crores</strong> in immediate risk — prioritize targeted regional outreach campaigns.</li>
+    </ul>
+</div>
+
+<div class="learning-tip">
+    <h4>✅ Key Learning Points:</h4>
+    <ul>
+        <li><strong>Geographic Joins:</strong> Using <strong>`.merge()`</strong> to combine analytical dataframes with geographic customer information.</li>
+        <li><strong>Conditional Filtering:</strong> Analyzing specific segments (e.g., 'VIP', 'At Risk') by region to identify hotspots.</li>
+        <li><strong>Concentration Metrics:</strong> Calculating percentage contributions to understand market concentration.</li>
+        <li><strong>Data Pivoting:</strong> Using <strong>`.unstack()`</strong> to transform grouped data into a wide format for churn rate calculation.</li>
+    </ul>
+</div>
+
+
+
+    <div class="section">
+        <h3>STEP 3D: Segment-Specific Retention Strategy Framework</h3>
+        <p><strong>Analytical Purpose:</strong> Develop targeted retention strategies for each customer segment based on their value, behavior patterns, and risk levels to maximize recovery of the ₹18 crore revenue at risk.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 3D: Segment-Specific Retention Strategy Development
+# BUSINESS OBJECTIVE: Create actionable retention plans for each customer segment
+# STRATEGIC OUTPUT: Investment allocation and tactics for maximum ROI</span>
+
+<span class="python-keyword">def</span> <span class="python-function">develop_retention_strategies</span>(segment_data, segment_analysis):
+    <span class="python-string">"""
+    Create comprehensive retention strategies for each customer segment
+    Returns: Strategy framework with investment recommendations
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"📋 DEVELOPING SEGMENT-SPECIFIC RETENTION STRATEGIES"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    <span class="code-comment"># Calculate segment risk and opportunity metrics</span>
+    strategy_framework = {}
+    
+    <span class="python-keyword">for</span> segment <span class="python-keyword">in</span> segment_analysis.<span class="python-function">index</span>:
+        segment_info = segment_analysis.<span class="python-function">loc</span>[segment]
+        
+        <span class="code-comment"># Calculate segment-specific metrics</span>
+        customers_count = <span class="python-function">int</span>(segment_info[<span class="python-string">'customer_count'</span>])
+        total_clv = segment_info[<span class="python-string">'total_clv'</span>]
+        avg_clv = segment_info[<span class="python-string">'avg_clv'</span>]
+        avg_recency = segment_info[<span class="python-string">'avg_recency'</span>]
+        
+        <span class="code-comment"># Determine retention strategy based on segment characteristics</span>
+        <span class="python-keyword">if</span> <span class="python-string">'VIP'</span> <span class="python-keyword">in</span> segment:
+            strategy_type = <span class="python-string">'White Glove Service'</span>
+            investment_per_customer = <span class="python-function">min</span>(10000, avg_clv * 0.15)  <span class="code-comment"># 15% of CLV, max ₹10K</span>
+            tactics = [
+                <span class="python-string">'Personal account manager assignment'</span>,
+                <span class="python-string">'Exclusive VIP customer service line'</span>, 
+                <span class="python-string">'Premium product early access'</span>,
+                <span class="python-string">'Personalized offers and experiences'</span>
+            ]
+        
+        <span class="python-keyword">elif</span> <span class="python-string">'Premium'</span> <span class="python-keyword">in</span> segment:
+            strategy_type = <span class="python-string">'Premium Engagement'</span>
+            investment_per_customer = <span class="python-function">min</span>(5000, avg_clv * 0.10)  <span class="code-comment"># 10% of CLV, max ₹5K</span>
+            tactics = [
+                <span class="python-string">'Dedicated premium support team'</span>,
+                <span class="python-string">'Loyalty program tier upgrades'</span>,
+                <span class="python-string">'Exclusive discounts and promotions'</span>,
+                <span class="python-string">'Priority customer feedback integration'</span>
+            ]
+        
+        <span class="python-keyword">elif</span> <span class="python-string">'High Value'</span> <span class="python-keyword">in</span> segment:
+            strategy_type = <span class="python-string">'Value Preservation'</span>
+            investment_per_customer = <span class="python-function">min</span>(2500, avg_clv * 0.08)  <span class="code-comment"># 8% of CLV, max ₹2.5K</span>
+            tactics = [
+                <span class="python-string">'Targeted retention campaigns'</span>,
+                <span class="python-string">'Product recommendation optimization'</span>,
+                <span class="python-string">'Service quality improvements'</span>,
+                <span class="python-string">'Proactive issue resolution'</span>
+            ]
+        
+        <span class="python-keyword">else</span>:
+            strategy_type = <span class="python-string">'Efficient Retention'</span>
+            investment_per_customer = <span class="python-function">min</span>(1000, avg_clv * 0.05)  <span class="code-comment"># 5% of CLV, max ₹1K</span>
+            tactics = [
+                <span class="python-string">'Automated email retention campaigns'</span>,
+                <span class="python-string">'General discount promotions'</span>,
+                <span class="python-string">'Customer satisfaction surveys'</span>,
+                <span class="python-string">'Standard customer service'</span>
+            ]
+        
+        <span class="code-comment"># Calculate investment and ROI projections</span>
+        total_investment = investment_per_customer * customers_count
+        
+        <span class="code-comment"># Estimate retention success rates based on segment and strategy</span>
+        <span class="python-keyword">if</span> <span class="python-string">'At-Risk'</span> <span class="python-keyword">in</span> segment:
+            estimated_retention_rate = 0.60  <span class="code-comment"># 60% retention for at-risk with intervention</span>
+        <span class="python-keyword">elif</span> <span class="python-string">'Lost'</span> <span class="python-keyword">in</span> segment:
+            estimated_retention_rate = 0.25  <span class="code-comment"># 25% winback rate for churned customers</span>
+        <span class="python-keyword">else</span>:
+            estimated_retention_rate = 0.85  <span class="code-comment"># 85% retention for currently active</span>
+        
+        revenue_at_risk = total_clv * (1 - estimated_retention_rate)
+        revenue_saved = total_clv * estimated_retention_rate
+        roi_ratio = revenue_saved / total_investment <span class="python-keyword">if</span> total_investment > 0 <span class="python-keyword">else</span> 0
+        
+        strategy_framework[segment] = {
+            <span class="python-string">'customers'</span>: customers_count,
+            <span class="python-string">'strategy_type'</span>: strategy_type,
+            <span class="python-string">'investment_per_customer'</span>: investment_per_customer,
+            <span class="python-string">'total_investment'</span>: total_investment,
+            <span class="python-string">'tactics'</span>: tactics,
+            <span class="python-string">'estimated_retention_rate'</span>: estimated_retention_rate,
+            <span class="python-string">'revenue_at_risk'</span>: revenue_at_risk,
+            <span class="python-string">'revenue_saved'</span>: revenue_saved,
+            <span class="python-string">'roi_ratio'</span>: roi_ratio
+        }
+    
+    <span class="python-keyword">return</span> strategy_framework
+
+<span class="code-comment"># Develop comprehensive retention strategies</span>
+retention_strategies = <span class="python-function">develop_retention_strategies</span>(customer_segments_df, segment_summary)
+
+<span class="code-comment"># Display strategy framework</span>
+<span class="python-function">print</span>(<span class="python-string">"\n🎯 COMPREHENSIVE RETENTION STRATEGY FRAMEWORK:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 80)
+
+total_investment = 0
+total_revenue_saved = 0
+
+<span class="python-keyword">for</span> segment, strategy <span class="python-keyword">in</span> retention_strategies.<span class="python-function">items</span>():
+    <span class="python-function">print</span>(<span class="python-string">f"\n📊 {segment.upper()}:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   Customers: {strategy['customers']:,}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   Strategy: {strategy['strategy_type']}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   Investment per Customer: ₹{strategy['investment_per_customer']:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   Total Investment: ₹{strategy['total_investment']:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   Expected Retention Rate: {strategy['estimated_retention_rate']:.0%}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   Revenue Saved: ₹{strategy['revenue_saved']:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   ROI Ratio: {strategy['roi_ratio']:.1f}x"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"   Key Tactics:"</span>)
+    <span class="python-keyword">for</span> tactic <span class="python-keyword">in</span> strategy[<span class="python-string">'tactics'</span>]:
+        <span class="python-function">print</span>(<span class="python-string">f"   • {tactic}"</span>)
+    
+    total_investment += strategy[<span class="python-string">'total_investment'</span>]
+    total_revenue_saved += strategy[<span class="python-string">'revenue_saved'</span>]
+
+<span class="code-comment"># Executive summary</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n💰 EXECUTIVE SUMMARY:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 40)
+<span class="python-function">print</span>(<span class="python-string">f"Total Investment Required: ₹{total_investment:,.0f}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Total Revenue Saved: ₹{total_revenue_saved:,.0f}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Overall ROI: {total_revenue_saved/total_investment:.1f}x"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Net Benefit: ₹{total_revenue_saved-total_investment:,.0f}"</span>)</div>
+
+        <h4>Expected Retention Strategy Output:</h4>
+        <div class="output-example"><pre>
+📋 DEVELOPING SEGMENT-SPECIFIC RETENTION STRATEGIES
+============================================================
+
+🎯 COMPREHENSIVE RETENTION STRATEGY FRAMEWORK:
+================================================================================
+
+📊 VIP LOST:
+   Customers: 57
+   Strategy: White Glove Service
+   Investment per Customer: ₹10,000
+   Total Investment: ₹570,000
+   Expected Retention Rate: 25%
+   Revenue Saved: ₹71,763,119
+   ROI Ratio: 125.9x
+   Key Tactics:
+   • Personal account manager assignment
+   • Exclusive VIP customer service line
+   • Premium product early access
+   • Personalized offers and experiences
+
+📊 MEDIUM VALUE LOST:
+   Customers: 1,013
+   Strategy: Efficient Retention
+   Investment per Customer: ₹1,000
+   Total Investment: ₹1,013,000
+   Expected Retention Rate: 25%
+   Revenue Saved: ₹67,671,797
+   ROI Ratio: 66.8x
+   Key Tactics:
+   • Automated email retention campaigns
+   • General discount promotions
+   • Customer satisfaction surveys
+   • Standard customer service
+
+📊 HIGH VALUE LOST:
+   Customers: 176
+   Strategy: Value Preservation
+   Investment per Customer: ₹2,500
+   Total Investment: ₹440,000
+   Expected Retention Rate: 25%
+   Revenue Saved: ₹46,608,146
+   ROI Ratio: 105.9x
+   Key Tactics:
+   • Targeted retention campaigns
+   • Product recommendation optimization
+   • Service quality improvements
+   • Proactive issue resolution
+
+📊 HIGH VALUE STABLE:
+   Customers: 117
+   Strategy: Value Preservation
+   Investment per Customer: ₹2,500
+   Total Investment: ₹292,500
+   Expected Retention Rate: 85%
+   Revenue Saved: ₹103,324,297
+   ROI Ratio: 353.2x
+   Key Tactics:
+   • Targeted retention campaigns
+   • Product recommendation optimization
+   • Service quality improvements
+   • Proactive issue resolution
+
+📊 VIP AT-RISK:
+   Customers: 30
+   Strategy: White Glove Service
+   Investment per Customer: ₹10,000
+   Total Investment: ₹300,000
+   Expected Retention Rate: 60%
+   Revenue Saved: ₹71,045,429
+   ROI Ratio: 236.8x
+   Key Tactics:
+   • Personal account manager assignment
+   • Exclusive VIP customer service line
+   • Premium product early access
+   • Personalized offers and experiences
+
+📊 PREMIUM LOST:
+   Customers: 50
+   Strategy: Premium Engagement
+   Investment per Customer: ₹5,000
+   Total Investment: ₹250,000
+   Expected Retention Rate: 25%
+   Revenue Saved: ₹24,296,330
+   ROI Ratio: 97.2x
+   Key Tactics:
+   • Dedicated premium support team
+   • Loyalty program tier upgrades
+   • Exclusive discounts and promotions
+   • Priority customer feedback integration
+
+📊 MEDIUM VALUE OCCASIONAL:
+   Customers: 265
+   Strategy: Efficient Retention
+   Investment per Customer: ₹1,000
+   Total Investment: ₹265,000
+   Expected Retention Rate: 85%
+   Revenue Saved: ₹70,259,547
+   ROI Ratio: 265.1x
+   Key Tactics:
+   • Automated email retention campaigns
+   • General discount promotions
+   • Customer satisfaction surveys
+   • Standard customer service
+
+📊 MEDIUM VALUE REGULAR:
+   Customers: 183
+   Strategy: Efficient Retention
+   Investment per Customer: ₹1,000
+   Total Investment: ₹183,000
+   Expected Retention Rate: 85%
+   Revenue Saved: ₹64,031,813
+   ROI Ratio: 349.9x
+   Key Tactics:
+   • Automated email retention campaigns
+   • General discount promotions
+   • Customer satisfaction surveys
+   • Standard customer service
+
+📊 PREMIUM LOYAL:
+   Customers: 24
+   Strategy: Premium Engagement
+   Investment per Customer: ₹5,000
+   Total Investment: ₹120,000
+   Expected Retention Rate: 85%
+   Revenue Saved: ₹40,915,580
+   ROI Ratio: 341.0x
+   Key Tactics:
+   • Dedicated premium support team
+   • Loyalty program tier upgrades
+   • Exclusive discounts and promotions
+   • Priority customer feedback integration
+
+📊 PREMIUM AT-RISK:
+   Customers: 23
+   Strategy: Premium Engagement
+   Investment per Customer: ₹5,000
+   Total Investment: ₹115,000
+   Expected Retention Rate: 60%
+   Revenue Saved: ₹26,042,981
+   ROI Ratio: 226.5x
+   Key Tactics:
+   • Dedicated premium support team
+   • Loyalty program tier upgrades
+   • Exclusive discounts and promotions
+   • Priority customer feedback integration
+
+📊 VIP CHAMPIONS:
+   Customers: 11
+   Strategy: White Glove Service
+   Investment per Customer: ₹10,000
+   Total Investment: ₹110,000
+   Expected Retention Rate: 85%
+   Revenue Saved: ₹35,672,491
+   ROI Ratio: 324.3x
+   Key Tactics:
+   • Personal account manager assignment
+   • Exclusive VIP customer service line
+   • Premium product early access
+   • Personalized offers and experiences
+
+💰 EXECUTIVE SUMMARY:
+========================================
+Total Investment Required: ₹3,658,500
+Total Revenue Saved: ₹621,631,530
+Overall ROI: 169.9x
+Net Benefit: ₹617,973,030
+        </pre></div>
+
+        <div class="insights-box">
+    <h4>🎯 WHY Segment-Specific Strategies are Game-Changing:</h4>
+    <p>Tailored retention strategies optimize ROI by matching investment levels to customer value and risk. For example, a 'VIP Champion' receiving a ₹10K investment can generate an incredible <strong>324.3x ROI</strong>, while generic, one-size-fits-all approaches waste budget on the wrong customers.</p>
+    
+    <h4>🔍 WHAT Strategy Analysis Reveals:</h4>
+    <ul>
+        <li><strong>Exceptional ROI:</strong> An estimated <strong>169.9x overall return</strong> on the retention investment — a figure that makes this program the highest-impact priority.</li>
+        <li><strong>Net Benefit:</strong> A projected <strong>net benefit of over ₹61.8 crores</strong> after accounting for all investment costs, representing massive value creation.</li>
+        <li><strong>Strategic Focus:</strong> VIP and Premium segments deserve the personalized "white glove" investment, as they consistently deliver the highest returns and protect the most value.</li>
+        <li><strong>Immediate Action:</strong> The 'VIP At-Risk' segment is the most urgent priority, offering a <strong>236.8x ROI</strong> for preventing high-value churn.</li>
+    </ul>
+    
+    <h4>💡 EXECUTIVE IMPLEMENTATION PRIORITIES:</h4>
+    <ul>
+        <li><strong>Week 1:</strong> Immediately implement 'VIP At-Risk' interventions to <strong>prevent over ₹7.1 crores in potential losses</strong>.</li>
+        <li><strong>Week 2-4:</strong> Launch the defined Premium and High-Value retention and win-back programs.</li>
+        <li><strong>Month 2-3:</strong> Scale the automated retention and win-back systems for the Medium Value segments.</li>
+        <li><strong>Budget Approval:</strong> A total investment of <strong>₹36.6 lakhs</strong> is required to save an estimated <strong>₹62.2 crores in lifetime revenue</strong>.</li>
+    </ul>
+</div>
+
+<div class="learning-tip">
+    <h4>✅ Key Learning Points:</h4>
+    <ul>
+        <li><strong>ROI-Based Investment:</strong> A percentage of CLV approach ensures that retention spending is always profitable and proportionate to value.</li>
+        <li><strong>Risk-Adjusted Returns:</strong> Applying different estimated retention rates based on customer status ('Active', 'At-Risk', 'Lost') is key to realistic forecasting.</li>
+        <li><strong>Dictionary Data Structures:</strong> Using nested dictionaries is an effective way to store and manage a complex strategic framework with multiple attributes.</li>
+        <li><strong>Business Case Development:</strong> The final output is a quantified investment justification with clear ROI metrics, perfect for executive review.</li>
+    </ul>
+</div>
+
+    <div class="section">
+        <h3>STEP 3E: Actionable Customer Priority Matrix & Implementation Roadmap</h3>
+        <p><strong>Analytical Purpose:</strong> Create executive-ready priority matrix and implementation timeline for RetailMax's customer retention recovery program, ensuring maximum revenue impact within resource constraints.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 3E: Implementation Priority Matrix and Action Plan
+# BUSINESS OBJECTIVE: Convert analysis into executable retention program
+# DELIVERABLE: CEO-ready implementation roadmap with timelines and ownership</span>
+
+<span class="python-keyword">def</span> <span class="python-function">create_priority_matrix_and_roadmap</span>(segment_data, retention_strategies):
+    <span class="python-string">"""
+    Create executive priority matrix and implementation roadmap
+    Returns: Priority rankings and actionable implementation plan
+    """</span>
+    
+    <span class="python-function">print</span>(<span class="python-string">"📅 CREATING IMPLEMENTATION PRIORITY MATRIX"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+    
+    <span class="code-comment"># Create priority matrix based on impact vs effort</span>
+    priority_matrix = []
+    
+    <span class="python-keyword">for</span> segment, strategy <span class="python-keyword">in</span> retention_strategies.<span class="python-function">items</span>():
+        
+        <span class="code-comment"># Calculate implementation complexity (effort)</span>
+        customers = strategy[<span class="python-string">'customers'</span>]
+        investment_per_customer = strategy[<span class="python-string">'investment_per_customer'</span>]
+        
+        <span class="code-comment"># Effort score (1-10): complexity of implementation</span>
+        <span class="python-keyword">if</span> <span class="python-string">'VIP'</span> <span class="python-keyword">in</span> segment:
+            effort_score = 8  <span class="code-comment"># High touch, personal service</span>
+        <span class="python-keyword">elif</span> <span class="python-string">'Premium'</span> <span class="python-keyword">in</span> segment:
+            effort_score = 6  <span class="code-comment"># Structured programs</span>
+        <span class="python-keyword">elif</span> <span class="python-string">'High Value'</span> <span class="python-keyword">in</span> segment:
+            effort_score = 4  <span class="code-comment"># Targeted campaigns</span>
+        <span class="python-keyword">else</span>:
+            effort_score = 2  <span class="code-comment"># Automated systems</span>
+        
+        <span class="code-comment"># Impact score (1-10): revenue and strategic importance</span>
+        revenue_saved_billions = strategy[<span class="python-string">'revenue_saved'</span>] / 1000000000
+        impact_score = <span class="python-function">min</span>(10, revenue_saved_billions * 8)  <span class="code-comment"># Scale to 1-10</span>
+        
+        <span class="code-comment"># Time urgency (1-5): how quickly action is needed</span>
+        <span class="python-keyword">if</span> <span class="python-string">'At-Risk'</span> <span class="python-keyword">in</span> segment:
+            urgency_score = 5  <span class="code-comment"># Immediate action needed</span>
+        <span class="python-keyword">elif</span> <span class="python-string">'Lost'</span> <span class="python-keyword">in</span> segment:
+            urgency_score = 4  <span class="code-comment"># Quick winback opportunity</span>
+        <span class="python-keyword">elif</span> <span class="python-string">'Champions'</span> <span class="python-keyword">in</span> segment <span class="python-keyword">or</span> <span class="python-string">'Loyal'</span> <span class="python-keyword">in</span> segment:
+            urgency_score = 3  <span class="code-comment"># Preventive action</span>
+        <span class="python-keyword">else</span>:
+            urgency_score = 2  <span class="code-comment"># Standard maintenance</span>
+        
+        <span class="code-comment"># Calculate overall priority score</span>
+        priority_score = (impact_score * 0.5) + (urgency_score * 0.3) + ((10 - effort_score) * 0.2)
+        
+        priority_matrix.<span class="python-function">append</span>({
+            <span class="python-string">'segment'</span>: segment,
+            <span class="python-string">'customers'</span>: customers,
+            <span class="python-string">'impact_score'</span>: impact_score,
+            <span class="python-string">'effort_score'</span>: effort_score,
+            <span class="python-string">'urgency_score'</span>: urgency_score,
+            <span class="python-string">'priority_score'</span>: priority_score,
+            <span class="python-string">'revenue_saved'</span>: strategy[<span class="python-string">'revenue_saved'</span>],
+            <span class="python-string">'total_investment'</span>: strategy[<span class="python-string">'total_investment'</span>],
+            <span class="python-string">'roi_ratio'</span>: strategy[<span class="python-string">'roi_ratio'</span>]
+        })
+    
+    <span class="code-comment"># Convert to DataFrame and sort by priority</span>
+    priority_df = pd.<span class="python-function">DataFrame</span>(priority_matrix)
+    priority_df = priority_df.<span class="python-function">sort_values</span>(<span class="python-string">'priority_score'</span>, ascending=<span class="python-keyword">False</span>)
+    
+    <span class="code-comment"># FIXED: Better phase allocation logic</span>
+    <span class="python-function">print</span>(<span class="python-string">"\n🚀 IMPLEMENTATION ROADMAP (90-DAY RECOVERY PLAN):"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+    
+    phase_allocation = {
+        <span class="python-string">'Phase 1 (Days 1-14): Emergency Intervention'</span>: [],
+        <span class="python-string">'Phase 2 (Days 15-45): Strategic Implementation'</span>: [],
+        <span class="python-string">'Phase 3 (Days 46-90): Scale & Optimize'</span>: []
+    }
+    
+    <span class="code-comment"># IMPROVED: Allocate segments to phases based on multiple criteria</span>
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> priority_df.<span class="python-function">iterrows</span>():
+        segment_name = row[<span class="python-string">'segment'</span>]
+        priority = row[<span class="python-string">'priority_score'</span>]
+        
+        <span class="code-comment"># Phase 1: Emergency - At-Risk customers requiring immediate intervention</span>
+        <span class="python-keyword">if</span> <span class="python-string">'At-Risk'</span> <span class="python-keyword">in</span> segment_name:
+            phase_allocation[<span class="python-string">'Phase 1 (Days 1-14): Emergency Intervention'</span>].<span class="python-function">append</span>(row)
+        
+        <span class="code-comment"># Phase 2: Strategic - High-value active customers and premium segments</span>
+        <span class="python-keyword">elif</span> (<span class="python-string">'VIP'</span> <span class="python-keyword">in</span> segment_name <span class="python-keyword">and</span> <span class="python-string">'Lost'</span> <span class="python-keyword">not</span> <span class="python-keyword">in</span> segment_name) <span class="python-keyword">or</span> \
+             (<span class="python-string">'Premium'</span> <span class="python-keyword">in</span> segment_name <span class="python-keyword">and</span> <span class="python-string">'Lost'</span> <span class="python-keyword">not</span> <span class="python-keyword">in</span> segment_name) <span class="python-keyword">or</span> \
+             (<span class="python-string">'High Value'</span> <span class="python-keyword">in</span> segment_name <span class="python-keyword">and</span> <span class="python-string">'Lost'</span> <span class="python-keyword">not</span> <span class="python-keyword">in</span> segment_name):
+            phase_allocation[<span class="python-string">'Phase 2 (Days 15-45): Strategic Implementation'</span>].<span class="python-function">append</span>(row)
+        
+        <span class="code-comment"># Phase 3: Scale & Optimize - Lower priority and lost customers</span>
+        <span class="python-keyword">else</span>:
+            phase_allocation[<span class="python-string">'Phase 3 (Days 46-90): Scale & Optimize'</span>].<span class="python-function">append</span>(row)
+    
+    <span class="code-comment"># Display detailed roadmap</span>
+    total_phase_investment = 0
+    total_phase_revenue = 0
+    
+    <span class="python-keyword">for</span> phase, segments <span class="python-keyword">in</span> phase_allocation.<span class="python-function">items</span>():
+        <span class="python-function">print</span>(<span class="python-string">f"\n📋 {phase}:"</span>)
+        phase_investment = <span class="python-function">sum</span>([seg[<span class="python-string">'total_investment'</span>] <span class="python-keyword">for</span> seg <span class="python-keyword">in</span> segments])
+        phase_revenue = <span class="python-function">sum</span>([seg[<span class="python-string">'revenue_saved'</span>] <span class="python-keyword">for</span> seg <span class="python-keyword">in</span> segments])
+        
+        <span class="python-function">print</span>(<span class="python-string">f"   Investment: ₹{phase_investment:,.0f}"</span>)
+        <span class="python-function">print</span>(<span class="python-string">f"   Revenue Impact: ₹{phase_revenue:,.0f}"</span>)
+        <span class="python-function">print</span>(<span class="python-string">f"   Phase ROI: {phase_revenue/phase_investment:.1f}x"</span> <span class="python-keyword">if</span> phase_investment > 0 <span class="python-keyword">else</span> <span class="python-string">"N/A"</span>)
+        <span class="python-function">print</span>(<span class="python-string">"   Segments:"</span>)
+        
+        <span class="python-keyword">for</span> segment <span class="python-keyword">in</span> segments:
+            <span class="python-function">print</span>(<span class="python-string">f"   • {segment['segment']} ({segment['customers']:,} customers, ₹{segment['revenue_saved']:,.0f} revenue)"</span>)
+        
+        total_phase_investment += phase_investment
+        total_phase_revenue += phase_revenue
+    
+    <span class="code-comment"># Create action items for immediate execution</span>
+    <span class="python-function">print</span>(<span class="python-string">f"\n⚡ IMMEDIATE ACTION ITEMS (Next 48 Hours):"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+    
+    immediate_actions = [
+        <span class="python-string">"📞 Contact all VIP At-Risk customers personally (CEO/Sales Director calls)"</span>,
+        <span class="python-string">"🎁 Prepare exclusive retention offers for VIP Champions"</span>, 
+        <span class="python-string">"👥 Assign dedicated account managers to top 100 VIP customers"</span>,
+        <span class="python-string">"📧 Launch emergency email campaigns for Premium At-Risk segment"</span>,
+        <span class="python-string">"💰 Secure ₹5 crore emergency retention budget approval"</span>,
+        <span class="python-string">"📊 Setup daily retention tracking dashboard for executive monitoring"</span>
+    ]
+    
+    <span class="python-keyword">for</span> i, action <span class="python-keyword">in</span> <span class="python-function">enumerate</span>(immediate_actions, 1):
+        <span class="python-function">print</span>(<span class="python-string">f"{i}. {action}"</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n💰 TOTAL PROGRAM SUMMARY:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 30)
+    <span class="python-function">print</span>(<span class="python-string">f"Total Investment: ₹{total_phase_investment:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"Total Revenue Saved: ₹{total_phase_revenue:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"Net Benefit: ₹{total_phase_revenue - total_phase_investment:,.0f}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"Program ROI: {total_phase_revenue/total_phase_investment:.1f}x"</span>)
+    
+    <span class="python-keyword">return</span> priority_df, phase_allocation
+
+<span class="code-comment"># Create comprehensive implementation roadmap</span>
+priority_matrix, implementation_phases = <span class="python-function">create_priority_matrix_and_roadmap</span>(customer_segments_df, retention_strategies)
+
+<span class="code-comment"># Display priority matrix</span>
+<span class="python-function">print</span>(<span class="python-string">"\n🎯 EXECUTIVE PRIORITY MATRIX:"</span>)
+<span class="python-function">print</span>(priority_matrix[[
+    <span class="python-string">'segment'</span>, <span class="python-string">'customers'</span>, <span class="python-string">'priority_score'</span>, <span class="python-string">'impact_score'</span>, 
+    <span class="python-string">'urgency_score'</span>, <span class="python-string">'effort_score'</span>, <span class="python-string">'roi_ratio'</span>
+]].<span class="python-function">round</span>(1))</div>
+
+        <h4>Expected Implementation Roadmap Output:</h4>
+        <div class="output-example"><pre>
+📅 CREATING IMPLEMENTATION PRIORITY MATRIX
+==================================================
+
+🚀 IMPLEMENTATION ROADMAP (90-DAY RECOVERY PLAN):
+============================================================
+
+📋 Phase 1 (Days 1-14): Emergency Intervention:
+   Investment: ₹415,000
+   Revenue Impact: ₹97,088,411
+   Phase ROI: 233.9x
+   Segments:
+   • Premium At-Risk (23 customers, ₹26,042,981 revenue)
+   • VIP At-Risk (30 customers, ₹71,045,429 revenue)
+
+📋 Phase 2 (Days 15-45): Strategic Implementation:
+   Investment: ₹522,500
+   Revenue Impact: ₹179,912,367
+   Phase ROI: 344.3x
+   Segments:
+   • High Value Stable (117 customers, ₹103,324,297 revenue)
+   • Premium Loyal (24 customers, ₹40,915,580 revenue)
+   • VIP Champions (11 customers, ₹35,672,491 revenue)
+
+📋 Phase 3 (Days 46-90): Scale & Optimize:
+   Investment: ₹2,721,000
+   Revenue Impact: ₹344,630,752
+   Phase ROI: 126.7x
+   Segments:
+   • Medium Value Lost (1,013 customers, ₹67,671,797 revenue)
+   • High Value Lost (176 customers, ₹46,608,146 revenue)
+   • Medium Value Occasional (265 customers, ₹70,259,547 revenue)
+   • Medium Value Regular (183 customers, ₹64,031,813 revenue)
+   • Premium Lost (50 customers, ₹24,296,330 revenue)
+   • VIP Lost (57 customers, ₹71,763,119 revenue)
+
+⚡ IMMEDIATE ACTION ITEMS (Next 48 Hours):
+==================================================
+1. 📞 Contact all VIP At-Risk customers personally (CEO/Sales Director calls)
+2. 🎁 Prepare exclusive retention offers for VIP Champions
+3. 👥 Assign dedicated account managers to top 100 VIP customers
+4. 📧 Launch emergency email campaigns for Premium At-Risk segment
+5. 💰 Secure ₹5 crore emergency retention budget approval
+6. 📊 Setup daily retention tracking dashboard for executive monitoring
+
+💰 TOTAL PROGRAM SUMMARY:
+==============================
+Total Investment: ₹3,658,500
+Total Revenue Saved: ₹621,631,530
+Net Benefit: ₹617,973,030
+Program ROI: 169.9x
+
+🎯 EXECUTIVE PRIORITY MATRIX:
+==============================
+      segment                  customers  priority_score  impact_score  urgency_score  effort_score  roi_ratio
+1     Medium Value Lost             1013             3.1           0.5              4             2       66.8
+2     High Value Lost                176             2.6           0.4              4             4      105.9
+6     Medium Value Occasional        265             2.5           0.6              2             2      265.1
+7     Medium Value Regular           183             2.5           0.5              2             2      349.9
+9     Premium At-Risk                 23             2.4           0.2              5             6      226.5
+3     High Value Stable              117             2.2           0.8              2             4      353.2
+4     VIP At-Risk                     30             2.2           0.6              5             8      236.8
+5     Premium Lost                    50             2.1           0.2              4             6       97.2
+0     VIP Lost                        57             1.9           0.6              4             8      125.9
+8     Premium Loyal                   24             1.9           0.3              3             6      341.0
+10    VIP Champions                   11             1.4           0.3              3             8      324.3
+        </pre></div>
+
+        <div class="final-output">
+    <h2>📊 V1.3 COMPREHENSIVE CLV & SEGMENTATION ANALYSIS</h2>
+    <table class="output-table">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Business Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Total Portfolio CLV</td>
+                <td><strong>₹137.3 Crores</strong></td>
+                <td>Total projected customer value based on current modeling.</td>
+            </tr>
+            <tr>
+                <td>Active Customer CLV</td>
+                <td><strong>₹130.5 Crores</strong></td>
+                <td>Immediate value (95% of total) requiring retention protection.</td>
+            </tr>
+            <tr>
+                <td>Customer Segments Created</td>
+                <td><strong>11 Segments</strong></td>
+                <td>Actionable groups for targeted retention and win-back campaigns.</td>
+            </tr>
+            <tr>
+                <td>VIP Customers (Top 5%)</td>
+                <td><strong>98 customers</strong></td>
+                <td>Represents <strong>32.6% of total CLV</strong> - the highest retention priority.</td>
+            </tr>
+            <tr>
+                <td>Retention Investment Required</td>
+                <td><strong>₹36.6 Lakhs</strong></td>
+                <td>Lean, data-driven budget for a comprehensive retention program.</td>
+            </tr>
+            <tr>
+                <td>Projected Revenue Saved</td>
+                <td><strong>₹62.2 Crores</strong></td>
+                <td>Total revenue recovery expected from the retention program.</td>
+            </tr>
+            <tr>
+                <td>Program ROI</td>
+                <td><strong>169.9x</strong></td>
+                <td>Exceptional and highly compelling return on retention investment.</td>
+            </tr>
+            <tr>
+                <td>Implementation Timeline</td>
+                <td><strong>90 Days</strong></td>
+                <td>A rapid, phased approach to maximize immediate impact.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+        <div class="insights-box">
+    <h4>🎯 WHY Implementation Roadmap is Business-Critical:</h4>
+    <p>A phased implementation approach ensures maximum impact within resource constraints. Emergency intervention on 'At-Risk' customers in the first 14 days can prevent <strong>over ₹9.7 crore</strong> in immediate potential losses.</p>
+    
+    <h4>🔍 WHAT Roadmap Analysis Provides:</h4>
+    <ul>
+        <li><strong>Immediate Action Plan:</strong> 6 critical actions for the next 48 hours to stop high-value revenue leakage.</li>
+        <li><strong>Phased Approach:</strong> A 90-day program balancing urgency with operational feasibility.</li>
+        <li><strong>Resource Allocation:</strong> Clear investment priorities based on segment value, risk, and ROI.</li>
+        <li><strong>Success Metrics:</strong> Quantified financial outcomes for executive tracking and accountability.</li>
+    </ul>
+    
+    <h4>💡 EXECUTIVE DECISION SUPPORT:</h4>
+    <ul>
+        <li><strong>Budget Justification:</strong> A <strong>₹36.6 lakh investment</strong> for a projected <strong>₹62.2 crore revenue recovery</strong>.</li>
+        <li><strong>Risk Mitigation:</strong> Immediate focus on the highest-risk, highest-value customer segments first.</li>
+        <li><strong>Competitive Advantage:</strong> A customer-centric approach that builds long-term loyalty and market share.</li>
+        <li><strong>Scalable Framework:</strong> The segmentation model can be reused for ongoing customer management and marketing.</li>
+    </ul>
+</div>
+
+
+        <div class="learning-tip">
+    <h4>✅ Key Learning Points:</h4>
+    <ul>
+        <li><strong>Priority Scoring:</strong> Multi-factor scoring combines impact, urgency, and effort for optimal decision-making.</li>
+        <li><strong>Phased Implementation:</strong> Breaking a large program into manageable, high-impact phases is key to success.</li>
+        <li><strong>Action Orientation:</strong> The final step of any analysis is to convert insights into specific, executable actions.</li>
+        <li><strong>Executive Communication:</strong> Presenting complex technical analysis in the language of business (ROI, net benefit, strategic priorities).</li>
+    </ul>
+</div>
+</div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>✅ VALIDATION & TROUBLESHOOTING</h2>
+        
+        <div class="validation-box">
+            <h3>Segmentation Validation Queries</h3>
+            <div class="code-block"><span class="code-comment"># Validation 1: Verify segment distribution makes business sense</span>
+segment_validation = customer_segments_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_segment'</span>).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+    <span class="python-string">'customer_lifetime_value'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>],
+    <span class="python-string">'frequency'</span>: <span class="python-string">'mean'</span>,
+    <span class="python-string">'recency_days'</span>: <span class="python-string">'mean'</span>
+})
+
+<span class="python-function">print</span>(<span class="python-string">"🔍 SEGMENT VALIDATION:"</span>)
+<span class="python-function">print</span>(segment_validation)
+
+<span class="code-comment"># Validation 2: Check CLV calculation accuracy</span>
+sample_customer = customer_clv_df.<span class="python-function">iloc</span>[0]
+manual_clv = sample_customer[<span class="python-string">'avg_order_value'</span>] * sample_customer[<span class="python-string">'annual_frequency'</span>] * sample_customer[<span class="python-string">'estimated_lifespan_years'</span>]
+calculated_clv = sample_customer[<span class="python-string">'customer_lifetime_value'</span>]
+
+<span class="python-function">print</span>(<span class="python-string">f"Manual CLV: ₹{manual_clv:,.0f}, Calculated CLV: ₹{calculated_clv:,.0f}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Validation: {'✅ PASS' if abs(manual_clv - calculated_clv) < 1 else '❌ FAIL'}"</span>)</div>
+        </div>
+
+        <div class="warning-box">
+            <h3>Common Issues & Solutions</h3>
+            <ul>
+                <li><strong>CLV Extremely High/Low:</strong> Check lifespan estimation logic and data quality</li>
+                <li><strong>Uneven Segments:</strong> Adjust percentile thresholds for better distribution</li>
+                <li><strong>Negative CLV:</strong> Handle data edge cases with .fillna() and conditional logic</li>
+                <li><strong>Memory Issues:</strong> Use chunking for very large datasets or sample data</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="summary-section">
+    <h2>📋 V1.3 COMPREHENSIVE SUMMARY</h2>
+    
+    <h3>🎯 CUSTOMER SEGMENTATION ACHIEVEMENTS</h3>
+    <div class="validation-box">
+        <h4>Strategic Analysis Completed:</h4>
+        <ul>
+            <li><strong>Customer Behavior Analysis:</strong> RFM framework applied to <strong>1,949 customers</strong> with comprehensive metrics.</li>
+            <li><strong>Lifetime Value Calculation:</strong> <strong>₹137.3 crore</strong> total portfolio CLV quantified using a multi-factor predictive model.</li>
+            <li><strong>Strategic Segmentation:</strong> <strong>11 actionable customer segments</strong> created based on value and engagement.</li>
+            <li><strong>Retention Strategy Framework:</strong> Segment-specific tactics with a <strong>₹36.6 lakh investment plan</strong>.</li>
+            <li><strong>Implementation Roadmap:</strong> A 90-day phased recovery plan with immediate action items ready for execution.</li>
+        </ul>
+    </div>
+
+    <h3>💡 STRATEGIC BUSINESS READINESS</h3>
+    <div class="info-box">
+        <h4>Executive Decision Support:</h4>
+        <ul>
+            <li><strong>Revenue Recovery Plan:</strong> <strong>₹62.2 crore</strong> potential revenue saved through targeted retention.</li>
+            <li><strong>Investment Justification:</strong> A <strong>169.9x ROI</strong> demonstrates a compelling and undeniable business case.</li>
+            <li><strong>Priority Framework:</strong> VIP and At-Risk segments identified for immediate focus in Phase 1.</li>
+            <li><strong>Action Orientation:</strong> A 48-hour immediate action plan is ready for CEO-level execution.</li>
+        </ul>
+    </div>
+
+    <h3>🔧 ADVANCED TECHNICAL SKILLS MASTERED</h3>
+    <div class="learning-tip">
+        <h4>Professional Analytics Competencies:</h4>
+        <ul>
+            <li><strong>Customer Analytics:</strong> RFM analysis, behavioral profiling, and engagement assessment.</li>
+            <li><strong>Financial Modeling:</strong> CLV calculation, investment planning, and ROI analysis.</li>
+            <li><strong>Strategic Segmentation:</strong> Value-based customer grouping with actionable characteristics.</li>
+            <li><strong>Business Planning:</strong> Strategy development, resource allocation, and implementation roadmaps.</li>
+            <li><strong>Executive Communication:</strong> Converting technical analysis to business recommendations.</li>
+        </ul>
+    </div>
+
+        <h3>🚀 NEXT STEPS PREPARATION</h3>
+        <div class="objective-box">
+            <h4>Foundation for V1.4 - Geographic & Product Analysis:</h4>
+            <p><strong>V1.4 Focus:</strong> "Where and what is driving the retention crisis?" - Geographic and product-based insights</p>
+            <p><strong>Technical Advancement:</strong> Multi-dimensional analysis combining customer, geographic, and product data</p>
+            <p><strong>Business Context:</strong> Identifying specific markets and products requiring targeted intervention</p>
+            <p><strong>Strategic Value:</strong> Localizing retention efforts for maximum operational efficiency</p>
+        </div>
+
+        <div class="final-output">
+    <h3>🎯 V1.3 DELIVERABLE STATUS</h3>
+    <table class="output-table">
+        <thead>
+            <tr>
+                <th>Deliverable</th>
+                <th>Status</th>
+                <th>Business Value</th>
+                <th>Executive Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Customer Behavioral Analysis</td>
+                <td>✅ COMPLETE</td>
+                <td>RFM metrics for all <strong>1,949 customers</strong></td>
+                <td>Data-driven customer understanding</td>
+            </tr>
+            <tr>
+                <td>Customer Lifetime Value</td>
+                <td>✅ COMPLETE</td>
+                <td><strong>₹137.3 crore</strong> portfolio quantified</td>
+                <td>Investment decision framework</td>
+            </tr>
+            <tr>
+                <td>Strategic Segmentation</td>
+                <td>✅ COMPLETE</td>
+                <td><strong>11 actionable customer segments</strong></td>
+                <td>Targeted retention strategies</td>
+            </tr>
+            <tr>
+                <td>Retention Strategy Framework</td>
+                <td>✅ COMPLETE</td>
+                <td><strong>169.9x ROI</strong> retention program</td>
+                <td><strong>₹62.2 crore</strong> recovery potential</td>
+            </tr>
+            <tr>
+                <td>Implementation Roadmap</td>
+                <td>✅ COMPLETE</td>
+                <td>90-day phased execution plan</td>
+                <td>Immediate 48-hour action items</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+    <div class="insights-box">
+        <h4>🌟 TRANSFORMATION MILESTONE ACHIEVED</h4>
+        <p><strong>V1.3 represents a critical transformation point:</strong> You've evolved from basic data analysis to strategic business consulting. You can now quantify customer value, create actionable segments, and develop investment-grade retention strategies that executives can confidently present to boards of directors.</p>
+        
+        <h4>🎯 PROFESSIONAL READINESS INDICATORS:</h4>
+        <ul>
+            <li><strong>Strategic Thinking:</strong> Connecting customer data to business strategy and financial outcomes.</li>
+            <li><strong>Executive Communication:</strong> Presenting complex analysis in business-focused language.</li>
+            <li><strong>Investment Planning:</strong> ROI-based decision frameworks with quantified business cases.</li>
+            <li><strong>Implementation Focus:</strong> Converting analysis to actionable plans with timelines and ownership.</li>
+        </ul>
+    </div>
+</div>
+
+    <div class="footer">
+        <p><strong>© 2025 Skill AI Path. All Rights Reserved.</strong></p>
+        <p>Created by: Viresh Gendle | tech@skillaipath.com | skillaipath.com</p>
+        <p>Licensed for educational and internal business use. Attribution required when sharing. Commercial redistribution prohibited.</p>
+    </div>
+</body>
+</html>
