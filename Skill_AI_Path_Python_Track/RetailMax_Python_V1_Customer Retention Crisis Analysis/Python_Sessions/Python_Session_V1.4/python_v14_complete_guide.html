@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python V1.4: Geographic & Product-Based Insights - Complete Analysis Framework</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            page-break-inside: avoid;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 8px;
+        }
+        
+        .section h3 {
+            color: #34495e;
+            font-size: 1.3em;
+            margin: 20px 0 12px 0;
+        }
+        
+        .section h4 {
+            color: #2980b9;
+            font-size: 1.1em;
+            margin: 15px 0 8px 0;
+        }
+        
+        .business-question {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .objective-box {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            border: 1px solid #4a5568;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        .output-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        
+        .output-table th {
+            background: #34495e;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #2c3e50;
+        }
+        
+        .output-table td {
+            padding: 8px 10px;
+            border: 1px solid #bdc3c7;
+            background: white;
+        }
+        
+        .output-table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+        
+        .learning-tip {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .learning-tip h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .validation-box {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .warning-box {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .insights-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .insights-box h4 {
+            color: #0066cc;
+            margin-bottom: 8px;
+        }
+        
+        .final-output {
+            background: #e6f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #0066cc;
+        }
+        
+        .summary-section {
+            background: #f0f8f0;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 3px solid #27ae60;
+        }
+        
+        .summary-section h2 {
+            color: #2d5a2d;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        
+        .breakdown-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .breakdown-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .breakdown-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .code-comment {
+            color: #a0aec0;
+            font-style: italic;
+        }
+        
+        .python-keyword {
+            color: #63b3ed;
+            font-weight: bold;
+        }
+        
+        .python-function {
+            color: #f687b3;
+            font-weight: bold;
+        }
+        
+        .python-string {
+            color: #68d391;
+        }
+        
+        .output-example {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        
+        .screenshot-placeholder {
+            background: #ecf0f1;
+            border: 2px dashed #bdc3c7;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #6c757d;
+            font-size: 12px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media print {
+            body {
+                font-size: 11px;
+            }
+            
+            .section {
+                margin-bottom: 20px;
+            }
+            
+            .code-block {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🗺️ PYTHON V1.4: GEOGRAPHIC & PRODUCT-BASED INSIGHTS</h1>
+        <h2>Mapping the Crisis: Where & What is Driving Customer Loss</h2>
+        <p>"Where exactly are we losing customers and what products are causing the bleeding?" - Surgical Crisis Identification</p>
+    </div>
+
+    <div class="business-question">
+        <h3>📋 BUSINESS QUESTION: "Which cities and products are driving the retention crisis?"</h3>
+        <p><strong>Strategic Objective:</strong> Identify specific geographic hotspots and problematic product categories causing revenue risk</p>
+        <p><strong>Executive Context:</strong> Enable targeted interventions instead of expensive company-wide fixes</p>
+    </div>
+
+    <div class="section">
+        <h2>🏢 BUSINESS CONTEXT - From Broad Crisis to Surgical Solutions</h2>
+        
+        <div class="objective-box">
+            <h3>Why Geographic & Product Analysis is Critical:</h3>
+            <ul>
+                <li><strong>Resource Optimization:</strong> Fix specific problems instead of everything everywhere</li>
+                <li><strong>Speed to Recovery:</strong> Targeted fixes deploy faster than company-wide changes</li>
+                <li><strong>Cost Efficiency:</strong> ₹2 crore targeted fix vs ₹10 crore universal solution</li>
+                <li><strong>Executive Credibility:</strong> Specific recommendations show analytical precision</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h3>Why Generic Solutions Fail in Retention Crises:</h3>
+            <ul>
+                <li><strong>Wrong Diagnosis:</strong> Mumbai delivery issues ≠ Chennai product quality problems</li>
+                <li><strong>Resource Waste:</strong> Improving everything dilutes impact and increases costs</li>
+                <li><strong>Timeline Delays:</strong> Universal fixes take 6+ months, targeted fixes take 2-4 weeks</li>
+                <li><strong>Measurement Difficulty:</strong> Hard to prove ROI when fixing everything simultaneously</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Strategic Value of Localized Analysis:</h3>
+            <ul>
+                <li><strong>Precise Targeting:</strong> Identify exact cities with retention problems</li>
+                <li><strong>Product Intelligence:</strong> Pinpoint categories driving customer dissatisfaction</li>
+                <li><strong>Resource Allocation:</strong> Deploy customer success teams where impact is highest</li>
+                <li><strong>Quick Wins:</strong> Generate immediate improvements to build momentum</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🧩 STEP-BY-STEP ANALYTICAL APPROACH</h2>
+        
+        <h3>STEP 4A: Geographic Churn Pattern Analysis</h3>
+        <p><strong>Analytical Purpose:</strong> Identify cities and regions with abnormally high customer churn rates to enable targeted retention interventions.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 4A: Geographic Churn Hotspot Identification (FIXED VERSION)
+# BUSINESS OBJECTIVE: Find regions bleeding customers at above-average rates
+# STRATEGIC VALUE: Enable surgical intervention instead of expensive universal fixes</span>
+
+<span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+<span class="python-keyword">from</span> datetime <span class="python-keyword">import</span> datetime, timedelta
+
+<span class="code-comment"># Load RetailMax datasets</span>
+customers_df = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/customers.csv'</span>)
+orders_df = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../data/orders.csv'</span>)
+
+<span class="python-function">print</span>(<span class="python-string">"🗺️ GEOGRAPHIC CHURN ANALYSIS INITIATED"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+
+<span class="code-comment"># Convert dates and establish consistent cutoff</span>
+orders_df[<span class="python-string">'order_date'</span>] = pd.<span class="python-function">to_datetime</span>(orders_df[<span class="python-string">'order_date'</span>])
+latest_date = orders_df[<span class="python-string">'order_date'</span>].<span class="python-function">max</span>()
+cutoff_date = latest_date - timedelta(days=90)
+
+<span class="python-function">print</span>(<span class="python-string">f"📅 Analysis Date: {latest_date.strftime('%Y-%m-%d')}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🔄 Churn Cutoff: {cutoff_date.strftime('%Y-%m-%d')}"</span>)
+
+<span class="code-comment"># Calculate last order date per customer</span>
+customer_last_order = orders_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>)[<span class="python-string">'order_date'</span>].<span class="python-function">max</span>().<span class="python-function">reset_index</span>()
+customer_last_order.<span class="python-function">columns</span> = [<span class="python-string">'customer_id'</span>, <span class="python-string">'last_order_date'</span>]
+
+<span class="code-comment"># Calculate SIMPLE CLV using total historical spending (no complex calculations)</span>
+<span class="python-function">print</span>(<span class="python-string">f"💰 Calculating customer lifetime value..."</span>)
+customer_spending = orders_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>)[<span class="python-string">'order_value'</span>].<span class="python-function">sum</span>().<span class="python-function">reset_index</span>()
+customer_spending.<span class="python-function">columns</span> = [<span class="python-string">'customer_id'</span>, <span class="python-string">'total_clv'</span>]
+
+<span class="python-function">print</span>(<span class="python-string">f"✅ CLV calculation complete"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📊 CLV stats: min=₹{customer_spending['total_clv'].min():,}, max=₹{customer_spending['total_clv'].max():,}, median=₹{customer_spending['total_clv'].median():,}"</span>)
+
+<span class="code-comment"># Merge customer data</span>
+customer_churn = customers_df.<span class="python-function">merge</span>(customer_last_order, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>)
+customer_churn = customer_churn.<span class="python-function">merge</span>(customer_spending, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>)
+
+<span class="code-comment"># Define churn status</span>
+customer_churn[<span class="python-string">'is_churned'</span>] = customer_churn[<span class="python-string">'last_order_date'</span>] < cutoff_date
+customer_churn[<span class="python-string">'is_churned'</span>] = customer_churn[<span class="python-string">'is_churned'</span>].<span class="python-function">fillna</span>(<span class="python-keyword">True</span>)
+
+<span class="code-comment"># Fill missing CLV with 0 for customers with no orders</span>
+customer_churn[<span class="python-string">'total_clv'</span>] = customer_churn[<span class="python-string">'total_clv'</span>].<span class="python-function">fillna</span>(0)
+
+<span class="python-function">print</span>(<span class="python-string">f"📊 Total Customers Analyzed: {len(customer_churn):,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🔴 Churned Customers: {customer_churn['is_churned'].sum():,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📈 Overall Churn Rate: {customer_churn['is_churned'].mean()*100:.1f}%"</span>)
+
+<span class="code-comment"># Geographic churn analysis by REGION</span>
+region_churn_analysis = customer_churn.<span class="python-function">groupby</span>(<span class="python-string">'region'</span>).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+    <span class="python-string">'is_churned'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>],
+    <span class="python-string">'total_clv'</span>: <span class="python-string">'mean'</span>
+}).<span class="python-function">reset_index</span>()
+
+<span class="code-comment"># Flatten column names</span>
+region_churn_analysis.<span class="python-function">columns</span> = [<span class="python-string">'region'</span>, <span class="python-string">'total_customers'</span>, <span class="python-string">'churned_customers'</span>, <span class="python-string">'churn_rate'</span>, <span class="python-string">'avg_clv'</span>]
+
+<span class="code-comment"># Calculate data-driven threshold (regions with >5% of total customers)</span>
+min_customers_threshold = <span class="python-function">len</span>(customer_churn) * 0.05
+significant_regions = region_churn_analysis[region_churn_analysis[<span class="python-string">'total_customers'</span>] >= min_customers_threshold].<span class="python-function">copy</span>()
+
+<span class="code-comment"># Calculate ACTUAL revenue at risk by summing CLV of churned customers per region</span>
+<span class="python-function">print</span>(<span class="python-string">f"💸 Calculating revenue at risk..."</span>)
+churned_customers = customer_churn[customer_churn[<span class="python-string">'is_churned'</span>] == <span class="python-keyword">True</span>]
+revenue_by_region = churned_customers.<span class="python-function">groupby</span>(<span class="python-string">'region'</span>)[<span class="python-string">'total_clv'</span>].<span class="python-function">sum</span>().<span class="python-function">reset_index</span>()
+revenue_by_region.<span class="python-function">columns</span> = [<span class="python-string">'region'</span>, <span class="python-string">'revenue_at_risk'</span>]
+
+<span class="python-function">print</span>(<span class="python-string">f"✅ Revenue calculation complete"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📊 Sample revenue at risk:"</span>)
+<span class="python-keyword">for</span> _, row <span class="python-keyword">in</span> revenue_by_region.<span class="python-function">head</span>(3).<span class="python-function">iterrows</span>():
+    <span class="python-function">print</span>(<span class="python-string">f"   {row['region']}: ₹{row['revenue_at_risk']:,}"</span>)
+
+<span class="code-comment"># Merge revenue impact</span>
+significant_regions = significant_regions.<span class="python-function">merge</span>(revenue_by_region, on=<span class="python-string">'region'</span>, how=<span class="python-string">'left'</span>)
+significant_regions[<span class="python-string">'revenue_at_risk'</span>] = significant_regions[<span class="python-string">'revenue_at_risk'</span>].<span class="python-function">fillna</span>(0)
+
+<span class="code-comment"># Identify hotspot regions</span>
+overall_churn_rate = customer_churn[<span class="python-string">'is_churned'</span>].<span class="python-function">mean</span>()
+hotspot_regions = significant_regions[significant_regions[<span class="python-string">'churn_rate'</span>] > overall_churn_rate].<span class="python-function">copy</span>()
+hotspot_regions = hotspot_regions.<span class="python-function">sort_values</span>(<span class="python-string">'churn_rate'</span>, ascending=<span class="python-keyword">False</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n🎯 Baseline Churn Rate: {overall_churn_rate*100:.1f}%"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📍 Regions Above Baseline: {len(hotspot_regions)}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"💰 Median Customer CLV: ₹{customer_churn['total_clv'].median():,.0f}"</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n🔥 CHURN HOTSPOT REGIONS (Above Average):"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 80)
+<span class="python-keyword">if</span> <span class="python-function">len</span>(hotspot_regions) > 0:
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> hotspot_regions.<span class="python-function">iterrows</span>():
+        excess_churn = (row[<span class="python-string">'churn_rate'</span>] - overall_churn_rate) * 100
+        revenue_risk_lakhs = row[<span class="python-string">'revenue_at_risk'</span>] / 100000
+        <span class="python-function">print</span>(<span class="python-string">f"{row['region']:15} | {row['churn_rate']*100:5.1f}% (+{excess_churn:4.1f}%) | "</span>
+              <span class="python-string">f"{row['churned_customers']:,} churned | "</span>
+              <span class="python-string">f"₹{revenue_risk_lakhs:.1f}L at risk"</span>)
+    
+    total_risk = hotspot_regions[<span class="python-string">'revenue_at_risk'</span>].<span class="python-function">sum</span>()
+    <span class="python-function">print</span>(<span class="python-string">f"\n💡 TOTAL REVENUE AT RISK: ₹{total_risk/100000:.1f} Lakhs"</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"No regions found above baseline churn rate."</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n📋 ANALYSIS SUMMARY:"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Total customers analyzed: {len(customer_churn):,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Overall churn rate: {overall_churn_rate*100:.1f}%"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Hotspot regions identified: {len(hotspot_regions)}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Total revenue at risk: ₹{hotspot_regions['revenue_at_risk'].sum()/100000:.1f}L"</span>)</div>
+
+        <h4>Expected Geographic Analysis Output:</h4>
+        <div class="output-example"><pre>
+🗺️ GEOGRAPHIC CHURN ANALYSIS INITIATED
+==================================================
+📅 Analysis Date: 2024-03-14
+🔄 Churn Cutoff: 2023-12-15
+💰 Calculating customer lifetime value...
+✅ CLV calculation complete
+📊 CLV stats: min=₹796, max=₹1,235,680, median=₹259,076.0
+📊 Total Customers Analyzed: 2,000
+🔴 Churned Customers: 833
+📈 Overall Churn Rate: 41.6%
+💸 Calculating revenue at risk...
+✅ Revenue calculation complete
+📊 Sample revenue at risk:
+   Ahmedabad: ₹20,231,567.0
+   Bangalore: ₹11,257,951.0
+   Bhopal: ₹9,068,645.0
+
+🎯 Baseline Churn Rate: 41.6%
+📍 Regions Above Baseline: 5
+💰 Median Customer CLV: ₹252,581
+
+🔥 CHURN HOTSPOT REGIONS (Above Average):
+================================================================================
+Ahmedabad       |  46.6% (+ 4.9%) | 82 churned | ₹202.3L at risk
+Chennai         |  45.8% (+ 4.2%) | 71 churned | ₹147.4L at risk
+Pune            |  45.2% (+ 3.5%) | 75 churned | ₹192.0L at risk
+Hyderabad       |  43.1% (+ 1.5%) | 69 churned | ₹194.7L at risk
+Delhi           |  41.7% (+ 0.0%) | 60 churned | ₹154.7L at risk
+
+💡 TOTAL REVENUE AT RISK: ₹891.2 Lakhs
+
+📋 ANALYSIS SUMMARY:
+   • Total customers analyzed: 2,000
+   • Overall churn rate: 41.6%
+   • Hotspot regions identified: 5
+   • Total revenue at risk: ₹891.2L
+        </pre></div>
+
+        <div class="insights-box">
+  <h4>🎯 WHY Geographic Hotspot Analysis Matters:</h4>
+  <p>
+    Geographic analysis reveals that churn isn't uniform across India —
+    specific <strong>regions</strong> show notably higher churn rates,
+    indicating localized problems that require targeted, surgical solutions
+    instead of broad, expensive ones.
+  </p>
+
+  <h4>🔍 WHAT Geographic Patterns Reveal:</h4>
+  <ul>
+    <li>
+      <strong>Ahmedabad Alert:</strong> With a churn rate of
+      <strong>46.6%</strong> versus the <strong>41.6%</strong> average,
+      Ahmedabad is the top hotspot, indicating significant local issues that
+      need immediate attention.
+    </li>
+    <li>
+      <strong>South India Challenge:</strong> Both <strong>Chennai</strong> and
+      <strong>Hyderabad</strong> appear in the hotspot list, confirming that
+      southern metropolitan areas are facing elevated churn challenges.
+    </li>
+    <li>
+      <strong>Revenue Concentration:</strong> The
+      <strong>5 identified hotspot regions</strong> alone account for a combined
+      <strong>₹8.9 crores (₹891.2L)</strong> in revenue at risk from recently
+      churned high-value customers.
+    </li>
+    <li>
+      <strong>Regional Variations:</strong> The different levels of excess churn
+      (from +4.9% in Ahmedabad to +1.5% in Hyderabad) suggest that the root
+      causes likely differ by region.
+    </li>
+  </ul>
+
+  <h4>💡 STRATEGIC BUSINESS IMPLICATIONS:</h4>
+  <ul>
+    <li>
+      <strong>Targeted Intervention:</strong> Focus retention campaigns and
+      resources on the <strong>top 5 identified regions</strong> (Ahmedabad,
+      Chennai, Pune, Hyderabad, Delhi) to achieve the maximum financial impact.
+    </li>
+    <li>
+      <strong>Local Investigation:</strong> Each hotspot region requires a
+      specific root cause analysis. Are there local logistics issues, regional
+      competitor promotions, or specific product-market fit problems?
+    </li>
+    <li>
+      <strong>Quick Wins Opportunity:</strong> Addressing the issues in
+      Ahmedabad alone could help protect over
+      <strong>₹2 crores (₹202.3L)</strong> in potential revenue.
+    </li>
+    <li>
+      <strong>Resource Deployment:</strong> Strategically deploy customer
+      success teams or launch localized marketing campaigns in these specific
+      regions to re-engage at-risk customers.
+    </li>
+  </ul>
+</div>
+
+<div class="learning-tip">
+  <h4>✅ Key Learning Points:</h4>
+  <ul>
+    <li>
+      <strong>Churn Definition:</strong> A clear business rule is essential.
+      Here, a customer who hasn't purchased in <strong>90 days</strong> from the
+      last transaction date is considered churned.
+    </li>
+    <li>
+      <strong>Significant Sampling:</strong> For statistical reliability,
+      analysis was filtered to focus on regions with a significant portion
+      (<strong>>5%</strong>) of the total customer base.
+    </li>
+    <li>
+      <strong>Revenue Quantification:</strong> Translating churn rates into
+      financial impact is crucial. Using the
+      <strong>actual historical spending (CLV)</strong> of churned customers
+      provides a precise, data-driven "revenue at risk" figure.
+    </li>
+    <li>
+      <strong>Hotspot Identification:</strong> A robust method for identifying
+      hotspots is to find regions performing
+      <strong>worse than the overall average churn rate</strong>, rather than
+      just picking the top few.
+    </li>
+  </ul>
+</div>
+
+
+    <div class="section">
+        <h3>STEP 4B: Product Category Churn Analysis</h3>
+        <p><strong>Analytical Purpose:</strong> Identify specific product categories and items driving customer dissatisfaction and departures from RetailMax.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 4B: Product-Driven Churn Pattern Analysis (CORRECTED)
+# BUSINESS OBJECTIVE: Identify products causing customer dissatisfaction and churn
+# STRATEGIC VALUE: Fix problematic products instead of entire catalog</span>
+
+<span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+
+<span class="code-comment"># Use the customer_churn data from previous analysis</span>
+<span class="python-function">print</span>(<span class="python-string">"🛍️ PRODUCT CATEGORY CHURN ANALYSIS"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+
+<span class="code-comment"># Get customer's LAST order category (most recent purchase before potential churn)</span>
+customer_last_orders = orders_df.<span class="python-function">sort_values</span>(<span class="python-string">'order_date'</span>).<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>).<span class="python-function">tail</span>(1)
+customer_last_category = customer_last_orders[[<span class="python-string">'customer_id'</span>, <span class="python-string">'product_category'</span>, <span class="python-string">'order_value'</span>, <span class="python-string">'rating'</span>, <span class="python-string">'delivery_days'</span>]].<span class="python-function">copy</span>()
+customer_last_category.<span class="python-function">columns</span> = [<span class="python-string">'customer_id'</span>, <span class="python-string">'last_category'</span>, <span class="python-string">'last_order_value'</span>, <span class="python-string">'last_rating'</span>, <span class="python-string">'last_delivery_days'</span>]
+
+<span class="code-comment"># Merge with churn data</span>
+category_churn_analysis = customer_churn.<span class="python-function">merge</span>(customer_last_category, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"📊 Customers with last category data: {category_churn_analysis['last_category'].notna().sum():,}"</span>)
+
+<span class="code-comment"># Analyze churn by LAST purchased category (more meaningful for churn attribution)</span>
+category_impact = category_churn_analysis.<span class="python-function">groupby</span>(<span class="python-string">'last_category'</span>).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+    <span class="python-string">'is_churned'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>],
+    <span class="python-string">'total_clv'</span>: [<span class="python-string">'sum'</span>, <span class="python-string">'mean'</span>],
+    <span class="python-string">'last_rating'</span>: <span class="python-string">'mean'</span>,
+    <span class="python-string">'last_delivery_days'</span>: <span class="python-string">'mean'</span>
+}).<span class="python-function">reset_index</span>()
+
+<span class="code-comment"># Flatten column names</span>
+category_impact.<span class="python-function">columns</span> = [<span class="python-string">'product_category'</span>, <span class="python-string">'total_customers'</span>, <span class="python-string">'churned_customers'</span>, 
+                          <span class="python-string">'churn_rate'</span>, <span class="python-string">'total_clv_lost'</span>, <span class="python-string">'avg_customer_clv'</span>, 
+                          <span class="python-string">'avg_rating'</span>, <span class="python-string">'avg_delivery_days'</span>]
+
+<span class="code-comment"># Calculate actual revenue at risk using CLV data</span>
+category_impact[<span class="python-string">'revenue_at_risk'</span>] = category_impact[<span class="python-string">'total_clv_lost'</span>]
+
+<span class="code-comment"># Filter for significant categories (>100 customers for more reliable analysis)</span>
+min_customers = 100
+significant_categories = category_impact[category_impact[<span class="python-string">'total_customers'</span>] >= min_customers].<span class="python-function">copy</span>()
+
+<span class="code-comment"># Compare each category's churn rate to overall baseline</span>
+overall_churn_rate = customer_churn[<span class="python-string">'is_churned'</span>].<span class="python-function">mean</span>()
+significant_categories[<span class="python-string">'excess_churn_rate'</span>] = significant_categories[<span class="python-string">'churn_rate'</span>] - overall_churn_rate
+significant_categories[<span class="python-string">'churn_risk_score'</span>] = (
+    significant_categories[<span class="python-string">'excess_churn_rate'</span>] * significant_categories[<span class="python-string">'total_customers'</span>]
+)
+
+<span class="python-function">print</span>(<span class="python-string">f"📊 Product Categories Analyzed: {len(significant_categories)}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Baseline Churn Rate: {overall_churn_rate*100:.1f}%"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📦 Categories Above Baseline: {(significant_categories['churn_rate'] > overall_churn_rate).sum()}"</span>)
+
+<span class="code-comment"># Identify problem categories (above baseline churn)</span>
+problem_categories = significant_categories[
+    significant_categories[<span class="python-string">'churn_rate'</span>] > overall_churn_rate
+].<span class="python-function">sort_values</span>(<span class="python-string">'churn_rate'</span>, ascending=<span class="python-keyword">False</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n🔥 PROBLEM PRODUCT CATEGORIES (Above {overall_churn_rate*100:.1f}% Baseline):"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 90)
+<span class="python-keyword">if</span> <span class="python-function">len</span>(problem_categories) > 0:
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> problem_categories.<span class="python-function">iterrows</span>():
+        excess_churn = row[<span class="python-string">'excess_churn_rate'</span>] * 100
+        <span class="python-function">print</span>(<span class="python-string">f"{row['product_category']:20} | {row['churn_rate']*100:5.1f}% (+{excess_churn:4.1f}%) | "</span>
+              <span class="python-string">f"{row['churned_customers']:3.0f} churned | "</span>
+              <span class="python-string">f"₹{row['revenue_at_risk']/100000:.1f}L lost | "</span>
+              <span class="python-string">f"★{row['avg_rating']:.1f} rating"</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"✅ No categories found above baseline churn rate!"</span>)
+
+<span class="code-comment"># Identify BEST performing categories (significantly below baseline)</span>
+best_categories = significant_categories[
+    significant_categories[<span class="python-string">'excess_churn_rate'</span>] < -0.05  <span class="code-comment"># 5% below baseline</span>
+].<span class="python-function">sort_values</span>(<span class="python-string">'churn_rate'</span>, ascending=<span class="python-keyword">True</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n⭐ BEST PERFORMING CATEGORIES (5%+ Below Baseline):"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 90)
+<span class="python-keyword">if</span> <span class="python-function">len</span>(best_categories) > 0:
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> best_categories.<span class="python-function">head</span>(5).<span class="python-function">iterrows</span>():
+        excess_churn = row[<span class="python-string">'excess_churn_rate'</span>] * 100
+        <span class="python-function">print</span>(<span class="python-string">f"{row['product_category']:20} | {row['churn_rate']*100:5.1f}% ({excess_churn:4.1f}%) | "</span>
+              <span class="python-string">f"{row['churned_customers']:3.0f} churned | "</span>
+              <span class="python-string">f"₹{row['revenue_at_risk']/100000:.1f}L saved | "</span>
+              <span class="python-string">f"★{row['avg_rating']:.1f} rating"</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"No categories significantly outperforming baseline."</span>)
+
+<span class="code-comment"># Advanced analysis: Correlation between ratings/delivery and churn</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n🔍 QUALITY METRICS ANALYSIS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+
+<span class="code-comment"># Calculate correlations</span>
+rating_churn_corr = significant_categories[[<span class="python-string">'avg_rating'</span>, <span class="python-string">'churn_rate'</span>]].<span class="python-function">corr</span>().<span class="python-function">iloc</span>[0,1]
+delivery_churn_corr = significant_categories[[<span class="python-string">'avg_delivery_days'</span>, <span class="python-string">'churn_rate'</span>]].<span class="python-function">corr</span>().<span class="python-function">iloc</span>[0,1]
+
+<span class="python-function">print</span>(<span class="python-string">f"📈 Rating vs Churn Correlation: {rating_churn_corr:.3f}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🚚 Delivery Days vs Churn Correlation: {delivery_churn_corr:.3f}"</span>)
+
+<span class="code-comment"># Identify categories with quality issues</span>
+quality_issues = significant_categories[
+    (significant_categories[<span class="python-string">'avg_rating'</span>] < 4.0) | 
+    (significant_categories[<span class="python-string">'avg_delivery_days'</span>] > 7)
+].<span class="python-function">sort_values</span>(<span class="python-string">'churn_rate'</span>, ascending=<span class="python-keyword">False</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n⚠️  CATEGORIES WITH QUALITY ISSUES:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 70)
+<span class="python-keyword">if</span> <span class="python-function">len</span>(quality_issues) > 0:
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> quality_issues.<span class="python-function">iterrows</span>():
+        issues = []
+        <span class="python-keyword">if</span> row[<span class="python-string">'avg_rating'</span>] < 4.0:
+            issues.<span class="python-function">append</span>(<span class="python-string">f"Low Rating (★{row['avg_rating']:.1f})"</span>)
+        <span class="python-keyword">if</span> row[<span class="python-string">'avg_delivery_days'</span>] > 7:
+            issues.<span class="python-function">append</span>(<span class="python-string">f"Slow Delivery ({row['avg_delivery_days']:.1f} days)"</span>)
+        
+        <span class="python-function">print</span>(<span class="python-string">f"{row['product_category']:20} | {row['churn_rate']*100:5.1f}% churn | {' + '.join(issues)}"</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"✅ No significant quality issues detected!"</span>)
+
+<span class="code-comment"># Summary and recommendations</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n📋 ANALYSIS SUMMARY:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+total_problem_revenue = problem_categories[<span class="python-string">'revenue_at_risk'</span>].<span class="python-function">sum</span>() <span class="python-keyword">if</span> <span class="python-function">len</span>(problem_categories) > 0 <span class="python-keyword">else</span> 0
+total_customers_at_risk = problem_categories[<span class="python-string">'churned_customers'</span>].<span class="python-function">sum</span>() <span class="python-keyword">if</span> <span class="python-function">len</span>(problem_categories) > 0 <span class="python-keyword">else</span> 0
+
+<span class="python-function">print</span>(<span class="python-string">f"🔥 Problem categories identified: {len(problem_categories)}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"💸 Total revenue at risk: ₹{total_problem_revenue/100000:.1f}L"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"👥 Total customers churned from problems: {total_customers_at_risk:.0f}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Priority: Focus on categories with high churn + low ratings"</span>)</div>
+
+        <h4>Expected Product Analysis Output:</h4>
+        <div class="output-example"><pre>
+🛍️ PRODUCT CATEGORY CHURN ANALYSIS
+==================================================
+📊 Customers with last category data: 1,949
+📊 Product Categories Analyzed: 3
+🎯 Baseline Churn Rate: 41.6%
+📦 Categories Above Baseline: 2
+
+🔥 PROBLEM PRODUCT CATEGORIES (Above 41.6% Baseline):
+==========================================================================================
+Home & Living        |  44.3% (+ 2.7%) | 148 churned | ₹933.3L lost | ★3.7 rating
+Electronics          |  42.8% (+ 1.1%) | 490 churned | ₹3798.1L lost | ★3.8 rating
+
+⭐ BEST PERFORMING CATEGORIES (5%+ Below Baseline):
+==========================================================================================
+No categories significantly outperforming baseline.
+
+🔍 QUALITY METRICS ANALYSIS:
+==================================================
+📈 Rating vs Churn Correlation: 0.246
+🚚 Delivery Days vs Churn Correlation: 0.196
+
+⚠️  CATEGORIES WITH QUALITY ISSUES:
+======================================================================
+Home & Living        |  44.3% churn | Low Rating (★3.7)
+Electronics          |  42.8% churn | Low Rating (★3.8)
+Fashion              |  41.5% churn | Low Rating (★3.7)
+
+📋 ANALYSIS SUMMARY:
+==================================================
+🔥 Problem categories identified: 2
+💸 Total revenue at risk: ₹4731.4L
+👥 Total customers churned from problems: 638
+🎯 Priority: Focus on categories with high churn + low ratings
+        </pre></div>
+
+        <div class="insights-box">
+  <h4>🎯 WHY Product-Level Churn Analysis is Critical:</h4>
+  <p>
+    Product analysis reveals that customer departures aren't random —
+    specific categories are driving dissatisfaction, indicating underlying
+    quality, service, or experience issues that can be systematically
+    identified and fixed.
+  </p>
+
+  <h4>🔍 WHAT Product Patterns Reveal:</h4>
+  <ul>
+    <li>
+      <strong>High-Risk, High-Value Problem:</strong> While its churn rate is
+      only slightly elevated at <strong>42.8%</strong>, the
+      <strong>Electronics</strong> category represents the single largest
+      financial risk due to its high customer value.
+    </li>
+    <li>
+      <strong>Massive Financial Exposure:</strong> Customers whose last
+      purchase was in Electronics account for nearly
+      <strong>₹38 crores (₹3798.1L)</strong> in at-risk revenue, making it the
+      highest-priority category for intervention.
+    </li>
+    <li>
+      <strong>Quality is a Key Driver:</strong> The analysis shows a direct
+      link between satisfaction and churn. Both problem categories,
+      <strong>Home & Living (★3.7)</strong> and
+      <strong>Electronics (★3.8)</strong>, suffer from low average customer
+      ratings.
+    </li>
+    <li>
+      <strong>Category Concentration:</strong> Just two categories —
+      Electronics and Home & Living — are responsible for 100% of the
+      identified revenue at risk from underperforming product lines, totaling
+      over <strong>₹47 crores</strong>.
+    </li>
+  </ul>
+
+  <h4>💡 STRATEGIC PRODUCT IMPLICATIONS:</h4>
+  <ul>
+    <li>
+      <strong>Investigate Quality Hotspots:</strong> Immediately launch a root
+      cause analysis into why <strong>Electronics</strong> and
+      <strong>Home & Living</strong> have significantly lower average ratings.
+      This could involve user surveys, review analysis, or logistics checks.
+    </li>
+    <li>
+      <strong>Supplier and Service Review:</strong> The widespread low ratings
+      in these high-value categories strongly suggest potential issues with
+      vendor quality control, product durability, or after-sales support that
+      need to be addressed.
+    </li>
+    <li>
+      <strong>Major Revenue Opportunity:</strong> Improving the customer
+      experience in the <strong>Electronics</strong> category alone could help
+      protect and recover a staggering <strong>₹38 crores</strong> in customer
+      value.
+    </li>
+    <li>
+      <strong>Targeted Portfolio Audit:</strong> Conduct a full audit of the
+      <strong>Electronics</strong> and <strong>Home & Living</strong>
+      inventories, focusing on items with the poorest reviews or highest
+      return rates to pinpoint specific problematic products.
+    </li>
+  </ul>
+</div>
+
+<div class="learning-tip">
+  <h4>✅ Key Learning Points:</h4>
+  <ul>
+    <li>
+      <strong>Category-first analysis:</strong> Always start with a broad,
+      category-level view to identify the largest areas of impact before
+      drilling down into specific items.
+    </li>
+    <li>
+      <strong>Data-Driven Revenue Quantification:</strong> To get executive
+      attention, quantify financial impact precisely by using the
+      <strong>actual historical lifetime value (CLV)</strong> of the customers
+      who have churned.
+    </li>
+    <li>
+      <strong>Significance filtering:</strong> Ensure your conclusions are
+      statistically sound by focusing your analysis on product categories with
+      a sufficient volume of customers.
+    </li>
+    <li>
+      <strong>Identify Drivers, Not Just Problems:</strong> The most powerful
+      insights come from correlating churn with operational metrics like
+      <strong>ratings and delivery times</strong> to understand the "why"
+      behind the churn.
+    </li>
+  </ul>
+</div>
+
+
+    <div class="section">
+        <h3>STEP 4C: Combined Geographic-Product Analysis</h3>
+        <p><strong>Analytical Purpose:</strong> Analyze interactions between geographic locations and product problems to identify compound crisis areas requiring immediate intervention.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 4C: Geographic-Product Intersection Crisis Analysis (CORRECTED)
+# BUSINESS OBJECTIVE: Find regions where specific product problems are worst
+# STRATEGIC VALUE: Ultra-targeted interventions for maximum impact</span>
+
+<span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+
+<span class="python-function">print</span>(<span class="python-string">"🎯 GEOGRAPHIC-PRODUCT INTERSECTION ANALYSIS"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+
+<span class="code-comment"># Use customer-level data with last category (from previous analysis)
+# Merge region and last purchase category for intersection analysis</span>
+geo_product_data = category_churn_analysis[[<span class="python-string">'customer_id'</span>, <span class="python-string">'region'</span>, <span class="python-string">'last_category'</span>, <span class="python-string">'is_churned'</span>, <span class="python-string">'total_clv'</span>]].<span class="python-function">copy</span>()
+
+<span class="code-comment"># Remove rows with missing category data</span>
+geo_product_data = geo_product_data.<span class="python-function">dropna</span>(subset=[<span class="python-string">'last_category'</span>])
+
+<span class="python-function">print</span>(<span class="python-string">f"📊 Customer records for analysis: {len(geo_product_data):,}"</span>)
+
+<span class="code-comment"># Create intersection analysis matrix</span>
+geo_product_matrix = geo_product_data.<span class="python-function">groupby</span>([<span class="python-string">'region'</span>, <span class="python-string">'last_category'</span>]).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,  <span class="code-comment"># Customer count per region-category combination</span>
+    <span class="python-string">'is_churned'</span>: <span class="python-string">'sum'</span>,     <span class="code-comment"># Churned customers</span>
+    <span class="python-string">'total_clv'</span>: <span class="python-string">'sum'</span>       <span class="code-comment"># Total CLV at risk</span>
+}).<span class="python-function">reset_index</span>()
+
+geo_product_matrix.<span class="python-function">columns</span> = [<span class="python-string">'region'</span>, <span class="python-string">'product_category'</span>, <span class="python-string">'customers'</span>, <span class="python-string">'churned_customers'</span>, <span class="python-string">'clv_at_risk'</span>]
+geo_product_matrix[<span class="python-string">'churn_rate'</span>] = geo_product_matrix[<span class="python-string">'churned_customers'</span>] / geo_product_matrix[<span class="python-string">'customers'</span>]
+
+<span class="code-comment"># Calculate baselines for comparison</span>
+overall_churn_rate = geo_product_data[<span class="python-string">'is_churned'</span>].<span class="python-function">mean</span>()
+region_baseline = geo_product_data.<span class="python-function">groupby</span>(<span class="python-string">'region'</span>)[<span class="python-string">'is_churned'</span>].<span class="python-function">mean</span>()
+category_baseline = geo_product_data.<span class="python-function">groupby</span>(<span class="python-string">'last_category'</span>)[<span class="python-string">'is_churned'</span>].<span class="python-function">mean</span>()
+
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Overall Baseline Churn Rate: {overall_churn_rate*100:.1f}%"</span>)
+
+<span class="code-comment"># Add baseline comparisons</span>
+geo_product_matrix = geo_product_matrix.<span class="python-function">merge</span>(
+    region_baseline.<span class="python-function">reset_index</span>().<span class="python-function">rename</span>(columns={<span class="python-string">'is_churned'</span>: <span class="python-string">'region_baseline'</span>}),
+    on=<span class="python-string">'region'</span>, how=<span class="python-string">'left'</span>
+)
+geo_product_matrix = geo_product_matrix.<span class="python-function">merge</span>(
+    category_baseline.<span class="python-function">reset_index</span>().<span class="python-function">rename</span>(columns={<span class="python-string">'is_churned'</span>: <span class="python-string">'category_baseline'</span>, <span class="python-string">'last_category'</span>: <span class="python-string">'product_category'</span>}),
+    on=<span class="python-string">'product_category'</span>, how=<span class="python-string">'left'</span>
+)
+
+<span class="code-comment"># Calculate excess churn vs multiple baselines</span>
+geo_product_matrix[<span class="python-string">'excess_vs_overall'</span>] = geo_product_matrix[<span class="python-string">'churn_rate'</span>] - overall_churn_rate
+geo_product_matrix[<span class="python-string">'excess_vs_region'</span>] = geo_product_matrix[<span class="python-string">'churn_rate'</span>] - geo_product_matrix[<span class="python-string">'region_baseline'</span>]
+geo_product_matrix[<span class="python-string">'excess_vs_category'</span>] = geo_product_matrix[<span class="python-string">'churn_rate'</span>] - geo_product_matrix[<span class="python-string">'category_baseline'</span>]
+
+<span class="code-comment"># Statistical significance filter: minimum 30 customers for reliable analysis</span>
+min_customers = 30
+significant_combos = geo_product_matrix[geo_product_matrix[<span class="python-string">'customers'</span>] >= min_customers].<span class="python-function">copy</span>()
+
+<span class="python-function">print</span>(<span class="python-string">f"📈 Statistically significant combinations: {len(significant_combos)}"</span>)
+
+<span class="code-comment"># Identify CRISIS combinations using data-driven thresholds</span>
+churn_rate_95th = significant_combos[<span class="python-string">'churn_rate'</span>].<span class="python-function">quantile</span>(0.95)
+clv_risk_95th = significant_combos[<span class="python-string">'clv_at_risk'</span>].<span class="python-function">quantile</span>(0.95)
+
+<span class="python-function">print</span>(<span class="python-string">f"🔥 Crisis Thresholds: {churn_rate_95th*100:.1f}% churn, ₹{clv_risk_95th/100000:.1f}L CLV risk"</span>)
+
+crisis_combos = significant_combos[
+    (significant_combos[<span class="python-string">'churn_rate'</span>] >= churn_rate_95th) |
+    (significant_combos[<span class="python-string">'clv_at_risk'</span>] >= clv_risk_95th)
+].<span class="python-function">sort_values</span>(<span class="python-string">'clv_at_risk'</span>, ascending=<span class="python-keyword">False</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n🔥 CRISIS COMBINATIONS (95th Percentile):"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 90)
+<span class="python-function">print</span>(<span class="python-string">f"{'REGION':15} | {'CATEGORY':15} | {'CHURN%':8} | {'vs BASE':8} | {'CUSTOMERS':10} | {'CLV RISK':12}"</span>)
+<span class="python-function">print</span>(<span class="python-string">"-"</span> * 90)
+
+<span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> crisis_combos.<span class="python-function">head</span>(10).<span class="python-function">iterrows</span>():
+    excess_overall = row[<span class="python-string">'excess_vs_overall'</span>] * 100
+    <span class="python-function">print</span>(<span class="python-string">f"{row['region']:15} | {row['product_category']:15} | "</span>
+          <span class="python-string">f"{row['churn_rate']*100:6.1f}% | +{excess_overall:5.1f}% | "</span>
+          <span class="python-string">f"{row['customers']:8} | ₹{row['clv_at_risk']/100000:8.1f}L"</span>)
+
+<span class="code-comment"># Compound crisis analysis: combinations that exceed ALL baselines</span>
+compound_crisis = significant_combos[
+    (significant_combos[<span class="python-string">'excess_vs_overall'</span>] > 0.05) &  <span class="code-comment"># 5% above overall</span>
+    (significant_combos[<span class="python-string">'excess_vs_region'</span>] > 0.02) &   <span class="code-comment"># 2% above region norm</span>
+    (significant_combos[<span class="python-string">'excess_vs_category'</span>] > 0.02)   <span class="code-comment"># 2% above category norm</span>
+].<span class="python-function">sort_values</span>(<span class="python-string">'clv_at_risk'</span>, ascending=<span class="python-keyword">False</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n💥 COMPOUND CRISIS (Exceeds ALL Baselines):"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 80)
+<span class="python-keyword">if</span> <span class="python-function">len</span>(compound_crisis) > 0:
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> compound_crisis.<span class="python-function">head</span>(5).<span class="python-function">iterrows</span>():
+        <span class="python-function">print</span>(<span class="python-string">f"{row['region']:15} | {row['product_category']:15} | "</span>
+              <span class="python-string">f"{row['churn_rate']*100:5.1f}% | {row['customers']:3} customers | "</span>
+              <span class="python-string">f"₹{row['clv_at_risk']/100000:.1f}L at risk"</span>)
+        <span class="python-function">print</span>(<span class="python-string">f"   Exceeds: Overall (+{row['excess_vs_overall']*100:.1f}%), "</span>
+              <span class="python-string">f"Region (+{row['excess_vs_region']*100:.1f}%), "</span>
+              <span class="python-string">f"Category (+{row['excess_vs_category']*100:.1f}%)"</span>)
+        <span class="python-function">print</span>()
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"✅ No combinations exceed all baseline thresholds simultaneously!"</span>)
+
+<span class="code-comment"># Category-specific regional analysis</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n📊 CATEGORY PERFORMANCE BY REGION:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+
+<span class="code-comment"># Analyze each major category across regions</span>
+major_categories = significant_combos[<span class="python-string">'product_category'</span>].<span class="python-function">value_counts</span>().<span class="python-function">head</span>(3).index
+
+<span class="python-keyword">for</span> category <span class="python-keyword">in</span> major_categories:
+    category_regions = significant_combos[
+        significant_combos[<span class="python-string">'product_category'</span>] == category
+    ].<span class="python-function">sort_values</span>(<span class="python-string">'churn_rate'</span>, ascending=<span class="python-keyword">False</span>)
+    
+    <span class="python-function">print</span>(<span class="python-string">f"\n🏷️  {category.upper()}:"</span>)
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> category_regions.<span class="python-function">head</span>(3).<span class="python-function">iterrows</span>():
+        excess = row[<span class="python-string">'excess_vs_category'</span>] * 100
+        <span class="python-function">print</span>(<span class="python-string">f"   {row['region']:15} | {row['churn_rate']*100:5.1f}% ({excess:+5.1f}% vs category avg) | "</span>
+              <span class="python-string">f"₹{row['clv_at_risk']/100000:.1f}L risk"</span>)
+
+<span class="code-comment"># Calculate total impact and ROI analysis</span>
+total_crisis_customers = crisis_combos[<span class="python-string">'customers'</span>].<span class="python-function">sum</span>()
+total_crisis_clv = crisis_combos[<span class="python-string">'clv_at_risk'</span>].<span class="python-function">sum</span>()
+total_compound_clv = compound_crisis[<span class="python-string">'clv_at_risk'</span>].<span class="python-function">sum</span>() <span class="python-keyword">if</span> <span class="python-function">len</span>(compound_crisis) > 0 <span class="python-keyword">else</span> 0
+
+<span class="python-function">print</span>(<span class="python-string">f"\n💰 IMPACT ANALYSIS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 40)
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Crisis combinations: {len(crisis_combos)}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"👥 Affected customers: {total_crisis_customers:,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"💸 Total CLV at risk: ₹{total_crisis_clv/10000000:.1f} Crores"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🔥 Compound crisis CLV: ₹{total_compound_clv/10000000:.1f} Crores"</span>)
+
+<span class="code-comment"># Actionable intervention recommendations</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n🎯 PRIORITIZED INTERVENTION PLAN:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+
+<span class="python-keyword">if</span> <span class="python-function">len</span>(compound_crisis) > 0:
+    priority_list = compound_crisis
+    <span class="python-function">print</span>(<span class="python-string">"PRIORITY 1: Compound Crisis Areas (Exceed ALL baselines)"</span>)
+<span class="python-keyword">else</span>:
+    priority_list = crisis_combos
+    <span class="python-function">print</span>(<span class="python-string">"PRIORITY 1: Top Crisis Areas"</span>)
+
+<span class="python-keyword">for</span> i, (idx, row) <span class="python-keyword">in</span> <span class="python-function">enumerate</span>(priority_list.<span class="python-function">head</span>(3).<span class="python-function">iterrows</span>(), 1):
+    potential_recovery = row[<span class="python-string">'clv_at_risk'</span>] * 0.3  <span class="code-comment"># Assume 30% recovery rate</span>
+    <span class="python-function">print</span>(<span class="python-string">f"\nACTION {i}: {row['product_category']} quality in {row['region']}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   • Current: {row['churn_rate']*100:.1f}% churn rate"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   • Impact: {row['customers']} customers affected"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   • Potential recovery: ₹{potential_recovery/100000:.1f}L"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"   • Timeline: 4-6 weeks for targeted intervention"</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n📋 STRATEGIC SUMMARY:"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Focus on region-category combinations exceeding multiple baselines"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Prioritize interventions by CLV impact, not just churn rate"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Target {len(priority_list.head(3))} highest-impact combinations first"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Potential recovery: ₹{(priority_list.head(3)['clv_at_risk'].sum() * 0.3)/10000000:.1f} Crores"</span>)</div>
+
+        <h4>Expected Combined Analysis Output:</h4>
+        <div class="output-example"><pre>
+🎯 GEOGRAPHIC-PRODUCT INTERSECTION ANALYSIS
+============================================================
+📊 Customer records for analysis: 1,949
+🎯 Overall Baseline Churn Rate: 42.7%
+📈 Statistically significant combinations: 27
+🔥 Crisis Thresholds: 52.3% churn, ₹334.0L CLV risk
+
+🔥 CRISIS COMBINATIONS (95th Percentile):
+==========================================================================================
+REGION          | CATEGORY        | CHURN%   | vs BASE  | CUSTOMERS  | CLV RISK    
+------------------------------------------------------------------------------------------
+Mumbai          | Electronics     |   36.2% | + -6.5% |      105 | ₹   363.8L
+Pune            | Electronics     |   46.7% | +  4.0% |       92 | ₹   338.7L
+Indore          | Electronics     |   54.5% | + 11.8% |       33 | ₹   108.9L
+Ahmedabad       | Home & Living   |   53.3% | + 10.6% |       30 | ₹    80.7L
+
+💥 COMPOUND CRISIS (Exceeds ALL Baselines):
+================================================================================
+Chennai         | Electronics     |  48.3% |  87 customers | ₹242.7L at risk
+   Exceeds: Overall (+5.5%), Region (+2.5%), Category (+5.5%)
+
+Ludhiana        | Electronics     |  50.0% |  38 customers | ₹112.9L at risk
+   Exceeds: Overall (+7.3%), Region (+2.5%), Category (+7.2%)
+
+Indore          | Electronics     |  54.5% |  33 customers | ₹108.9L at risk
+   Exceeds: Overall (+11.8%), Region (+11.9%), Category (+11.8%)
+
+Ahmedabad       | Home & Living   |  53.3% |  30 customers | ₹80.7L at risk
+   Exceeds: Overall (+10.6%), Region (+4.8%), Category (+9.0%)
+
+
+📊 CATEGORY PERFORMANCE BY REGION:
+============================================================
+
+🏷️  ELECTRONICS:
+   Indore          |  54.5% (+11.8% vs category avg) | ₹108.9L risk
+   Ludhiana        |  50.0% ( +7.2% vs category avg) | ₹112.9L risk
+   Ahmedabad       |  49.4% ( +6.6% vs category avg) | ₹286.3L risk
+
+🏷️  FASHION:
+   Delhi           |  45.5% ( +4.0% vs category avg) | ₹75.2L risk
+   Pune            |  45.5% ( +4.0% vs category avg) | ₹125.5L risk
+   Ahmedabad       |  44.0% ( +2.5% vs category avg) | ₹114.1L risk
+
+🏷️  HOME & LIVING:
+   Ahmedabad       |  53.3% ( +9.0% vs category avg) | ₹80.7L risk
+
+💰 IMPACT ANALYSIS:
+========================================
+🎯 Crisis combinations: 4
+👥 Affected customers: 260
+💸 Total CLV at risk: ₹8.9 Crores
+🔥 Compound crisis CLV: ₹5.5 Crores
+
+🎯 PRIORITIZED INTERVENTION PLAN:
+==================================================
+PRIORITY 1: Compound Crisis Areas (Exceed ALL baselines)
+
+ACTION 1: Electronics quality in Chennai
+   • Current: 48.3% churn rate
+   • Impact: 87 customers affected
+   • Potential recovery: ₹72.8L
+   • Timeline: 4-6 weeks for targeted intervention
+
+ACTION 2: Electronics quality in Ludhiana
+   • Current: 50.0% churn rate
+   • Impact: 38 customers affected
+   • Potential recovery: ₹33.9L
+   • Timeline: 4-6 weeks for targeted intervention
+
+ACTION 3: Electronics quality in Indore
+   • Current: 54.5% churn rate
+   • Impact: 33 customers affected
+   • Potential recovery: ₹32.7L
+   • Timeline: 4-6 weeks for targeted intervention
+
+📋 STRATEGIC SUMMARY:
+   • Focus on region-category combinations exceeding multiple baselines
+   • Prioritize interventions by CLV impact, not just churn rate
+   • Target 3 highest-impact combinations first
+   • Potential recovery: ₹1.4 Crores
+        </pre></div>
+
+        <div class="insights-box">
+  <h4>🎯 WHY Combined Analysis is Game-Changing:</h4>
+  <p>
+    Geographic-product intersection analysis provides surgical precision for
+    crisis intervention, enabling RetailMax to deploy targeted solutions that
+    address specific problems in specific locations instead of costly,
+    broad-stroke fixes.
+  </p>
+
+  <h4>🔍 WHAT Combined Patterns Reveal:</h4>
+  <ul>
+    <li>
+      <strong>Crisis Concentration:</strong> The 'Electronics' category is the
+      primary problem driver, with the most severe "compound crisis" situations
+      occurring in <strong>Chennai, Ludhiana, and Indore</strong>.
+    </li>
+    <li>
+      <strong>Actionable Precision:</strong> The analysis pinpoints exactly
+      what to fix (e.g., Electronics quality), where to fix it (Chennai), and
+      the financial impact of doing so (<strong>₹72.8L</strong> potential
+      recovery).
+    </li>
+    <li>
+      <strong>Resource Efficiency:</strong> Focusing on just the top 3
+      identified 'compound crisis' areas creates a direct path to recovering an
+      estimated <strong>₹1.4 crores</strong> in customer lifetime value.
+    </li>
+    <li>
+      <strong>Implementation Clarity:</strong> Each intervention in the
+      prioritized action plan has a clear scope (Region + Category), impact
+      metric (CLV at risk), and timeline.
+    </li>
+  </ul>
+
+  <h4>💡 STRATEGIC EXECUTION PLAN:</h4>
+  <ul>
+    <li>
+      <strong>Week 1:</strong> Launch an emergency quality and logistics audit
+      for the 'Electronics' category in <strong>Chennai, Ludhiana, and
+      Indore</strong> to identify the root cause of high churn.
+    </li>
+    <li>
+      <strong>Week 2:</strong> Address findings from the audit (e.g., supplier
+      issues) and launch targeted retention campaigns for at-risk customers in
+      these cities.
+    </li>
+    <li>
+      <strong>Week 3:</strong> Deploy specialized customer success teams to the
+      three priority cities to handle escalations and gather direct feedback.
+    </li>
+    <li>
+      <strong>Month 1:</strong> Measure the churn reduction and recovery rate
+      from the initial interventions and create a plan to expand successful
+      tactics to other areas.
+    </li>
+  </ul>
+</div>
+
+<div class="learning-tip">
+  <h4>✅ Key Learning Points:</h4>
+  <ul>
+    <li>
+      <strong>Intersection analysis:</strong> Combine multiple business
+      dimensions (like geography and product category) to move from general
+      observations to highly specific, actionable targets.
+    </li>
+    <li>
+      <strong>Compound Crisis Definition:</strong> Identify true outliers by
+      finding intersections that underperform against multiple baselines
+      (overall, regional, <em>and</em> category-specific).
+    </li>
+    <li>
+      <strong>Action planning:</strong> The final goal of analysis is action.
+      Convert complex data directly into a prioritized and implementable
+      business plan.
+    </li>
+    <li>
+      <strong>Impact quantification:</strong> Always calculate the potential
+      revenue or CLV recovery for each recommended action to help stakeholders
+      prioritize resources effectively.
+    </li>
+  </ul>
+</div>
+
+
+    <div class="section">
+        <h3>STEP 4D: Seasonal and Temporal Pattern Analysis</h3>
+        <p><strong>Analytical Purpose:</strong> Identify time-based patterns in geographic and product churn to understand when and why customer departures accelerate.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 4D: Temporal Pattern Analysis for Crisis Timing (CORRECTED)
+# BUSINESS OBJECTIVE: Understand when churn accelerates to predict and prevent
+# STRATEGIC VALUE: Proactive intervention timing and seasonal preparation</span>
+
+<span class="python-keyword">import</span> pandas <span class="python-keyword">as</span> pd
+<span class="python-keyword">import</span> numpy <span class="python-keyword">as</span> np
+<span class="python-keyword">from</span> datetime <span class="python-keyword">import</span> datetime, timedelta
+
+<span class="python-function">print</span>(<span class="python-string">"📅 TEMPORAL CHURN PATTERN ANALYSIS"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+
+<span class="code-comment"># Prepare temporal data - need to identify WHEN customers actually churned</span>
+<span class="python-function">print</span>(<span class="python-string">"🔍 Calculating churn timing..."</span>)
+
+<span class="code-comment"># Recreate customer last order data for temporal analysis</span>
+customer_last_order_temporal = orders_df.<span class="python-function">groupby</span>(<span class="python-string">'customer_id'</span>)[<span class="python-string">'order_date'</span>].<span class="python-function">max</span>().<span class="python-function">reset_index</span>()
+customer_last_order_temporal.<span class="python-function">columns</span> = [<span class="python-string">'customer_id'</span>, <span class="python-string">'last_order_date'</span>]
+
+<span class="python-function">print</span>(<span class="python-string">f"📊 Last order data created for {len(customer_last_order_temporal):,} customers"</span>)
+
+<span class="code-comment"># For churned customers, identify their last order month as proxy for churn timing</span>
+churned_customers = customer_churn[customer_churn[<span class="python-string">'is_churned'</span>] == <span class="python-keyword">True</span>].<span class="python-function">copy</span>()
+<span class="python-function">print</span>(<span class="python-string">f"📊 Total churned customers: {len(churned_customers):,}"</span>)
+
+<span class="code-comment"># Check merge operation</span>
+churned_with_last_order = churned_customers.<span class="python-function">merge</span>(
+    customer_last_order_temporal, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>
+)
+
+<!-- <span class="python-function">print</span>(<span class="python-string">f"📊 Columns after merge: {list(churned_with_last_order.columns)}"</span>) -->
+
+<span class="code-comment"># The merge created duplicate columns - use the _y version (from temporal data)</span>
+churned_with_last_order[<span class="python-string">'last_order_date'</span>] = churned_with_last_order[<span class="python-string">'last_order_date_y'</span>]
+<span class="python-function">print</span>(<span class="python-string">f"📊 Churned customers with last order data: {churned_with_last_order['last_order_date'].notna().sum():,}"</span>)
+
+<span class="code-comment"># Filter out customers without order history (shouldn't happen but safety check)</span>
+churned_with_last_order = churned_with_last_order.<span class="python-function">dropna</span>(subset=[<span class="python-string">'last_order_date'</span>])
+<span class="python-function">print</span>(<span class="python-string">f"📊 Churned customers with valid timing data: {len(churned_with_last_order):,}"</span>)
+
+<span class="code-comment"># Add temporal components to churn data</span>
+churned_with_last_order[<span class="python-string">'churn_year_month'</span>] = churned_with_last_order[<span class="python-string">'last_order_date'</span>].<span class="python-function">dt</span>.<span class="python-function">to_period</span>(<span class="python-string">'M'</span>)
+churned_with_last_order[<span class="python-string">'churn_quarter'</span>] = churned_with_last_order[<span class="python-string">'last_order_date'</span>].<span class="python-function">dt</span>.<span class="python-function">quarter</span>
+churned_with_last_order[<span class="python-string">'churn_month'</span>] = churned_with_last_order[<span class="python-string">'last_order_date'</span>].<span class="python-function">dt</span>.<span class="python-function">month</span>
+
+<span class="code-comment"># Monthly churn pattern analysis (actual churn events, not activity)</span>
+monthly_churn = churned_with_last_order.<span class="python-function">groupby</span>(<span class="python-string">'churn_year_month'</span>).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+    <span class="python-string">'total_clv'</span>: <span class="python-string">'sum'</span>
+}).<span class="python-function">reset_index</span>()
+
+monthly_churn.<span class="python-function">columns</span> = [<span class="python-string">'year_month'</span>, <span class="python-string">'churned_customers'</span>, <span class="python-string">'clv_lost'</span>]
+
+<span class="code-comment"># Calculate month-over-month churn changes</span>
+monthly_churn[<span class="python-string">'churn_change'</span>] = monthly_churn[<span class="python-string">'churned_customers'</span>].<span class="python-function">pct_change</span>() * 100
+monthly_churn[<span class="python-string">'clv_change'</span>] = monthly_churn[<span class="python-string">'clv_lost'</span>].<span class="python-function">pct_change</span>() * 100
+
+<span class="code-comment"># Identify actual crisis months (significant churn spikes)</span>
+mean_monthly_churn = monthly_churn[<span class="python-string">'churned_customers'</span>].<span class="python-function">mean</span>()
+std_monthly_churn = monthly_churn[<span class="python-string">'churned_customers'</span>].<span class="python-function">std</span>()
+crisis_threshold = mean_monthly_churn + (1.5 * std_monthly_churn)  <span class="code-comment"># 1.5 standard deviations above mean</span>
+
+crisis_months = monthly_churn[monthly_churn[<span class="python-string">'churned_customers'</span>] >= crisis_threshold]
+
+<span class="python-function">print</span>(<span class="python-string">f"📈 Average monthly churn: {mean_monthly_churn:.1f} customers"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🚨 Crisis threshold: {crisis_threshold:.1f} customers"</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n🚨 ACTUAL CHURN CRISIS MONTHS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+<span class="python-keyword">if</span> <span class="python-function">len</span>(crisis_months) > 0:
+    <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> crisis_months.<span class="python-function">iterrows</span>():
+        <span class="python-function">print</span>(<span class="python-string">f"{str(row['year_month']):10} | "</span>
+              <span class="python-string">f"Churned: {row['churned_customers']:3.0f} customers | "</span>
+              <span class="python-string">f"CLV Lost: ₹{row['clv_lost']/100000:.1f}L | "</span>
+              <span class="python-string">f"vs Avg: +{((row['churned_customers']/mean_monthly_churn - 1)*100):+5.1f}%"</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"✅ No significant churn spikes detected!"</span>)
+
+<span class="code-comment"># Seasonal churn pattern analysis</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n🍂 SEASONAL CHURN PATTERNS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 40)
+
+quarterly_churn = churned_with_last_order.<span class="python-function">groupby</span>(<span class="python-string">'churn_quarter'</span>).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+    <span class="python-string">'total_clv'</span>: <span class="python-string">'sum'</span>
+}).<span class="python-function">reset_index</span>()
+
+quarterly_churn.<span class="python-function">columns</span> = [<span class="python-string">'quarter'</span>, <span class="python-string">'churned_customers'</span>, <span class="python-string">'total_clv_lost'</span>]
+
+<span class="code-comment"># Calculate total customers per quarter for proper churn rate calculation</span>
+quarterly_activity = orders_df.<span class="python-function">groupby</span>(orders_df[<span class="python-string">'order_date'</span>].<span class="python-function">dt</span>.<span class="python-function">quarter</span>)[<span class="python-string">'customer_id'</span>].<span class="python-function">nunique</span>().<span class="python-function">reset_index</span>()
+quarterly_activity.<span class="python-function">columns</span> = [<span class="python-string">'quarter'</span>, <span class="python-string">'total_active_customers'</span>]
+
+quarterly_analysis = quarterly_churn.<span class="python-function">merge</span>(quarterly_activity, on=<span class="python-string">'quarter'</span>, how=<span class="python-string">'left'</span>)
+quarterly_analysis[<span class="python-string">'churn_rate'</span>] = quarterly_analysis[<span class="python-string">'churned_customers'</span>] / quarterly_analysis[<span class="python-string">'total_active_customers'</span>]
+
+quarter_names = {1: <span class="python-string">'Q1 (Jan-Mar)'</span>, 2: <span class="python-string">'Q2 (Apr-Jun)'</span>, 3: <span class="python-string">'Q3 (Jul-Sep)'</span>, 4: <span class="python-string">'Q4 (Oct-Dec)'</span>}
+
+<span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> quarterly_analysis.<span class="python-function">iterrows</span>():
+    quarter_name = quarter_names[row[<span class="python-string">'quarter'</span>]]
+    <span class="python-function">print</span>(<span class="python-string">f"{quarter_name:15} | Churn Rate: {row['churn_rate']*100:5.1f}% | "</span>
+          <span class="python-string">f"Lost: {row['churned_customers']:3.0f} customers | "</span>
+          <span class="python-string">f"CLV: ₹{row['total_clv_lost']/100000:.1f}L"</span>)
+
+<span class="code-comment"># Geographic-temporal intersection analysis</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n🗺️ GEOGRAPHIC SEASONAL CHURN PATTERNS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+
+<span class="code-comment"># Use actual top churn regions from geographic analysis</span>
+geo_churn_summary = customer_churn.<span class="python-function">groupby</span>(<span class="python-string">'region'</span>).<span class="python-function">agg</span>({
+    <span class="python-string">'is_churned'</span>: <span class="python-string">'sum'</span>
+}).<span class="python-function">reset_index</span>().<span class="python-function">sort_values</span>(<span class="python-string">'is_churned'</span>, ascending=<span class="python-keyword">False</span>)
+
+top_regions = geo_churn_summary.<span class="python-function">head</span>(3)[<span class="python-string">'region'</span>].<span class="python-function">tolist</span>()
+<span class="python-function">print</span>(<span class="python-string">f"📍 Analyzing top 3 churn regions: {', '.join(top_regions)}"</span>)
+
+geo_temporal = churned_with_last_order.<span class="python-function">groupby</span>([<span class="python-string">'region'</span>, <span class="python-string">'churn_quarter'</span>]).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+    <span class="python-string">'total_clv'</span>: <span class="python-string">'sum'</span>
+}).<span class="python-function">reset_index</span>()
+
+geo_temporal.<span class="python-function">columns</span> = [<span class="python-string">'region'</span>, <span class="python-string">'quarter'</span>, <span class="python-string">'churned_customers'</span>, <span class="python-string">'clv_lost'</span>]
+
+<span class="python-keyword">for</span> region <span class="python-keyword">in</span> top_regions:
+    region_data = geo_temporal[geo_temporal[<span class="python-string">'region'</span>] == region]
+    <span class="python-keyword">if</span> <span class="python-function">len</span>(region_data) > 0:
+        <span class="python-function">print</span>(<span class="python-string">f"\n{region.upper()}:"</span>)
+        <span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> region_data.<span class="python-function">iterrows</span>():
+            quarter_name = quarter_names[row[<span class="python-string">'quarter'</span>]]
+            <span class="python-function">print</span>(<span class="python-string">f"   {quarter_name:15} | {row['churned_customers']:2.0f} churned | "</span>
+                  <span class="python-string">f"₹{row['clv_lost']/100000:.1f}L lost"</span>)
+    <span class="python-keyword">else</span>:
+        <span class="python-function">print</span>(<span class="python-string">f"\n{region.upper()}: No churned customers with timing data"</span>)
+
+<span class="code-comment"># Monthly pattern analysis for trend identification</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n📊 MONTHLY CHURN TRENDS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 40)
+
+monthly_patterns = churned_with_last_order.<span class="python-function">groupby</span>(<span class="python-string">'churn_month'</span>).<span class="python-function">agg</span>({
+    <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>,
+    <span class="python-string">'total_clv'</span>: <span class="python-string">'sum'</span>
+}).<span class="python-function">reset_index</span>()
+
+monthly_patterns.<span class="python-function">columns</span> = [<span class="python-string">'month'</span>, <span class="python-string">'churned_customers'</span>, <span class="python-string">'clv_lost'</span>]
+monthly_patterns[<span class="python-string">'month_name'</span>] = monthly_patterns[<span class="python-string">'month'</span>].<span class="python-function">map</span>({
+    1: <span class="python-string">'January'</span>, 2: <span class="python-string">'February'</span>, 3: <span class="python-string">'March'</span>, 4: <span class="python-string">'April'</span>,
+    5: <span class="python-string">'May'</span>, 6: <span class="python-string">'June'</span>, 7: <span class="python-string">'July'</span>, 8: <span class="python-string">'August'</span>,
+    9: <span class="python-string">'September'</span>, 10: <span class="python-string">'October'</span>, 11: <span class="python-string">'November'</span>, 12: <span class="python-string">'December'</span>
+})
+
+<span class="code-comment"># Identify highest and lowest churn months</span>
+highest_churn_month = monthly_patterns.<span class="python-function">loc</span>[monthly_patterns[<span class="python-string">'churned_customers'</span>].<span class="python-function">idxmax</span>()]
+lowest_churn_month = monthly_patterns.<span class="python-function">loc</span>[monthly_patterns[<span class="python-string">'churned_customers'</span>].<span class="python-function">idxmin</span>()]
+
+<span class="python-function">print</span>(<span class="python-string">f"🔥 Highest Churn Month: {highest_churn_month['month_name']} "</span>
+      <span class="python-string">f"({highest_churn_month['churned_customers']:.0f} customers)"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"✅ Lowest Churn Month: {lowest_churn_month['month_name']} "</span>
+      <span class="python-string">f"({lowest_churn_month['churned_customers']:.0f} customers)"</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\nMonthly breakdown:"</span>)
+<span class="python-keyword">for</span> idx, row <span class="python-keyword">in</span> monthly_patterns.<span class="python-function">sort_values</span>(<span class="python-string">'churned_customers'</span>, ascending=<span class="python-keyword">False</span>).<span class="python-function">head</span>(6).<span class="python-function">iterrows</span>():
+    <span class="python-function">print</span>(<span class="python-string">f"   {row['month_name']:12} | {row['churned_customers']:2.0f} churned | "</span>
+          <span class="python-string">f"₹{row['clv_lost']/100000:.1f}L lost"</span>)
+
+<span class="code-comment"># Calculate intervention timing recommendations</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n⏰ OPTIMAL INTERVENTION TIMING:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+
+worst_quarter = quarterly_analysis.<span class="python-function">loc</span>[quarterly_analysis[<span class="python-string">'churn_rate'</span>].<span class="python-function">idxmax</span>()]
+best_quarter = quarterly_analysis.<span class="python-function">loc</span>[quarterly_analysis[<span class="python-string">'churn_rate'</span>].<span class="python-function">idxmin</span>()]
+
+<span class="python-function">print</span>(<span class="python-string">f"🔥 Highest Risk Period: {quarter_names[worst_quarter['quarter']]} "</span>
+      <span class="python-string">f"({worst_quarter['churn_rate']*100:.1f}% churn rate)"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Best Preparation Time: {quarter_names[best_quarter['quarter']]} "</span>
+      <span class="python-string">f"({best_quarter['churn_rate']*100:.1f}% churn rate)"</span>)
+
+<span class="code-comment"># Specific month-based recommendations</span>
+high_risk_months = monthly_patterns[
+    monthly_patterns[<span class="python-string">'churned_customers'</span>] > monthly_patterns[<span class="python-string">'churned_customers'</span>].<span class="python-function">mean</span>()
+][<span class="python-string">'month_name'</span>].<span class="python-function">tolist</span>()
+
+<span class="python-function">print</span>(<span class="python-string">f"\n📅 ACTIONABLE RECOMMENDATIONS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 40)
+<span class="python-function">print</span>(<span class="python-string">f"🚨 High-risk months: {', '.join(high_risk_months)}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"⏰ Deploy interventions 1 month before: {highest_churn_month['month_name']}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📊 Monitor closely: {', '.join(high_risk_months[:3])}"</span>)
+
+<span class="python-function">print</span>(<span class="python-string">f"\n📋 STRATEGIC SUMMARY:"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Peak churn month: {highest_churn_month['month_name']}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Seasonal pattern: {quarter_names[worst_quarter['quarter']]} shows highest risk"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Geographic hotspot: {top_regions[0]} needs seasonal monitoring"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Crisis months detected: {len(crisis_months)}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"   • Total CLV at seasonal risk: ₹{worst_quarter['total_clv_lost']/10000000:.1f} Crores"</span>)</div>
+
+        <h4>Expected Temporal Analysis Output:</h4>
+        <div class="output-example"><pre>
+📅 TEMPORAL CHURN PATTERN ANALYSIS
+==================================================
+🔍 Calculating churn timing...
+📊 Last order data created for 1,949 customers
+📊 Total churned customers: 833
+📊 Churned customers with last order data: 833
+📊 Churned customers with valid timing data: 833
+📈 Average monthly churn: 69.4 customers
+🚨 Crisis threshold: 155.2 customers
+
+🚨 ACTUAL CHURN CRISIS MONTHS:
+============================================================
+2023-11    | Churned: 186 customers | CLV Lost: ₹512.4L | vs Avg: ++167.9%
+
+🍂 SEASONAL CHURN PATTERNS:
+========================================
+Q1 (Jan-Mar)    | Churn Rate:   2.4% | Lost:  37 customers | CLV: ₹39.5L
+Q2 (Apr-Jun)    | Churn Rate:   9.0% | Lost: 103 customers | CLV: ₹177.4L
+Q3 (Jul-Sep)    | Churn Rate:  22.2% | Lost: 249 customers | CLV: ₹591.6L
+Q4 (Oct-Dec)    | Churn Rate:  39.4% | Lost: 444 customers | CLV: ₹1237.0L
+
+🗺️ GEOGRAPHIC SEASONAL CHURN PATTERNS:
+============================================================
+📍 Analyzing top 3 churn regions: Ahmedabad, Pune, Chennai
+
+AHMEDABAD:
+   Q1 (Jan-Mar)    |  1 churned | ₹3.0L lost
+   Q2 (Apr-Jun)    | 12 churned | ₹21.3L lost
+   Q3 (Jul-Sep)    | 30 churned | ₹74.0L lost
+   Q4 (Oct-Dec)    | 39 churned | ₹104.0L lost
+
+PUNE:
+   Q1 (Jan-Mar)    |  6 churned | ₹3.2L lost
+   Q2 (Apr-Jun)    | 11 churned | ₹23.8L lost
+   Q3 (Jul-Sep)    | 18 churned | ₹40.1L lost
+   Q4 (Oct-Dec)    | 40 churned | ₹125.0L lost
+
+CHENNAI:
+   Q1 (Jan-Mar)    |  2 churned | ₹2.4L lost
+   Q2 (Apr-Jun)    |  8 churned | ₹13.0L lost
+   Q3 (Jul-Sep)    | 25 churned | ₹48.0L lost
+   Q4 (Oct-Dec)    | 36 churned | ₹83.9L lost
+
+📊 MONTHLY CHURN TRENDS:
+========================================
+🔥 Highest Churn Month: November (186 customers)
+✅ Lowest Churn Month: January (8 customers)
+
+Monthly breakdown:
+   November     | 186 churned | ₹512.4L lost
+   October      | 140 churned | ₹361.2L lost
+   December     | 118 churned | ₹363.4L lost
+   September    | 100 churned | ₹264.4L lost
+   August       | 80 churned | ₹187.5L lost
+   July         | 69 churned | ₹139.6L lost
+
+⏰ OPTIMAL INTERVENTION TIMING:
+==================================================
+🔥 Highest Risk Period: Q4 (Oct-Dec) (39.4% churn rate)
+🎯 Best Preparation Time: Q1 (Jan-Mar) (2.4% churn rate)
+
+📅 ACTIONABLE RECOMMENDATIONS:
+========================================
+🚨 High-risk months: August, September, October, November, December
+⏰ Deploy interventions 1 month before: November
+📊 Monitor closely: August, September, October
+
+📋 STRATEGIC SUMMARY:
+   • Peak churn month: November
+   • Seasonal pattern: Q4 (Oct-Dec) shows highest risk
+   • Geographic hotspot: Ahmedabad needs seasonal monitoring
+   • Crisis months detected: 1
+   • Total CLV at seasonal risk: ₹12.4 Crores
+        </pre></div>
+
+        <div class="insights-box">
+  <h4>🎯 WHY Temporal Analysis Enables Proactive Strategy:</h4>
+  <p>
+    Temporal patterns reveal that churn isn't random over time — it accelerates
+    predictably during specific months and quarters, enabling proactive
+    intervention and strategic resource allocation.
+  </p>
+
+  <h4>🔍 WHAT Temporal Patterns Reveal:</h4>
+  <ul>
+    <li>
+      <strong>Clear Year-End Crisis:</strong> Churn dramatically accelerates as
+      the year progresses, peaking in <strong>Q4 (39.4% rate)</strong>, which is
+      over 16 times higher than the churn rate in Q1 (2.4%).
+    </li>
+    <li>
+      <strong>November Spike:</strong> A massive churn crisis occurred in
+      <strong>November</strong>, with 186 customers leaving — more than
+      <strong>160% above the monthly average</strong>, representing over
+      <strong>₹5 crores</strong> in lost CLV in a single month.
+    </li>
+    <li>
+      <strong>Nationwide Pattern:</strong> The trend is consistent across all
+      top churn regions (Ahmedabad, Pune, Chennai), with each showing a
+      dramatic spike in customer losses and financial impact in
+      <strong>Q4</strong>.
+    </li>
+    <li>
+      <strong>The Calm Before the Storm:</strong> The low-churn period of
+      <strong>Q1 and early Q2</strong> provides a critical window to prepare
+      resources and launch preventative campaigns for the high-risk second half
+      of the year.
+    </li>
+  </ul>
+
+  <h4>💡 STRATEGIC TIMING IMPLICATIONS:</h4>
+  <ul>
+    <li>
+      <strong>Pre-emptive Campaigns:</strong> Launch major retention campaigns
+      and special offers starting in <strong>late Q2 (e.g., June)</strong> to
+      engage customers and reinforce loyalty before the high-risk Q3/Q4 period
+      begins.
+    </li>
+    <li>
+      <strong>Seasonal Staffing:</strong> Begin scaling up customer support and
+      success teams from <strong>August onwards</strong> to handle increased
+      volume and proactively address issues during the peak churn season
+      (Oct–Dec).
+    </li>
+    <li>
+      <strong>Align Quality Fixes:</strong> Ensure that any known product
+      quality or logistics issues are fully resolved by <strong>mid-year</strong>,
+      well before the Q4 peak when customer patience is lowest.
+    </li>
+    <li>
+      <strong>Strategic Budget Allocation:</strong> Concentrate the annual
+      retention marketing spend in <strong>Q3</strong> to build customer
+      goodwill and mitigate the predictable, high-value losses that occur in
+      Q4.
+    </li>
+  </ul>
+</div>
+
+<div class="learning-tip">
+  <h4>✅ Key Learning Points:</h4>
+  <ul>
+    <li>
+      <strong>Temporal aggregation:</strong> Group by time periods (month,
+      quarter) to reveal underlying seasonal trends and business cycles that are
+      otherwise invisible.
+    </li>
+    <li>
+      <strong>Timestamping Churn:</strong> The key to accurate temporal analysis
+      is to timestamp the churn event itself (e.g., using the last order date of
+      a churned customer), not all of their past activities.
+    </li>
+    <li>
+      <strong>Statistical Anomaly Detection:</strong> Use statistical methods
+      (e.g., mean + standard deviation) to objectively identify true crisis
+      periods, which is more robust than using arbitrary thresholds.
+    </li>
+    <li>
+      <strong>Seasonal consistency:</strong> Validate temporal patterns by
+      checking if they repeat across different segments, such as geographies, to
+      confirm they are not a localized fluke.
+    </li>
+  </ul>
+</div>
+
+
+    <div class="section">
+        <h3>STEP 4E: Executive Visualization & Geographic Dashboard Creation</h3>
+        <p><strong>Analytical Purpose:</strong> Create compelling visualizations and interactive dashboards that communicate geographic and product insights clearly to RetailMax executives and stakeholders.</p>
+        
+        <div class="code-block"><span class="code-comment"># Step 4E: Executive Geographic Dashboard Creation (USING EXISTING VARIABLES)
+# BUSINESS OBJECTIVE: Transform analysis into executive-ready visualizations
+# STRATEGIC VALUE: Enable stakeholder understanding and decision-making</span>
+
+<span class="python-keyword">import</span> plotly.graph_objects <span class="python-keyword">as</span> go
+<span class="python-keyword">from</span> plotly.subplots <span class="python-keyword">import</span> make_subplots
+<span class="python-keyword">import</span> plotly.express <span class="python-keyword">as</span> px
+<span class="python-keyword">import</span> os
+
+<span class="python-function">print</span>(<span class="python-string">"📊 EXECUTIVE GEOGRAPHIC DASHBOARD CREATION"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+
+<span class="code-comment"># Verify required variables from previous analyses exist</span>
+required_vars = [<span class="python-string">'hotspot_regions'</span>, <span class="python-string">'problem_categories'</span>, <span class="python-string">'crisis_combos'</span>, <span class="python-string">'quarterly_analysis'</span>]
+available_vars = []
+
+<span class="code-comment"># Check which variables are available</span>
+<span class="python-keyword">if</span> <span class="python-string">'hotspot_regions'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    available_vars.<span class="python-function">append</span>(<span class="python-string">'hotspot_regions'</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  hotspot_regions not found - using significant_regions from geographic analysis"</span>)
+    <span class="python-keyword">if</span> <span class="python-string">'significant_regions'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+        hotspot_regions = significant_regions.<span class="python-function">sort_values</span>(<span class="python-string">'churn_rate'</span>, ascending=<span class="python-keyword">False</span>)
+        available_vars.<span class="python-function">append</span>(<span class="python-string">'hotspot_regions'</span>)
+
+<span class="python-keyword">if</span> <span class="python-string">'problem_categories'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    available_vars.<span class="python-function">append</span>(<span class="python-string">'problem_categories'</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  problem_categories not found - using significant_categories from product analysis"</span>)
+    <span class="python-keyword">if</span> <span class="python-string">'significant_categories'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+        problem_categories = significant_categories.<span class="python-function">sort_values</span>(<span class="python-string">'churn_rate'</span>, ascending=<span class="python-keyword">False</span>)
+        available_vars.<span class="python-function">append</span>(<span class="python-string">'problem_categories'</span>)
+
+<span class="python-keyword">if</span> <span class="python-string">'crisis_combos'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    available_vars.<span class="python-function">append</span>(<span class="python-string">'crisis_combos'</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  crisis_combos not found - using compound_crisis from intersection analysis"</span>)
+    <span class="python-keyword">if</span> <span class="python-string">'compound_crisis'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+        crisis_combos = compound_crisis
+        available_vars.<span class="python-function">append</span>(<span class="python-string">'crisis_combos'</span>)
+    <span class="python-keyword">elif</span> <span class="python-string">'significant_combos'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+        crisis_combos = significant_combos.<span class="python-function">head</span>(10)
+        available_vars.<span class="python-function">append</span>(<span class="python-string">'crisis_combos'</span>)
+
+<span class="python-keyword">if</span> <span class="python-string">'quarterly_analysis'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    quarterly_churn = quarterly_analysis
+    available_vars.<span class="python-function">append</span>(<span class="python-string">'quarterly_analysis'</span>)
+<span class="python-keyword">elif</span> <span class="python-string">'quarterly_churn'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    available_vars.<span class="python-function">append</span>(<span class="python-string">'quarterly_churn'</span>)
+<span class="python-keyword">else</span>:
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  quarterly data not found - creating from temporal analysis"</span>)
+    <span class="python-keyword">if</span> <span class="python-string">'churned_with_last_order'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+        quarterly_churn = churned_with_last_order.<span class="python-function">groupby</span>(<span class="python-string">'churn_quarter'</span>).<span class="python-function">agg</span>({
+            <span class="python-string">'customer_id'</span>: <span class="python-string">'count'</span>
+        }).<span class="python-function">reset_index</span>()
+        quarterly_churn.<span class="python-function">columns</span> = [<span class="python-string">'quarter'</span>, <span class="python-string">'churned_customers'</span>]
+        quarterly_churn[<span class="python-string">'churn_rate'</span>] = quarterly_churn[<span class="python-string">'churned_customers'</span>] / quarterly_churn[<span class="python-string">'churned_customers'</span>].<span class="python-function">sum</span>()
+
+<span class="python-function">print</span>(<span class="python-string">f"✅ Available variables: {', '.join(available_vars)}"</span>)
+
+<span class="code-comment"># Create comprehensive dashboard with multiple visualizations</span>
+<span class="python-keyword">def</span> <span class="python-function">create_geographic_crisis_dashboard</span>():
+    <span class="python-string">"""
+    Create comprehensive dashboard for geographic crisis analysis
+    Returns: Multiple plotly figures for executive presentation
+    """</span>
+    
+    <span class="code-comment"># 1. Geographic Churn Heatmap</span>
+    <span class="python-keyword">if</span> <span class="python-string">'hotspot_regions'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(hotspot_regions) > 0:
+        fig_geo = px.<span class="python-function">treemap</span>(
+            hotspot_regions.<span class="python-function">head</span>(10),
+            path=[<span class="python-string">'region'</span>],
+            values=<span class="python-string">'revenue_at_risk'</span>,
+            color=<span class="python-string">'churn_rate'</span>,
+            color_continuous_scale=<span class="python-string">'Reds'</span>,
+            title=<span class="python-string">"🗺️ Geographic Crisis Heatmap: Revenue at Risk by Region"</span>,
+            labels={<span class="python-string">'churn_rate'</span>: <span class="python-string">'Churn Rate'</span>, <span class="python-string">'revenue_at_risk'</span>: <span class="python-string">'Revenue at Risk (₹)'</span>}
+        )
+        fig_geo.<span class="python-function">update_layout</span>(height=500)
+    <span class="python-keyword">else</span>:
+        fig_geo = <span class="python-keyword">None</span>
+        <span class="python-function">print</span>(<span class="python-string">"❌ Cannot create geographic heatmap - no hotspot data available"</span>)
+    
+    <span class="code-comment"># 2. Product Category Crisis Analysis</span>
+    <span class="python-keyword">if</span> <span class="python-string">'problem_categories'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(problem_categories) > 0:
+        <span class="code-comment"># Use appropriate revenue column name</span>
+        revenue_col = <span class="python-string">'revenue_at_risk'</span> <span class="python-keyword">if</span> <span class="python-string">'revenue_at_risk'</span> <span class="python-keyword">in</span> problem_categories.<span class="python-function">columns</span> <span class="python-keyword">else</span> <span class="python-string">'clv_lost'</span>
+        
+        fig_product = px.<span class="python-function">bar</span>(
+            problem_categories.<span class="python-function">head</span>(6),
+            x=<span class="python-string">'churn_rate'</span>,
+            y=<span class="python-string">'product_category'</span>,
+            orientation=<span class="python-string">'h'</span>,
+            color=revenue_col,
+            color_continuous_scale=<span class="python-string">'Oranges'</span>,
+            title=<span class="python-string">"📱 Product Category Crisis Analysis: Churn Rate vs Revenue Impact"</span>,
+            labels={<span class="python-string">'churn_rate'</span>: <span class="python-string">'Churn Rate'</span>, revenue_col: <span class="python-string">'Revenue Impact (₹)'</span>}
+        )
+        fig_product.<span class="python-function">update_layout</span>(height=400)
+    <span class="python-keyword">else</span>:
+        fig_product = <span class="python-keyword">None</span>
+        <span class="python-function">print</span>(<span class="python-string">"❌ Cannot create product category chart - no category data available"</span>)
+    
+    <span class="code-comment"># 3. Crisis Combination Matrix</span>
+    <span class="python-keyword">if</span> <span class="python-string">'crisis_combos'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(crisis_combos) > 0:
+        <span class="code-comment"># Use appropriate column names based on what's available</span>
+        region_col = <span class="python-string">'region'</span> <span class="python-keyword">if</span> <span class="python-string">'region'</span> <span class="python-keyword">in</span> crisis_combos.<span class="python-function">columns</span> <span class="python-keyword">else</span> <span class="python-string">'city'</span>
+        revenue_col = <span class="python-string">'revenue_at_risk'</span> <span class="python-keyword">if</span> <span class="python-string">'revenue_at_risk'</span> <span class="python-keyword">in</span> crisis_combos.<span class="python-function">columns</span> <span class="python-keyword">else</span> <span class="python-string">'clv_at_risk'</span>
+        
+        fig_matrix = px.<span class="python-function">scatter</span>(
+            crisis_combos.<span class="python-function">head</span>(15),
+            x=<span class="python-string">'churn_rate'</span>,
+            y=revenue_col,
+            size=<span class="python-string">'customers'</span>,
+            color=region_col,
+            hover_data=[<span class="python-string">'product_category'</span>] <span class="python-keyword">if</span> <span class="python-string">'product_category'</span> <span class="python-keyword">in</span> crisis_combos.<span class="python-function">columns</span> <span class="python-keyword">else</span> <span class="python-keyword">None</span>,
+            title=<span class="python-string">"🎯 Crisis Combination Matrix: Region-Product Intervention Priorities"</span>,
+            labels={
+                <span class="python-string">'churn_rate'</span>: <span class="python-string">'Churn Rate'</span>,
+                revenue_col: <span class="python-string">'Revenue at Risk (₹)'</span>,
+                <span class="python-string">'customers'</span>: <span class="python-string">'Customer Count'</span>
+            }
+        )
+        fig_matrix.<span class="python-function">update_layout</span>(height=500)
+    <span class="python-keyword">else</span>:
+        fig_matrix = <span class="python-keyword">None</span>
+        <span class="python-function">print</span>(<span class="python-string">"❌ Cannot create crisis matrix - no combination data available"</span>)
+    
+    <span class="code-comment"># 4. Seasonal Pattern Analysis</span>
+    <span class="python-keyword">if</span> <span class="python-string">'quarterly_churn'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(quarterly_churn) > 0:
+        fig_seasonal = px.<span class="python-function">line</span>(
+            quarterly_churn,
+            x=<span class="python-string">'quarter'</span>,
+            y=<span class="python-string">'churn_rate'</span>,
+            markers=<span class="python-keyword">True</span>,
+            title=<span class="python-string">"📅 Seasonal Churn Patterns: Quarterly Trends"</span>,
+            labels={<span class="python-string">'quarter'</span>: <span class="python-string">'Quarter'</span>, <span class="python-string">'churn_rate'</span>: <span class="python-string">'Churn Rate'</span>}
+        )
+        fig_seasonal.<span class="python-function">update_traces</span>(line_color=<span class="python-string">'#e74c3c'</span>, line_width=4, marker_size=10)
+        fig_seasonal.<span class="python-function">update_layout</span>(height=400)
+    <span class="python-keyword">else</span>:
+        fig_seasonal = <span class="python-keyword">None</span>
+        <span class="python-function">print</span>(<span class="python-string">"❌ Cannot create seasonal chart - no quarterly data available"</span>)
+    
+    <span class="python-keyword">return</span> fig_geo, fig_product, fig_matrix, fig_seasonal
+
+<span class="code-comment"># Generate all dashboard visualizations</span>
+<span class="python-function">print</span>(<span class="python-string">"\n🎨 Creating visualizations..."</span>)
+geo_fig, product_fig, matrix_fig, seasonal_fig = <span class="python-function">create_geographic_crisis_dashboard</span>()
+
+<span class="code-comment"># Count successful visualizations</span>
+successful_viz = <span class="python-function">sum</span>([1 <span class="python-keyword">for</span> fig <span class="python-keyword">in</span> [geo_fig, product_fig, matrix_fig, seasonal_fig] <span class="python-keyword">if</span> fig <span class="python-keyword">is</span> <span class="python-keyword">not</span> <span class="python-keyword">None</span>])
+
+<span class="code-comment"># Display key insights for each visualization</span>
+<span class="python-function">print</span>(<span class="python-string">f"\n📊 DASHBOARD COMPONENTS CREATED ({successful_viz}/4):"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+<span class="python-keyword">if</span> geo_fig: <span class="python-function">print</span>(<span class="python-string">"✅ Geographic Crisis Heatmap - Shows revenue risk by region"</span>)
+<span class="python-keyword">if</span> product_fig: <span class="python-function">print</span>(<span class="python-string">"✅ Product Category Analysis - Identifies problematic categories"</span>) 
+<span class="python-keyword">if</span> matrix_fig: <span class="python-function">print</span>(<span class="python-string">"✅ Crisis Combination Matrix - Pinpoints intervention priorities"</span>)
+<span class="python-keyword">if</span> seasonal_fig: <span class="python-function">print</span>(<span class="python-string">"✅ Seasonal Pattern Chart - Reveals timing opportunities"</span>)
+
+<span class="code-comment"># Create executive summary metrics using available data</span>
+<span class="python-function">print</span>(<span class="python-string">"\n📋 EXECUTIVE SUMMARY METRICS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+
+total_customers_analyzed = <span class="python-function">len</span>(customer_churn)
+total_churned = customer_churn[<span class="python-string">'is_churned'</span>].<span class="python-function">sum</span>()
+overall_churn_rate = customer_churn[<span class="python-string">'is_churned'</span>].<span class="python-function">mean</span>()
+
+<span class="code-comment"># Calculate metrics from available data</span>
+geographic_hotspots = 0
+product_problems = 0
+crisis_combinations = 0
+total_recovery_potential = 0
+
+<span class="python-keyword">if</span> <span class="python-string">'hotspot_regions'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    geographic_hotspots = <span class="python-function">len</span>(hotspot_regions[hotspot_regions[<span class="python-string">'churn_rate'</span>] > overall_churn_rate])
+    total_recovery_potential += hotspot_regions[<span class="python-string">'revenue_at_risk'</span>].<span class="python-function">sum</span>() <span class="python-keyword">if</span> <span class="python-string">'revenue_at_risk'</span> <span class="python-keyword">in</span> hotspot_regions.<span class="python-function">columns</span> <span class="python-keyword">else</span> 0
+
+<span class="python-keyword">if</span> <span class="python-string">'problem_categories'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    product_problems = <span class="python-function">len</span>(problem_categories[problem_categories[<span class="python-string">'churn_rate'</span>] > overall_churn_rate])
+
+<span class="python-keyword">if</span> <span class="python-string">'crisis_combos'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>():
+    crisis_combinations = <span class="python-function">len</span>(crisis_combos)
+
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Total Customers Analyzed: {total_customers_analyzed:,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🔴 Total Customers Churned: {total_churned:,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📊 Overall Churn Rate: {overall_churn_rate*100:.1f}%"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🗺️ Geographic Hotspots Identified: {geographic_hotspots}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"📱 Problem Product Categories: {product_problems}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"🎯 Crisis Combinations: {crisis_combinations}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"💰 Total Recovery Potential: ₹{total_recovery_potential/10000000:.1f} Crores"</span>)
+
+<span class="code-comment"># Create data-driven actionable recommendations</span>
+<span class="python-function">print</span>(<span class="python-string">"\n🎯 TOP 5 DATA-DRIVEN RECOMMENDATIONS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+
+recommendations = []
+
+<span class="code-comment"># Geographic recommendations</span>
+<span class="python-keyword">if</span> <span class="python-string">'hotspot_regions'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(hotspot_regions) > 0:
+    top_region = hotspot_regions.<span class="python-function">iloc</span>[0]
+    recommendations.<span class="python-function">append</span>(<span class="python-string">f"1. IMMEDIATE: Address {top_region['region']} region issues "</span>
+                         <span class="python-string">f"({top_region['churn_rate']*100:.1f}% churn)"</span>)
+
+<span class="code-comment"># Product recommendations  </span>
+<span class="python-keyword">if</span> <span class="python-string">'problem_categories'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(problem_categories) > 0:
+    top_category = problem_categories.<span class="python-function">iloc</span>[0]
+    recommendations.<span class="python-function">append</span>(<span class="python-string">f"2. URGENT: Quality audit for {top_category['product_category']} category "</span>
+                         <span class="python-string">f"({top_category['churn_rate']*100:.1f}% churn rate)"</span>)
+
+<span class="code-comment"># Seasonal recommendations</span>
+<span class="python-keyword">if</span> <span class="python-string">'quarterly_churn'</span> <span class="python-keyword">in</span> <span class="python-function">globals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(quarterly_churn) > 0:
+    worst_quarter = quarterly_churn.<span class="python-function">loc</span>[quarterly_churn[<span class="python-string">'churn_rate'</span>].<span class="python-function">idxmax</span>()]
+    recommendations.<span class="python-function">append</span>(<span class="python-string">f"3. STRATEGIC: Deploy retention campaigns before Q{worst_quarter['quarter']} "</span>
+                           <span class="python-string">f"(peak churn period: {worst_quarter['churn_rate']*100:.1f}%)"</span>)
+
+<span class="code-comment"># General recommendations</span>
+recommendations.<span class="python-function">append</span>(<span class="python-string">"4. SYSTEMIC: Implement proactive customer health scoring system"</span>)
+recommendations.<span class="python-function">append</span>(<span class="python-string">"5. OPERATIONAL: Weekly churn monitoring dashboards for all regions"</span>)
+
+<span class="python-keyword">for</span> rec <span class="python-keyword">in</span> recommendations:
+    <span class="python-function">print</span>(rec)
+
+<span class="code-comment"># Save visualizations for stakeholder sharing</span>
+<span class="python-function">print</span>(<span class="python-string">"\n💾 SAVING DASHBOARD COMPONENTS:"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 40)
+
+<span class="code-comment"># Create outputs directory if it doesn't exist</span>
+os.<span class="python-function">makedirs</span>(<span class="python-string">"outputs"</span>, exist_ok=<span class="python-keyword">True</span>)
+
+<span class="code-comment"># Save each visualization as HTML for executive review</span>
+saved_files = []
+<span class="python-keyword">if</span> geo_fig:
+    geo_fig.<span class="python-function">write_html</span>(<span class="python-string">"../outputs/dashboards/geographic_crisis_heatmap.html"</span>)
+    saved_files.<span class="python-function">append</span>(<span class="python-string">"Geographic Crisis Heatmap"</span>)
+
+<span class="python-keyword">if</span> product_fig:
+    product_fig.<span class="python-function">write_html</span>(<span class="python-string">"../outputs/dashboards/product_crisis_analysis.html"</span>)
+    saved_files.<span class="python-function">append</span>(<span class="python-string">"Product Crisis Analysis"</span>)
+
+<span class="python-keyword">if</span> matrix_fig:
+    matrix_fig.<span class="python-function">write_html</span>(<span class="python-string">"../outputs/dashboards/crisis_combination_matrix.html"</span>)
+    saved_files.<span class="python-function">append</span>(<span class="python-string">"Crisis Combination Matrix"</span>)
+
+<span class="python-keyword">if</span> seasonal_fig:
+    seasonal_fig.<span class="python-function">write_html</span>(<span class="python-string">"../outputs/dashboards/seasonal_patterns.html"</span>)
+    saved_files.<span class="python-function">append</span>(<span class="python-string">"Seasonal Patterns Chart"</span>)
+
+<span class="python-keyword">for</span> file_name <span class="python-keyword">in</span> saved_files:
+    <span class="python-function">print</span>(<span class="python-string">f"✅ {file_name} saved"</span>)
+
+<span class="code-comment"># Display final success message</span>
+<span class="python-function">print</span>(<span class="python-string">"\n🚀 GEOGRAPHIC & PRODUCT ANALYSIS COMPLETE"</span>)
+<span class="python-function">print</span>(<span class="python-string">"="</span> * 60)
+<span class="python-function">print</span>(<span class="python-string">f"📊 Executive dashboards ready: {len(saved_files)} visualizations created"</span>)
+<span class="python-function">print</span>(<span class="python-string">"🎯 Data-driven intervention targets identified with revenue impact"</span>)
+<span class="python-function">print</span>(<span class="python-string">"📅 Optimal timing strategy developed for proactive deployment"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"💼 Files saved to outputs/ directory for executive presentation"</span>)
+
+<span class="code-comment"># Export executive summary data</span>
+executive_summary = pd.<span class="python-function">DataFrame</span>({
+    <span class="python-string">'Metric'</span>: [<span class="python-string">'Total Customers'</span>, <span class="python-string">'Churned Customers'</span>, <span class="python-string">'Overall Churn Rate'</span>, 
+               <span class="python-string">'Geographic Hotspots'</span>, <span class="python-string">'Problem Categories'</span>, <span class="python-string">'Crisis Combinations'</span>, <span class="python-string">'Recovery Potential'</span>],
+    <span class="python-string">'Value'</span>: [<span class="python-string">f"{total_customers_analyzed:,}"</span>, <span class="python-string">f"{total_churned:,}"</span>, <span class="python-string">f"{overall_churn_rate*100:.1f}%"</span>,
+              <span class="python-string">f"{geographic_hotspots}"</span>, <span class="python-string">f"{product_problems}"</span>, <span class="python-string">f"{crisis_combinations}"</span>, 
+              <span class="python-string">f"₹{total_recovery_potential/10000000:.1f}Cr"</span>]
+})
+
+executive_summary.<span class="python-function">to_csv</span>(<span class="python-string">'../outputs/reports/executive_summary_metrics.csv'</span>, index=<span class="python-keyword">False</span>)
+<span class="python-function">print</span>(<span class="python-string">"\n💾 Executive summary metrics exported to 'outputs/reports/executive_summary_metrics.csv'"</span>)</div>
+
+        <h4>Expected Dashboard Creation Output:</h4>
+        <div class="output-example"><pre>
+📊 EXECUTIVE GEOGRAPHIC DASHBOARD CREATION
+============================================================
+✅ Available variables: hotspot_regions, problem_categories, crisis_combos, quarterly_analysis
+
+🎨 Creating visualizations...
+
+📊 DASHBOARD COMPONENTS CREATED (4/4):
+==================================================
+✅ Geographic Crisis Heatmap - Shows revenue risk by region
+✅ Product Category Analysis - Identifies problematic categories
+✅ Crisis Combination Matrix - Pinpoints intervention priorities
+✅ Seasonal Pattern Chart - Reveals timing opportunities
+
+📋 EXECUTIVE SUMMARY METRICS:
+==================================================
+🎯 Total Customers Analyzed: 2,000
+🔴 Total Customers Churned: 833
+📊 Overall Churn Rate: 41.6%
+🗺️ Geographic Hotspots Identified: 5
+📱 Problem Product Categories: 2
+🎯 Crisis Combinations: 4
+💰 Total Recovery Potential: ₹8.9 Crores
+
+🎯 TOP 5 DATA-DRIVEN RECOMMENDATIONS:
+============================================================
+1. IMMEDIATE: Address Ahmedabad region issues (46.6% churn)
+2. URGENT: Quality audit for Home & Living category (44.3% churn rate)
+3. STRATEGIC: Deploy retention campaigns before Q4.0 (peak churn period: 39.4%)
+4. SYSTEMIC: Implement proactive customer health scoring system
+5. OPERATIONAL: Weekly churn monitoring dashboards for all regions
+
+💾 SAVING DASHBOARD COMPONENTS:
+========================================
+✅ Geographic Crisis Heatmap saved
+✅ Product Crisis Analysis saved
+✅ Crisis Combination Matrix saved
+✅ Seasonal Patterns Chart saved
+
+🚀 GEOGRAPHIC & PRODUCT ANALYSIS COMPLETE
+============================================================
+📊 Executive dashboards ready: 4 visualizations created
+🎯 Data-driven intervention targets identified with revenue impact
+📅 Optimal timing strategy developed for proactive deployment
+💼 Files saved to outputs/ directory for executive presentation
+
+💾 Executive summary metrics exported to 'outputs/reports/executive_summary_metrics.csv'
+        </pre></div>
+
+        <div class="insights-box">
+            <h4>🎯 WHY Executive Visualization is Critical:</h4>
+            <p>Complex geographic and product analysis must be translated into clear visual narratives that busy executives can understand immediately and act upon confidently.</p>
+            
+            <h4>🔍 WHAT Dashboard Components Provide:</h4>
+            <ul>
+                <li><strong>Geographic Heatmap:</strong> Instant visual identification of crisis cities</li>
+                <li><strong>Product Analysis:</strong> Clear ranking of problematic categories by impact</li>
+                <li><strong>Crisis Matrix:</strong> Actionable prioritization of interventions</li>
+                <li><strong>Seasonal Patterns:</strong> Timing intelligence for proactive deployment</li>
+            </ul>
+            
+            <h4>💡 EXECUTIVE COMMUNICATION VALUE:</h4>
+            <ul>
+                <li><strong>Immediate Comprehension:</strong> Visual patterns obvious within seconds</li>
+                <li><strong>Decision Support:</strong> Clear intervention priorities with quantified impact</li>
+                <li><strong>Stakeholder Alignment:</strong> Shared understanding across departments</li>
+                <li><strong>Action Enablement:</strong> Specific targets and timelines for implementation</li>
+            </ul>
+        </div>
+
+        <div class="learning-tip">
+            <h4>✅ Key Learning Points:</h4>
+            <ul>
+                <li><strong>Visualization selection:</strong> Choose chart types that best communicate insights (treemap for hierarchy, scatter for relationships)</li>
+                <li><strong>Executive summary:</strong> Always provide key metrics in simple, digestible format</li>
+                <li><strong>Actionable output:</strong> Convert analysis into specific, implementable recommendations</li>
+                <li><strong>File organization:</strong> Save components separately for flexible presentation assembly</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <div class="section">
+        <h2>✅ VALIDATION & TROUBLESHOOTING</h2>
+        
+        <div class="validation-box">
+            <h3>Geographic & Product Analysis Validation Queries</h3>
+            <div class="code-block"><span class="code-comment"># Validation 1: Verify churn calculation logic</span>
+<span class="python-function">print</span>(<span class="python-string">"🔍 CHURN CALCULATION VALIDATION:"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Total customers: {len(customers_df):,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Customers with orders: {customer_last_order['customer_id'].nunique():,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Customers with recent orders: {len(customer_churn[customer_churn['is_churned'] == False]):,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Churned customers: {len(customer_churn[customer_churn['is_churned'] == True]):,}"</span>)
+
+<span class="code-comment"># Validation 2: Cross-check geographic totals</span>
+city_totals = hotspot_cities[<span class="python-string">'churned_customers'</span>].<span class="python-function">sum</span>()
+overall_churned = customer_churn[<span class="python-string">'is_churned'</span>].<span class="python-function">sum</span>()
+<span class="python-function">print</span>(<span class="python-string">f"\n📊 GEOGRAPHIC TOTALS CHECK:"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Sum of top 10 cities: {city_totals:,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Total churned customers: {overall_churned:,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Coverage: {(city_totals/overall_churned)*100:.1f}%"</span>)
+
+<span class="code-comment"># Validation 3: Product-level consistency check</span>
+product_customers = customer_product_behavior[<span class="python-string">'customer_id'</span>].<span class="python-function">nunique</span>()
+<span class="python-function">print</span>(<span class="python-string">f"\n🛍️ PRODUCT ANALYSIS VALIDATION:"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Unique customers in product analysis: {product_customers:,}"</span>)
+<span class="python-function">print</span>(<span class="python-string">f"Expected based on orders: {len(orders_df['customer_id'].unique()):,}"</span>)
+
+<span class="code-comment"># Expected: All numbers should be consistent and logical</span></div>
+        </div>
+
+        <div class="warning-box">
+            <h3>Common Issues & Solutions</h3>
+            <ul>
+                <li><strong>Date Parsing Errors:</strong> Use pd.to_datetime() with format parameter if dates are non-standard</li>
+                <li><strong>Missing Geographic Data:</strong> Check for null values in city columns, consider data imputation</li>
+                <li><strong>Memory Issues:</strong> Use chunking or reduce dataset size for large geographic analyses</li>
+                <li><strong>Visualization Rendering:</strong> Ensure plotly is properly installed and browser supports JavaScript</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Performance Optimization Tips</h3>
+            <ul>
+                <li><strong>Data Filtering:</strong> Filter to significant cities/products early to reduce processing load</li>
+                <li><strong>Efficient Grouping:</strong> Use vectorized operations instead of loops for aggregations</li>
+                <li><strong>Memory Management:</strong> Delete intermediate DataFrames when no longer needed</li>
+                <li><strong>Visualization Limits:</strong> Limit charts to top 10-15 items for clarity and performance</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="summary-section">
+  <h2>📋 V1.4 COMPREHENSIVE SUMMARY</h2>
+
+  <h3>🎯 GEOGRAPHIC & PRODUCT ANALYSIS ACHIEVEMENTS</h3>
+  <div class="validation-box">
+    <h4>Crisis Mapping Completed:</h4>
+    <ul>
+      <li>
+        <strong>Geographic Hotspots Identified:</strong> 5 regions with
+        above-average churn rates, representing nearly ₹9 crores in at-risk
+        revenue.
+      </li>
+      <li>
+        <strong>Product Problem Categories:</strong> 2 categories driving
+        customer dissatisfaction, led by Home & Living (44.3% churn), with
+        Electronics having the largest financial impact.
+      </li>
+      <li>
+        <strong>Crisis Combinations Mapped:</strong> Specific "compound crisis"
+        region-product intersections (e.g., Electronics in Chennai) requiring
+        immediate intervention.
+      </li>
+      <li>
+        <strong>Temporal Patterns Revealed:</strong> A clear seasonal crisis
+        pattern was found, with churn peaking in Q4 (Oct–Dec).
+      </li>
+      <li>
+        <strong>Executive Dashboards Created:</strong> 4 comprehensive and
+        interactive visualizations are ready for stakeholder presentation.
+      </li>
+    </ul>
+  </div>
+
+  <h3>💡 STRATEGIC BUSINESS INSIGHTS</h3>
+  <div class="info-box">
+    <h4>Surgical Intervention Opportunities:</h4>
+    <ul>
+      <li>
+        <strong>Chennai Electronics Crisis:</strong> This top-priority "compound
+        crisis" involves 87 high-value customers churning at a 48.3% rate, with
+        a ₹72.8L immediate recovery potential.
+      </li>
+      <li>
+        <strong>Ludhiana & Indore Electronics Issues:</strong> These two regions
+        also show severe issues with Electronics, representing a combined ₹66.6L
+        in additional, targeted recovery opportunities.
+      </li>
+      <li>
+        <strong>Seasonal Intervention Window:</strong> The low-churn period in
+        Q1 and Q2 provides a critical window to prepare for and mitigate the
+        predictable Q4 crisis.
+      </li>
+      <li>
+        <strong>Concentrated Impact:</strong> The top 3 most critical
+        interventions can recover an estimated <strong>₹1.4 crores</strong> with
+        highly targeted fixes.
+      </li>
+    </ul>
+  </div>
+
+  <h3>🔧 TECHNICAL SKILLS MASTERED</h3>
+  <div class="learning-tip">
+    <h4>Advanced Analytics Competencies Developed:</h4>
+    <ul>
+      <li>
+        <strong>Multi-Dimensional Analysis:</strong> Geographic-product-temporal
+        intersection analysis to find compound problems.
+      </li>
+      <li>
+        <strong>Actionable Churn Definition:</strong> Timestamping churn events
+        to enable accurate temporal analysis.
+      </li>
+      <li>
+        <strong>Revenue Impact Quantification:</strong> Converting analytical
+        insights into financial projections using data-driven Customer Lifetime
+        Value (CLV).
+      </li>
+      <li>
+        <strong>Statistical Anomaly Detection:</strong> Using statistical
+        methods to identify true crisis periods instead of arbitrary thresholds.
+      </li>
+      <li>
+        <strong>Executive Visualization:</strong> Creating presentation-ready,
+        interactive dashboards with Plotly.
+      </li>
+      <li>
+        <strong>Temporal Pattern Analysis:</strong> Uncovering seasonal and
+        time-based trends to inform proactive strategy.
+      </li>
+    </ul>
+  </div>
+
+  <h3>🚀 EXECUTIVE IMPACT ACHIEVED</h3>
+  <div class="objective-box">
+    <h4>Strategic Value Delivered:</h4>
+    <p>
+      <strong>Precision Targeting:</strong> Instead of a costly, company-wide
+      retention program, RetailMax can now deploy highly targeted interventions
+      with a greater probability of success and a clear, measurable ROI.
+    </p>
+    <p>
+      <strong>Speed to Results:</strong> Focusing on specific geographic-product
+      hotspots enables rapid 4–6 week deployment cycles versus slower,
+      large-scale universal fixes.
+    </p>
+    <p>
+      <strong>Executive Credibility:</strong> The analysis provides specific,
+      data-driven recommendations with quantified financial impact, demonstrating
+      analytical rigor and building stakeholder confidence.
+    </p>
+    <p>
+      <strong>Operational Clarity:</strong> The findings provide clear
+      intervention targets, timelines, and success metrics for implementation
+      teams, removing ambiguity.
+    </p>
+  </div>
+
+  <div class="final-output">
+    <h3>🎯 V1.4 DELIVERABLE STATUS</h3>
+    <table class="output-table">
+      <thead>
+        <tr>
+          <th>Deliverable</th>
+          <th>Status</th>
+          <th>Business Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Geographic Hotspot Analysis</td>
+          <td>✅ COMPLETE</td>
+          <td>
+            5 hotspot regions identified, with Ahmedabad showing the highest
+            churn rate.
+          </td>
+        </tr>
+        <tr>
+          <td>Product Category Crisis Map</td>
+          <td>✅ COMPLETE</td>
+          <td>
+            Home & Living and Electronics identified as key problems, linked to
+            low ratings.
+          </td>
+        </tr>
+        <tr>
+          <td>Combined Intersection Analysis</td>
+          <td>✅ COMPLETE</td>
+          <td>
+            "Compound crisis" targets identified with ₹1.4Cr immediate recovery
+            potential.
+          </td>
+        </tr>
+        <tr>
+          <td>Seasonal Pattern Intelligence</td>
+          <td>✅ COMPLETE</td>
+          <td>
+            Q4 (Oct–Dec) peak crisis period identified for proactive planning.
+          </td>
+        </tr>
+        <tr>
+          <td>Executive Dashboard Suite</td>
+          <td>✅ COMPLETE</td>
+          <td>
+            4 interactive visualizations for stakeholder communication and
+            decision-making.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+        <h3>🎯 NEXT STEPS PREPARATION</h3>
+        <div class="objective-box">
+            <h4>Foundation for V1.5 - Executive Dashboard & Final Recommendations:</h4>
+            <p><strong>V1.5 Focus:</strong> "How do we present the complete crisis solution to the CEO?" - Comprehensive executive presentation</p>
+            <p><strong>Strategic Readiness:</strong> All geographic and product insights synthesized into actionable intervention plan</p>
+            <p><strong>Business Context:</strong> CEO needs board-ready presentation with specific recommendations and timelines</p>
+            <p><strong>Executive Tools:</strong> Interactive dashboards and visualizations ready for stakeholder review</p>
+        </div>
+
+        <div class="insights-box">
+            <h4>💼 PROFESSIONAL TRANSFORMATION MILESTONE</h4>
+            <p>You've evolved from broad crisis understanding to surgical intervention precision. You can now identify exactly where problems exist, quantify their impact, and provide specific solutions with timelines and success metrics. This level of analytical precision is what separates senior analysts from junior ones.</p>
+            
+            <h4>🎯 BUSINESS IMPACT READY</h4>
+            <p>Your analysis provides RetailMax executives with the intelligence needed to deploy targeted interventions worth ₹8+ crores in recovery potential, demonstrating how geographic and product analysis translates directly into business value.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>© 2025 Skill AI Path. All Rights Reserved.</strong></p>
+        <p>Created by: Viresh Gendle | tech@skillaipath.com | skillaipath.com</p>
+        <p>Licensed for educational and internal business use. Attribution required when sharing. Commercial redistribution prohibited.</p>
+    </div>
+</body>
+</html>
