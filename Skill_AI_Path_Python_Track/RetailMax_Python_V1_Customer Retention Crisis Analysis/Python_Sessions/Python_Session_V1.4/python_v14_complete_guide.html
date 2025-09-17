@@ -843,6 +843,118 @@ Fashion              |  41.5% churn | Low Rating (★3.7)
   </ul>
 </div>
 
+<h3>Create orders_analyzed dataset with churn and geographic indicators</h3>
+
+<div class="code-block"><span class="code-comment"># Create orders_analyzed dataset with churn and geographic indicators</span>
+<span class="python-keyword">try</span>:
+    orders_analyzed = orders_df.<span class="python-function">copy</span>()
+    
+    <span class="code-comment"># Add churn indicators from customer_churn analysis</span>
+    churn_lookup = customer_churn[[<span class="python-string">'customer_id'</span>, <span class="python-string">'is_churned'</span>, <span class="python-string">'region'</span>, <span class="python-string">'total_clv'</span>]].<span class="python-function">copy</span>()
+    orders_analyzed = orders_analyzed.<span class="python-function">merge</span>(churn_lookup, on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>)
+    
+    <span class="code-comment"># Add geographic crisis indicators</span>
+    <span class="python-keyword">if</span> <span class="python-string">'hotspot_regions'</span> <span class="python-keyword">in</span> <span class="python-function">locals</span>():
+        regional_risk = hotspot_regions[[<span class="python-string">'region'</span>, <span class="python-string">'churn_rate'</span>]].<span class="python-function">rename</span>(columns={<span class="python-string">'churn_rate'</span>: <span class="python-string">'regional_churn_rate'</span>})
+        orders_analyzed = orders_analyzed.<span class="python-function">merge</span>(regional_risk, on=<span class="python-string">'region'</span>, how=<span class="python-string">'left'</span>)
+    <span class="python-keyword">elif</span> <span class="python-string">'significant_regions'</span> <span class="python-keyword">in</span> <span class="python-function">locals</span>():
+        regional_risk = significant_regions[[<span class="python-string">'region'</span>, <span class="python-string">'churn_rate'</span>]].<span class="python-function">rename</span>(columns={<span class="python-string">'churn_rate'</span>: <span class="python-string">'regional_churn_rate'</span>})
+        orders_analyzed = orders_analyzed.<span class="python-function">merge</span>(regional_risk, on=<span class="python-string">'region'</span>, how=<span class="python-string">'left'</span>)
+    
+    <span class="code-comment"># Add crisis month indicators</span>
+    <span class="python-keyword">if</span> <span class="python-string">'crisis_months'</span> <span class="python-keyword">in</span> <span class="python-function">locals</span>() <span class="python-keyword">and</span> <span class="python-function">len</span>(crisis_months) > 0:
+        orders_analyzed[<span class="python-string">'order_date'</span>] = pd.<span class="python-function">to_datetime</span>(orders_analyzed[<span class="python-string">'order_date'</span>])
+        orders_analyzed[<span class="python-string">'year_month'</span>] = orders_analyzed[<span class="python-string">'order_date'</span>].dt.<span class="python-function">to_period</span>(<span class="python-string">'M'</span>)
+        
+        crisis_periods = crisis_months[<span class="python-string">'year_month'</span>].<span class="python-function">tolist</span>()
+        orders_analyzed[<span class="python-string">'is_crisis_period'</span>] = orders_analyzed[<span class="python-string">'year_month'</span>].<span class="python-function">isin</span>(crisis_periods)
+    <span class="python-keyword">else</span>:
+        orders_analyzed[<span class="python-string">'is_crisis_period'</span>] = <span class="python-keyword">False</span>
+    
+    <span class="code-comment"># Add order risk scoring</span>
+    orders_analyzed[<span class="python-string">'order_risk_score'</span>] = (
+        (orders_analyzed[<span class="python-string">'is_churned'</span>].<span class="python-function">fillna</span>(<span class="python-keyword">False</span>).<span class="python-function">astype</span>(<span class="python-function">int</span>) * 0.4) +
+        (orders_analyzed.<span class="python-function">get</span>(<span class="python-string">'regional_churn_rate'</span>, 0).<span class="python-function">fillna</span>(0) / 100 * 0.3) +
+        (orders_analyzed[<span class="python-string">'is_crisis_period'</span>].<span class="python-function">astype</span>(<span class="python-function">int</span>) * 0.3)
+    )
+    
+    <span class="code-comment"># Save orders analyzed dataset</span>
+    <span class="python-keyword">import</span> os
+    os.<span class="python-function">makedirs</span>(<span class="python-string">"../processed_datasets"</span>, exist_ok=<span class="python-keyword">True</span>)
+    orders_analyzed.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/orders_analyzed.csv'</span>, index=<span class="python-keyword">False</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Saved orders_analyzed.csv: {len(orders_analyzed)} records"</span>)
+    
+    <span class="code-comment"># Create executive summary metrics for handover</span>
+    executive_metrics = pd.DataFrame({
+        <span class="python-string">'metric'</span>: [<span class="python-string">'Total Customers'</span>, <span class="python-string">'Churned Customers'</span>, <span class="python-string">'Overall Churn Rate'</span>, 
+                 <span class="python-string">'Geographic Hotspots'</span>, <span class="python-string">'Crisis Periods'</span>, <span class="python-string">'High-Risk Orders'</span>],
+        <span class="python-string">'value'</span>: [
+            <span class="python-function">len</span>(customer_churn),
+            customer_churn[<span class="python-string">'is_churned'</span>].<span class="python-function">sum</span>(),
+            <span class="python-string">f"{customer_churn['is_churned'].mean()*100:.1f}%"</span>,
+            <span class="python-function">len</span>(hotspot_regions) <span class="python-keyword">if</span> <span class="python-string">'hotspot_regions'</span> <span class="python-keyword">in</span> <span class="python-function">locals</span>() <span class="python-keyword">else</span> <span class="python-function">len</span>(significant_regions) <span class="python-keyword">if</span> <span class="python-string">'significant_regions'</span> <span class="python-keyword">in</span> <span class="python-function">locals</span>() <span class="python-keyword">else</span> 0,
+            <span class="python-function">len</span>(crisis_months) <span class="python-keyword">if</span> <span class="python-string">'crisis_months'</span> <span class="python-keyword">in</span> <span class="python-function">locals</span>() <span class="python-keyword">else</span> 0,
+            (orders_analyzed[<span class="python-string">'order_risk_score'</span>] > 0.7).<span class="python-function">sum</span>()
+        ]
+    })
+    
+    <span class="code-comment"># Save executive summary</span>
+    executive_metrics.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/executive_summary.csv'</span>, index=<span class="python-keyword">False</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Saved executive_summary.csv: {len(executive_metrics)} metrics"</span>)
+
+    <span class="python-function">print</span>(<span class="python-string">"\n🎯 ALL MODIFIED DATASETS READY FOR PYTHON_V15 REPORTING!"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"="</span> * 50)
+    <span class="python-function">print</span>(<span class="python-string">"📁 Check ../processed_datasets/ folder for:"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"    ✅ customers_processed.csv"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"    ✅ orders_analyzed.csv"</span>) 
+    <span class="python-function">print</span>(<span class="python-string">"    ✅ behavioral_insights.csv"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"    ✅ support_categorized.csv"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"    ✅ executive_summary.csv"</span>)
+
+<span class="python-keyword">except</span> Exception <span class="python-keyword">as</span> e:
+    <span class="python-function">print</span>(<span class="python-string">f"⚠️ Error creating orders_analyzed: {e}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">"Will create basic version..."</span>)
+    
+    <span class="code-comment"># Fallback: create basic orders_analyzed</span>
+    orders_analyzed = orders_df.<span class="python-function">copy</span>()
+    orders_analyzed[<span class="python-string">'is_churned'</span>] = <span class="python-keyword">False</span>
+    orders_analyzed[<span class="python-string">'order_risk_score'</span>] = 0.3
+    orders_analyzed[<span class="python-string">'is_crisis_period'</span>] = <span class="python-keyword">False</span>
+    
+    <span class="python-keyword">import</span> os
+    os.<span class="python-function">makedirs</span>(<span class="python-string">"../processed_datasets"</span>, exist_ok=<span class="python-keyword">True</span>)
+    orders_analyzed.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/orders_analyzed.csv'</span>, index=<span class="python-keyword">False</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Saved basic orders_analyzed.csv: {len(orders_analyzed)} records"</span>)</div>
+
+    <h4>Expected Output:</h4>
+        <div class="output-example"><pre>
+✅ Saved orders_analyzed.csv: 8000 records
+✅ Saved executive_summary.csv: 6 metrics
+
+🎯 ALL MODIFIED DATASETS READY FOR PYTHON_V15 REPORTING!
+==================================================
+📁 Check ../processed_datasets/ folder for:
+   ✅ customers_processed.csv
+   ✅ orders_analyzed.csv
+   ✅ behavioral_insights.csv
+   ✅ support_categorized.csv
+   ✅ executive_summary.csv
+        </pre></div>
+
+    <div class="info-box">
+    <h4>🗺️ GEOGRAPHIC & CRISIS INTELLIGENCE INTEGRATION</h4>
+    <p><strong>Final Processing Phase:</strong> Our geographic and temporal crisis analysis has revealed critical patterns about churn hotspots and crisis timing. This final processing step integrates these insights into our orders dataset, creating a comprehensive analytical foundation for executive decision-making.</p>
+    
+    <h4>🎯 Strategic Data Integration:</h4>
+    <ul>
+        <li><strong>Geographic Risk Scoring:</strong> Every order tagged with regional churn risk for predictive analysis</li>
+        <li><strong>Crisis Period Marking:</strong> Orders identified as occurring during retention crisis periods</li>
+        <li><strong>Churn Prediction:</strong> Order-level risk scoring enables proactive intervention</li>
+        <li><strong>Executive Summary:</strong> Key metrics packaged for board-level reporting</li>
+    </ul>
+    
+    <p><strong>Business Culmination:</strong> These final processed datasets represent the complete analytical intelligence needed for our executive reporting phase (V1.5), enabling sophisticated storytelling, interactive exploration, and strategic decision support.</p>
+</div>
 
     <div class="section">
         <h3>STEP 4C: Combined Geographic-Product Analysis</h3>

@@ -968,7 +968,71 @@ VIP Champions                       3.1                  0.6
         </div>
     </div>
 
+    <div class="info-box">
+    <h4>💎 CUSTOMER SEGMENTATION INTEGRATION FOR EXECUTIVE INTELLIGENCE</h4>
+    <p><strong>Strategic Enhancement:</strong> Our customer segmentation analysis has identified high-value segments and CLV calculations. To maximize the business impact of these insights, we now integrate this intelligence into our processed customer dataset for executive reporting and operational use.</p>
+    
+    <h4>🎯 Integration Benefits:</h4>
+    <ul>
+        <li><strong>Segment-Aware Reporting:</strong> V1.5 executive dashboard can filter and analyze by customer segments</li>
+        <li><strong>CLV-Driven Prioritization:</strong> Customer lifetime value enables investment decision support</li>
+        <li><strong>Risk Categorization:</strong> At-risk vs. VIP classification drives retention strategy focus</li>
+        <li><strong>Operational Handover:</strong> Processed data enables customer success teams to act on insights</li>
+    </ul>
+    
+    <p><strong>Executive Value:</strong> This enhancement transforms our customer database from basic demographics to a strategic intelligence asset, enabling data-driven retention investments and segment-specific strategies.</p>
+</div>
 
+    <h3>Update customers_processed.csv</h3>
+    <div class="code-block"><span class="code-comment"># Update customers_processed with segmentation data</span>
+<span class="python-keyword">try</span>:
+    <span class="code-comment"># First create customers_processed if it doesn't exist</span>
+    <span class="python-keyword">import</span> os
+    <span class="python-keyword">if</span> <span class="python-keyword">not</span> os.path.<span class="python-function">exists</span>(<span class="python-string">'../processed_datasets/customers_processed.csv'</span>):
+        customers_processed = customers_df.<span class="python-function">copy</span>()
+        customers_processed[<span class="python-string">'data_quality_score'</span>] = (
+            customers_processed.<span class="python-function">isnull</span>().<span class="python-function">sum</span>(axis=1) / <span class="python-function">len</span>(customers_processed.columns)
+        )
+        customers_processed[<span class="python-string">'is_complete_profile'</span>] = customers_processed[<span class="python-string">'data_quality_score'</span>] < 0.1
+        customers_processed.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/customers_processed.csv'</span>, index=<span class="python-keyword">False</span>)
+        <span class="python-function">print</span>(<span class="python-string">"✅ Created customers_processed.csv"</span>)
+    
+    <span class="code-comment"># Load and enhance with segmentation data</span>
+    customers_processed = pd.<span class="python-function">read_csv</span>(<span class="python-string">'../processed_datasets/customers_processed.csv'</span>)
+    
+    <span class="code-comment"># Use the actual column names from customer_segments_df</span>
+    segment_cols = [<span class="python-string">'customer_id'</span>, <span class="python-string">'customer_segment'</span>, <span class="python-string">'customer_lifetime_value'</span>, <span class="python-string">'current_status'</span>]
+    available_cols = [col <span class="python-keyword">for</span> col <span class="python-keyword">in</span> segment_cols <span class="python-keyword">if</span> col <span class="python-keyword">in</span> customer_segments_df.columns]
+    
+    <span class="python-keyword">if</span> available_cols:
+        customers_with_segments = customers_processed.<span class="python-function">merge</span>(
+            customer_segments_df[available_cols],
+            on=<span class="python-string">'customer_id'</span>, how=<span class="python-string">'left'</span>
+        )
+        
+        <span class="code-comment"># Fill missing values for customers without segments</span>
+        <span class="python-keyword">if</span> <span class="python-string">'customer_segment'</span> <span class="python-keyword">in</span> customers_with_segments.columns:
+            customers_with_segments[<span class="python-string">'customer_segment'</span>] = customers_with_segments[<span class="python-string">'customer_segment'</span>].<span class="python-function">fillna</span>(<span class="python-string">'Unknown'</span>)
+        <span class="python-keyword">if</span> <span class="python-string">'customer_lifetime_value'</span> <span class="python-keyword">in</span> customers_with_segments.columns:
+            customers_with_segments[<span class="python-string">'customer_lifetime_value'</span>] = customers_with_segments[<span class="python-string">'customer_lifetime_value'</span>].<span class="python-function">fillna</span>(0)
+        <span class="python-keyword">if</span> <span class="python-string">'current_status'</span> <span class="python-keyword">in</span> customers_with_segments.columns:
+            customers_with_segments[<span class="python-string">'current_status'</span>] = customers_with_segments[<span class="python-string">'current_status'</span>].<span class="python-function">fillna</span>(<span class="python-string">'Unknown'</span>)
+        
+        <span class="code-comment"># Save enhanced customers dataset</span>
+        customers_with_segments.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/customers_processed.csv'</span>, index=<span class="python-keyword">False</span>)
+        <span class="python-function">print</span>(<span class="python-string">f"✅ Updated customers_processed.csv with segments: {len(customers_with_segments)} records"</span>)
+    <span class="python-keyword">else</span>:
+        <span class="python-function">print</span>(<span class="python-string">"⚠️ No matching segmentation columns found"</span>)
+        
+<span class="python-keyword">except</span> Exception <span class="python-keyword">as</span> e:
+    <span class="python-function">print</span>(<span class="python-string">f"⚠️ Error updating customers_processed: {e}"</span>)</div>
+
+    <h4>Expected Segmentation Analysis Output:</h4>
+        <div class="output-example"><pre>
+✅ Updated customers_processed.csv with segments: 2000 records
+        </pre></div>
+
+        
     <h3>STEP 3C2: Geographic Value Distribution Analysis</h3>
         <p><strong>Analytical Purpose:</strong> Analyze the geographic distribution of valuable customers to identify regional opportunities and optimize resource allocation for retention efforts.</p>
         

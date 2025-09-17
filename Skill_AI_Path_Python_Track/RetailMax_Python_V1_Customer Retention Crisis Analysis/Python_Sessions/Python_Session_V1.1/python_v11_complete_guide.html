@@ -296,8 +296,8 @@
 
     <div class="business-question">
         <h3>📋 BUSINESS QUESTION: "What tools do we need to solve this crisis?"</h3>
-        <p><strong>Setup Objective:</strong> Establish professional Python environment capable of handling 1M+ customer records for retention crisis analysis</p>
-        <p><strong>Executive Context:</strong> Data Analyst needs immediate analytical capabilities to identify ₹18 crore revenue bleeding within 5 days</p>
+        <p><strong>Setup Objective:</strong> Establish professional Python environment capable of handling million customer records for retention crisis analysis</p>
+        <p><strong>Executive Context:</strong> Data Analyst needs immediate analytical capabilities to identify ₹9 crore revenue bleeding within 5 days</p>
     </div>
 
     <div class="section">
@@ -306,7 +306,6 @@
         <div class="objective-box">
             <h3>Why RetailMax Needs Advanced Analytics:</h3>
             <ul>
-                <li><strong>Scale Challenge:</strong> 1.2M customer records with millions of transactions</li>
                 <li><strong>Speed Requirement:</strong> CEO needs insights in 5 days, not 5 weeks</li>
                 <li><strong>Complexity Issue:</strong> Multi-dimensional analysis (customers, orders, behavior, support)</li>
                 <li><strong>Accuracy Demand:</strong> Wrong analysis = wrong decisions = more revenue loss</li>
@@ -436,6 +435,8 @@ RetailMax_Analytics/
 │   ├── 📁 reports/
 │   ├── 📁 charts/
 │   └── 📁 dashboards/
+│       |── 📁 streamlit_files
+├── 📁 processed_datasets/
 │
 └── 📄 README.md</div>
 
@@ -653,6 +654,8 @@ subprocess.check_call([sys.executable, <span class="python-string">"-m"</span>, 
         </div>
     </div>
 
+
+
     <div class="section">
         <h3>STEP 1D: Data Loading & Initial Connection Test</h3>
         <p><strong>Analytical Purpose:</strong> Establish connection to RetailMax datasets and verify data accessibility before beginning crisis analysis workflow.</p>
@@ -721,37 +724,101 @@ retailmax_data = <span class="python-function">load_retailmax_data</span>()
         <span class="python-function">print</span>(<span class="python-string">f"\n{name.upper()} - First 3 rows:"</span>)
         <span class="python-function">print</span>(df.<span class="python-function">head</span>(3))
 <span class="python-keyword">else</span>:
-    <span class="python-function">print</span>(<span class="python-string">"⚠️  DATA LOADING ISSUES - Check file paths and permissions"</span>)</div>
+    <span class="python-function">print</span>(<span class="python-string">"⚠️  DATA LOADING ISSUES - Check file paths and permissions"</span>)
+
+<span class="python-function">os.makedirs</span>(<span class="python-string">"../processed_datasets"</span>, exist_ok=<span class="python-keyword">True</span>)
+
+<span class="code-comment"># Save cleaned customers dataset</span>
+<span class="python-keyword">if</span> <span class="python-string">'customers'</span> <span class="python-keyword">in</span> retailmax_data:
+    customers_processed = retailmax_data[<span class="python-string">'customers'</span>].<span class="python-function">copy</span>()
+    <span class="code-comment"># Add basic data quality flags</span>
+    customers_processed[<span class="python-string">'data_quality_score'</span>] = (
+        customers_processed.<span class="python-function">isnull</span>().<span class="python-function">sum</span>(axis=1) / <span class="python-function">len</span>(customers_processed.columns)
+    )
+    customers_processed[<span class="python-string">'is_complete_profile'</span>] = customers_processed[<span class="python-string">'data_quality_score'</span>] < 0.1
+    
+    <span class="code-comment"># Save processed customers</span>
+    customers_processed.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/customers_processed.csv'</span>, index=<span class="python-keyword">False</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Saved customers_processed.csv: {len(customers_processed)} records"</span>)
+</div>
 
         <h4>Expected Data Loading Output:</h4>
-        <div class="output-example">🔍 LOADING RETAILMAX CRISIS DATASETS <br>
-            ================================================== <br>
-            ✅ CUSTOMERS: 2,000 records × 9 columns
-               Memory usage: 0.9 MB <br>
-            ✅ ORDERS: 8,000 records × 12 columns
-               Memory usage: 3.1 MB <br>
-            ✅ BEHAVIOR: 12,000 records × 15 columns
-               Memory usage: 4.4 MB <br>
-            ✅ SUPPORT: 399 records × 7 columns
-               Memory usage: 0.1 MB <br>
-            ✅ BILLING_EVENTS: 3,875 records × 6 columns
-               Memory usage: 1.2 MB <br>
-            ✅ CAMPAIGN_PERFORMANCE: 25 records × 8 columns
-               Memory usage: 0.0 MB <br>
-            ✅ CAMPAIGNS: 25 records × 8 columns
-               Memory usage: 0.0 MB <br>
-            ✅ CUSTOMER_FEEDBACK: 2,400 records × 6 columns
-               Memory usage: 0.8 MB <br>
-            ✅ PRODUCT_CATALOG: 300 records × 5 columns
-               Memory usage: 0.1 MB <br>
-            ✅ SESSIONS: 12,000 records × 7 columns
-               Memory usage: 3.8 MB <br>
-            ✅ TRANSACTIONS: 8,000 records × 8 columns
-               Memory usage: 2.9 MB <br>
-            ✅ CHURN_LABELS: 2,000 records × 3 columns
-               Memory usage: 0.3 MB <br>
-            ================================================== <br>
-            📊 TOTAL DATASETS LOADED: 12/12</div>
+        <div class="output-example"> <pre>
+🔍 LOADING RETAILMAX CRISIS DATASETS <br>
+================================================== <br>
+✅ CUSTOMERS: 2,000 records × 9 columns
+    Memory usage: 0.9 MB <br>
+✅ ORDERS: 8,000 records × 12 columns
+    Memory usage: 3.1 MB <br>
+✅ BEHAVIOR: 12,000 records × 15 columns
+    Memory usage: 4.4 MB <br>
+✅ SUPPORT: 399 records × 7 columns
+    Memory usage: 0.1 MB <br>
+✅ BILLING_EVENTS: 3,875 records × 6 columns
+    Memory usage: 1.2 MB <br>
+✅ CAMPAIGN_PERFORMANCE: 25 records × 8 columns
+    Memory usage: 0.0 MB <br>
+✅ CAMPAIGNS: 25 records × 8 columns
+    Memory usage: 0.0 MB <br>
+✅ CUSTOMER_FEEDBACK: 2,400 records × 6 columns
+    Memory usage: 0.8 MB <br>
+✅ PRODUCT_CATALOG: 300 records × 5 columns
+    Memory usage: 0.1 MB <br>
+✅ SESSIONS: 12,000 records × 7 columns
+    Memory usage: 3.8 MB <br>
+✅ TRANSACTIONS: 8,000 records × 8 columns
+    Memory usage: 2.9 MB <br>
+✅ CHURN_LABELS: 2,000 records × 3 columns
+    Memory usage: 0.3 MB <br>
+================================================== <br>
+📊 TOTAL DATASETS LOADED: 12/12
+
+📋 SAMPLE DATA PREVIEW:
+
+CUSTOMERS - First 3 rows:
+   customer_id             name  age  gender                    email  \
+0  CUST_000001       Anvi Konda   65  Female  harshchahal@example.net   
+1  CUST_000002     Brandon Hall   61   Other    onikannan@example.com   
+2  CUST_000003  Abigail Shaffer   20    Male     joshua35@example.org   
+
+             phone    registration_date loyalty_status    region  
+0  +91-78024-39256  2023-08-02 03:01:00         Bronze  Ludhiana  
+1  +91-99234-81482  2020-10-12 23:06:00           Gold    Jaipur  
+2  +91-73070-38657  2020-06-27 18:27:00         Bronze     Delhi  
+
+ORDERS - First 3 rows:
+       order_id  customer_id           order_date product_category  \
+0  TXN_00000001  CUST_000883  2023-01-28 14:17:00    Home & Living   
+1  TXN_00000002  CUST_000758  2023-11-29 12:46:00          Fashion   
+2  TXN_00000003  CUST_001901  2023-05-31 06:25:00      Electronics   
+
+   order_value  quantity  discount_amount payment_method  delivery_days  \
+0        23162         2          5440.89    Credit Card              5   
+1         6943         1           630.69    Credit Card              3   
+2       124447         2         16843.49    Credit Card              3   
+
+  order_status  rating  is_repeat_customer  
+0    Delivered     2.0                   0  
+1    Delivered     4.0                   0  
+2    Delivered     4.0                   0  
+✅ Saved customers_processed.csv: 2000 records</pre></div>
+
+
+        <div class="info-box">
+    <h4>🔄 DATA PREPARATION FOR REPORTING PIPELINE</h4>
+    <p><strong>Why we're processing data here:</strong> The above Step 1D not only loads and validates our datasets, but also begins preparing processed versions for our final executive reporting phase (V1.5). This creates a clean data foundation that will be enhanced through subsequent analysis phases.</p>
+    
+    <h4>📁 Processing Pipeline Overview:</h4>
+    <ul>
+        <li><strong>V1.1 (Current):</strong> Load, validate, and create basic processed customer data</li>
+        <li><strong>V1.2:</strong> Add behavioral insights and support categorization</li>
+        <li><strong>V1.3:</strong> Enhance with customer segmentation and CLV data</li>
+        <li><strong>V1.4:</strong> Complete with geographic and churn analysis</li>
+        <li><strong>V1.5:</strong> Use all processed datasets for executive storytelling</li>
+    </ul>
+    
+    <p><strong>Business Value:</strong> This approach ensures our final executive dashboard has access to clean, analyzed data rather than raw datasets, enabling sophisticated reporting and insights.</p>
+</div>
 
         <div class="insights-box">
             <h4>🎯 WHY Data Loading Test is Essential:</h4>

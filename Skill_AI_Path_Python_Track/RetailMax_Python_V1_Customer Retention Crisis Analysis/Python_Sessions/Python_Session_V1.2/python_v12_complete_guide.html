@@ -322,8 +322,8 @@
 
     <div class="business-question">
         <h3>🕵️ BUSINESS QUESTION: "What is the data telling us about the customer retention crisis?"</h3>
-        <p><strong>Detective Objective:</strong> Systematic investigation of RetailMax's 1M+ customer records to identify retention crisis patterns and root causes</p>
-        <p><strong>Executive Context:</strong> Transform raw data into actionable intelligence that explains ₹18 crore revenue bleeding</p>
+        <p><strong>Detective Objective:</strong> Systematic investigation of RetailMax's customer records to identify retention crisis patterns and root causes</p>
+        <p><strong>Executive Context:</strong> Transform raw data into actionable intelligence that explains revenue bleeding</p>
     </div>
 
     <div class="section">
@@ -334,7 +334,7 @@
             <ul>
                 <li><strong>Theory vs Reality:</strong> Marketing Head thinks pricing is the issue, Customer Success suspects service quality, Product believes competition - who is right?</li>
                 <li><strong>Hidden Patterns:</strong> Customer behavior contains clues invisible to human observation but clear to analytical investigation</li>
-                <li><strong>Evidence-Based Decisions:</strong> ₹18 crore recovery strategies must be based on data evidence, not executive intuition</li>
+                <li><strong>Evidence-Based Decisions:</strong> Crisis recovery strategies must be based on data evidence, not executive intuition</li>
                 <li><strong>Crisis Prevention:</strong> Understanding current patterns prevents future retention crises</li>
             </ul>
         </div>
@@ -600,36 +600,33 @@ datasets = {}
         </div>
 
         <div class="insights-box">
-            <h4>🎯 WHY Data Quality Audit is Critical:</h4>
-            <p>One missing data issue in discount_amount could lead to wrong conclusions about pricing strategies. Professional analysts always audit before analyzing to prevent costly business mistakes.</p>
-            
-            <h4>🔍 WHAT Quality Audit Reveals:</h4>
-            <ul>
-                <!-- <li><strong>Scale Confirmation:</strong> 11.9M records across 4 datasets confirm enterprise-scale analysis</li> -->
-                <li><strong>Data Completeness:</strong> Most data complete, with one discount field needing attention</li>
-                <li><strong>Memory Requirements:</strong> 456MB orders table requires careful handling</li>
-                <li><strong>Data Integrity:</strong> No duplicates indicates clean data collection processes</li>
-            </ul>
-            
-            <h4>💡 DETECTIVE INSIGHTS:</h4>
-            <ul>
-                <li><strong>Missing Discounts:</strong> 12.4% missing discount data might indicate pricing strategy changes</li>
-                <li><strong>Clean Structure:</strong> Well-organized datasets suggest systematic data collection</li>
-                <li><strong>Analysis Ready:</strong> High data quality enables confident pattern detection</li>
-                <li><strong>Professional Grade:</strong> Enterprise-level data organization supports business decisions</li>
-            </ul>
-        </div>
+    <h4>🎯 WHY Data Quality Audit is Critical:</h4>
+    <p>A critical data issue, like the 25.1% missing 'resolution_time_hours' in the support data, could completely prevent the analysis of customer service efficiency. Professional analysts always audit data first to ensure their conclusions are built on a solid foundation.</p>
+    <h4>🔍 WHAT Quality Audit Reveals:</h4>
+    <ul>
+        <li><strong>Scale Confirmation:</strong> 51,024 records across 12 datasets confirm a comprehensive data environment.</li>
+        <li><strong>Data Completeness:</strong> Most datasets are clean, but the support dataset requires immediate attention for missing resolution times.</li>
+        <li><strong>Memory Requirements:</strong> The total memory footprint is small (largest dataset is 4.4MB), indicating no special hardware is needed for analysis.</li>
+        <li><strong>Data Integrity:</strong> No duplicates were found, which suggests robust and clean data collection processes.</li>
+    </ul>
+    <h4>💡 DETECTIVE INSIGHTS:</h4>
+    <ul>
+        <li><strong>Missing Resolution Times:</strong> 25.1% of support tickets are missing a resolution time, which could mean tickets are still open or that data tracking is failing.</li>
+        <li><strong>Clean Structure:</strong> The well-organized datasets suggest that data governance and collection are generally effective.</li>
+        <li><strong>Analysis Readiness:</strong> Overall data quality is high, enabling confident analysis once the support data is addressed.</li>
+        <li><strong>Minor Cleaning Needed:</strong> The audit confirms the project is in good shape and only requires minor, targeted cleaning.</li>
+    </ul>
+</div>
+<div class="learning-tip">
+    <h4>✅ Key Learning Points:</h4>
+    <ul>
+        <li><strong>Audit First:</strong> Always check data quality before analysis to prevent drawing incorrect conclusions.</li>
+        <li><strong>Missing Data Impact:</strong> Even one critical missing field can derail an entire analysis objective.</li>
+        <li><strong>Memory Awareness:</strong> Check memory usage to anticipate computational needs and avoid performance bottlenecks.</li>
+        <li><strong>Business Context:</strong> Missing resolution times might point to a process failure in the support department, not just a data error.</li>
+    </ul>
+</div>
 
-        <div class="learning-tip">
-            <h4>✅ Key Learning Points:</h4>
-            <ul>
-                <li><strong>Audit First:</strong> Always check data quality before analysis to prevent wrong conclusions</li>
-                <li><strong>Missing Data Impact:</strong> 10%+ missing data can skew analysis results</li>
-                <li><strong>Memory Awareness:</strong> Large datasets require memory monitoring and optimization</li>
-                <li><strong>Business Context:</strong> Missing discount data might indicate strategic changes, not errors</li>
-            </ul>
-        </div>
-    </div>
 
     <div class="section">
         <h3>STEP 2B: Customer Behavior Pattern Analysis</h3>
@@ -884,6 +881,119 @@ INFO: Most recent order date is 2024-03-14. Using dynamic churn cutoff date: 202
             </ul>
         </div>
     </div>
+
+    <div class="section">
+        <h3>STEP 2B2: Consolidate Behavioral & Support Insights</h3>
+        <p><strong>Detective Purpose:</strong> To synthesize fragmented customer data into structured datasets. This will enable a unified analysis of how purchasing behavior and support interactions collectively contribute to the churn crisis.</p>
+</div>
+
+<div class="code-block">
+<span class="code-comment"># Step 3: Dataset Creation and Export
+# OBJECTIVE: Generate processed datasets from analysis results
+# BUSINESS VALUE: Create actionable datasets for downstream analysis</span>
+
+<span class="code-comment"># Create behavioral insights dataset from the analysis results</span>  
+<span class="python-keyword">if</span> <span class="python-function">len</span>(datasets) >= 2 <span class="python-keyword">and</span> <span class="python-string">'customer_insights'</span> <span class="python-keyword">in</span> <span class="python-function">locals</span>():
+    <span class="python-function">print</span>(<span class="python-string">"📊 Creating behavioral insights from customer analysis..."</span>)
+    
+    <span class="code-comment"># Use the latest order date in the dataset as our analysis reference point</span>
+    analysis_date = pd.<span class="python-function">to_datetime</span>(customer_insights[<span class="python-string">'last_order'</span>]).<span class="python-function">max</span>()
+    <span class="python-function">print</span>(<span class="python-string">f"📅 Using analysis date: {analysis_date.date()} (latest order in dataset)"</span>)
+    
+    <span class="code-comment"># Calculate proper engagement levels based on actual behavior metrics</span>
+    <span class="python-keyword">def</span> <span class="python-function">calculate_engagement_level</span>(row):
+        total_orders = row[<span class="python-string">'order_count'</span>]
+        days_since_last = (analysis_date - pd.<span class="python-function">to_datetime</span>(row[<span class="python-string">'last_order'</span>])).<span class="python-function">days</span>
+        
+        <span class="python-keyword">if</span> total_orders >= 4 <span class="python-keyword">and</span> days_since_last <= 90:
+            <span class="python-keyword">return</span> <span class="python-string">'High'</span>
+        <span class="python-keyword">elif</span> total_orders >= 3 <span class="python-keyword">and</span> days_since_last <= 180:
+            <span class="python-keyword">return</span> <span class="python-string">'Medium'</span>
+        <span class="python-keyword">elif</span> total_orders >= 2 <span class="python-keyword">and</span> days_since_last <= 365:
+            <span class="python-keyword">return</span> <span class="python-string">'Low'</span>
+        <span class="python-keyword">else</span>:
+            <span class="python-keyword">return</span> <span class="python-string">'Very Low'</span>
+    
+    <span class="code-comment"># Calculate churn risk score based on actual metrics</span>
+    <span class="python-keyword">def</span> <span class="python-function">calculate_churn_risk</span>(row):
+        days_since_last = (analysis_date - pd.<span class="python-function">to_datetime</span>(row[<span class="python-string">'last_order'</span>])).<span class="python-function">days</span>
+        total_orders = row[<span class="python-string">'order_count'</span>]
+        
+        <span class="code-comment"># Higher risk = more days since last order, fewer total orders</span>
+        recency_risk = <span class="python-function">min</span>(days_since_last / 365, 1.0)  <span class="code-comment"># Cap at 1.0</span>
+        frequency_risk = <span class="python-function">max</span>(1 - (total_orders / 8), 0)  <span class="code-comment"># More orders = lower risk (cap at 8 orders)</span>
+        
+        <span class="python-keyword">return</span> <span class="python-function">round</span>((recency_risk * 0.7) + (frequency_risk * 0.3), 3)
+    
+    <span class="code-comment"># Create behavioral insights DataFrame using actual customer_insights data</span>
+    behavioral_insights = pd.<span class="python-function">DataFrame</span>({
+        <span class="python-string">'customer_id'</span>: customer_insights[<span class="python-string">'customer_id'</span>],
+        <span class="python-string">'is_churned'</span>: customer_insights[<span class="python-string">'is_churned'</span>],
+        <span class="python-string">'churn_risk_score'</span>: customer_insights.<span class="python-function">apply</span>(calculate_churn_risk, axis=1),
+        <span class="python-string">'behavior_segment'</span>: customer_insights[<span class="python-string">'value_segment'</span>],
+        <span class="python-string">'total_orders'</span>: customer_insights[<span class="python-string">'order_count'</span>],
+        <span class="python-string">'avg_order_value'</span>: customer_insights[<span class="python-string">'avg_order_value'</span>],
+        <span class="python-string">'lifetime_value'</span>: customer_insights[<span class="python-string">'total_value'</span>],
+        <span class="python-string">'engagement_level'</span>: customer_insights.<span class="python-function">apply</span>(calculate_engagement_level, axis=1),
+        <span class="python-string">'days_since_last_order'</span>: customer_insights.<span class="python-function">apply</span>(<span class="python-keyword">lambda</span> x: (analysis_date - pd.<span class="python-function">to_datetime</span>(x[<span class="python-string">'last_order'</span>])).<span class="python-function">days</span>, axis=1),
+        <span class="python-string">'customer_lifetime_days'</span>: customer_insights[<span class="python-string">'customer_lifetime_days'</span>],
+        <span class="python-string">'support_tickets'</span>: customer_insights[<span class="python-string">'ticket_count'</span>],
+        <span class="python-string">'high_priority_tickets'</span>: customer_insights[<span class="python-string">'high_priority_tickets'</span>]
+    })
+    
+    <span class="code-comment"># Create output directory and save</span>
+    <span class="python-keyword">import</span> os
+    os.<span class="python-function">makedirs</span>(<span class="python-string">"../processed_datasets"</span>, exist_ok=<span class="python-keyword">True</span>)
+    behavioral_insights.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/behavioral_insights.csv'</span>, index=<span class="python-keyword">False</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Saved behavioral_insights.csv: {len(behavioral_insights)} records"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"📊 Engagement distribution: {behavioral_insights['engagement_level'].value_counts().to_dict()}"</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"🎯 Churn risk summary: High (>0.7): {(behavioral_insights['churn_risk_score'] > 0.7).sum()}, Medium (0.3-0.7): {((behavioral_insights['churn_risk_score'] >= 0.3) & (behavioral_insights['churn_risk_score'] <= 0.7)).sum()}, Low (<0.3): {(behavioral_insights['churn_risk_score'] < 0.3).sum()}"</span>)
+
+<span class="code-comment"># Create support categorized dataset using CORRECT column names</span>
+<span class="python-keyword">if</span> <span class="python-string">'support'</span> <span class="python-keyword">in</span> datasets:
+    support_categorized = datasets[<span class="python-string">'support'</span>].<span class="python-function">copy</span>()
+    
+    <span class="code-comment"># Add root cause categories using the correct column name 'issue_type'</span>
+    support_categorized[<span class="python-string">'root_cause_category'</span>] = support_categorized[<span class="python-string">'issue_type'</span>].<span class="python-function">fillna</span>(<span class="python-string">'Unknown'</span>)
+    support_categorized[<span class="python-string">'priority_level'</span>] = support_categorized[<span class="python-string">'priority'</span>].<span class="python-function">fillna</span>(<span class="python-string">'Medium'</span>)
+    support_categorized[<span class="python-string">'resolution_status'</span>] = np.<span class="python-function">where</span>(
+        support_categorized[<span class="python-string">'resolution_time_hours'</span>].<span class="python-function">isnull</span>(), <span class="python-string">'Unresolved'</span>, <span class="python-string">'Resolved'</span>
+    )
+    support_categorized[<span class="python-string">'urgency_score'</span>] = np.<span class="python-function">where</span>(
+        support_categorized[<span class="python-string">'priority'</span>] == <span class="python-string">'High'</span>, 3,
+        np.<span class="python-function">where</span>(support_categorized[<span class="python-string">'priority'</span>] == <span class="python-string">'Medium'</span>, 2, 1)
+    )
+    
+    <span class="code-comment"># Save support categorized</span>
+    support_categorized.<span class="python-function">to_csv</span>(<span class="python-string">'../processed_datasets/support_categorized.csv'</span>, index=<span class="python-keyword">False</span>)
+    <span class="python-function">print</span>(<span class="python-string">f"✅ Saved support_categorized.csv: {len(support_categorized)} records"</span>)
+</div>
+
+<h4>Expected Output:</h4>
+        <div class="output-example"><pre>
+📊 Creating behavioral insights from customer analysis...
+📅 Using analysis date: 2024-03-14 (latest order in dataset)
+✅ Saved behavioral_insights.csv: 1949 records
+📊 Engagement distribution: {'High': 807, 'Medium': 573, 'Low': 420, 'Very Low': 149}
+🎯 Churn risk summary: High (>0.7): 140, Medium (0.3-0.7): 804, Low (<0.3): 1005
+✅ Saved support_categorized.csv: 399 records
+        </pre></div>
+
+        <div class="info-box">
+    <h4>📊 BEHAVIORAL INSIGHTS EXTRACTION FOR EXECUTIVE REPORTING</h4>
+    <p><strong>Strategic Context:</strong> While our analysis reveals valuable behavioral patterns, we also need to prepare structured datasets for our upcoming executive dashboard (V1.5). The following code extracts key behavioral insights and support categorization data that will power interactive executive visualizations.</p>
+    
+    <h4>🎯 Why This Processing Matters:</h4>
+    <ul>
+        <li><strong>Executive Dashboard Needs:</strong> V1.5 requires structured behavioral metrics, not just analysis output</li>
+        <li><strong>Support Categorization:</strong> Raw support tickets need root cause tagging for executive insights</li>
+        <li><strong>Behavioral Scoring:</strong> Customer engagement levels enable targeted retention strategies</li>
+        <li><strong>Data Integration:</strong> Processed datasets allow seamless integration across all analysis phases</li>
+    </ul>
+    
+    <p><strong>Business Impact:</strong> These processed datasets enable executives to drill down from high-level insights to customer-specific actions, transforming analysis into executable strategy.</p>
+</div>
+
 
     <div class="section">
         <h3>STEP 2C: Seasonal & Temporal Pattern Investigation</h3>
@@ -1715,6 +1825,83 @@ INFO: Most recent order date is 2024-03-14. Using dynamic churn cutoff date: 202
             </ul>
         </div>
 
+    
+
+        <div class="summary-section">
+    <h2>📋 V1.2 COMPREHENSIVE SUMMARY</h2>
+    <h3>🔍 DATA DETECTIVE ACHIEVEMENTS</h3>
+    <div class="validation-box">
+        <h4>Investigation Completed:</h4>
+        <ul>
+            <li><strong>Data Quality Audit:</strong> Comprehensive assessment of 51,024 records across 12 datasets</li>
+            <li><strong>Customer Behavior Patterns:</strong> 17.0% churn rate identified with clear behavioral differences</li>
+            <li><strong>Crisis Timeline:</strong> March 2024 trigger point discovered with a 53% monthly customer decline</li>
+            <li><strong>Financial Impact:</strong> ₹6.6 Crores lost revenue quantified against a ₹52.1 Crores active portfolio</li>
+            <li><strong>Executive Visualizations:</strong> Board-ready dashboard created for strategic communication</li>
+        </ul>
+    </div>
+    <h3>💡 STRATEGIC BUSINESS INTELLIGENCE</h3>
+    <div class="crisis-insight">
+        <h4>Critical Discoveries:</h4>
+        <ul>
+            <li><strong>Crisis Magnitude:</strong> 17.0% churn rate with a sharp recent acceleration poses a serious threat</li>
+            <li><strong>Value Segmentation:</strong> Low-Value customers churn at an alarming 77.8%, while VIPs churn at only 13.6%</li>
+            <li><strong>Behavioral Gaps:</strong> Loyal customers order 65.1% more frequently and have a 161.7% longer customer lifetime</li>
+            <li><strong>Timeline Insight:</strong> The sharp March 2024 decline suggests a specific trigger event for the crisis</li>
+            <li><strong>Seasonal Factor:</strong> High seasonal variation of 70.3% is a major factor in retention challenges</li>
+        </ul>
+    </div>
+    <h3>🔧 ANALYTICAL SKILLS MASTERED</h3>
+    <div class="learning-tip">
+        <h4>Professional Data Detective Competencies:</h4>
+        <ul>
+            <li><strong>Quality Assessment:</strong> Systematic data audit with business impact evaluation</li>
+            <li><strong>Pattern Recognition:</strong> Behavioral analysis comparing churned vs loyal segments</li>
+            <li><strong>Temporal Analysis:</strong> Time-series investigation to identify crisis timeline</li>
+            <li><strong>Statistical Insights:</strong> Comparative analysis revealing actionable differences</li>
+            <li><strong>Executive Communication:</strong> Professional visualization and reporting skills</li>
+        </ul>
+    </div>
+    <div class="final-output">
+        <h3>🎯 V1.2 DELIVERABLE STATUS</h3>
+        <table class="output-table">
+            <thead>
+                <tr>
+                    <th>Deliverable</th>
+                    <th>Status</th>
+                    <th>Business Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Data Quality Audit</td>
+                    <td>✅ COMPLETE</td>
+                    <td>Confidence in decisions impacting ₹52.1 Cr portfolio</td>
+                </tr>
+                <tr>
+                    <td>Customer Behavior Analysis</td>
+                    <td>✅ COMPLETE</td>
+                    <td>17.0% churn rate and root cause patterns identified</td>
+                </tr>
+                <tr>
+                    <td>Crisis Timeline</td>
+                    <td>✅ COMPLETE</td>
+                    <td>March 2024 trigger point discovered</td>
+                </tr>
+                <tr>
+                    <td>Executive Dashboard</td>
+                    <td>✅ COMPLETE</td>
+                    <td>Board-ready strategic communication</td>
+                </tr>
+                <tr>
+                    <td>Quality Report</td>
+                    <td>✅ COMPLETE</td>
+                    <td>Ongoing analytical reliability assured</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
         <h3>🚀 NEXT STEPS PREPARATION</h3>
         <div class="objective-box">
             <h4>Foundation for V1.3 - Customer Segmentation & Lifetime Value:</h4>
@@ -1723,56 +1910,17 @@ INFO: Most recent order date is 2024-03-14. Using dynamic churn cutoff date: 202
             <p><strong>Business Context:</strong> Crisis understood, now need precision targeting for ₹18 crore recovery</p>
             <p><strong>Analytical Foundation:</strong> Data quality verified, patterns discovered, timeline established</p>
         </div>
-
-        <div class="final-output">
-            <h3>🎯 V1.2 DELIVERABLE STATUS</h3>
-            <table class="output-table">
-                <thead>
-                    <tr>
-                        <th>Deliverable</th>
-                        <th>Status</th>
-                        <th>Business Value</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Data Quality Audit</td>
-                        <td>✅ COMPLETE</td>
-                        <td>Confidence in ₹18 crore decisions</td>
-                    </tr>
-                    <tr>
-                        <td>Customer Behavior Analysis</td>
-                        <td>✅ COMPLETE</td>
-                        <td>55% churn rate and patterns identified</td>
-                    </tr>
-                    <tr>
-                        <td>Crisis Timeline</td>
-                        <td>✅ COMPLETE</td>
-                        <td>March 2024 trigger point discovered</td>
-                    </tr>
-                    <tr>
-                        <td>Executive Dashboard</td>
-                        <td>✅ COMPLETE</td>
-                        <td>Board-ready strategic communication</td>
-                    </tr>
-                    <tr>
-                        <td>Quality Report</td>
-                        <td>✅ COMPLETE</td>
-                        <td>Ongoing analytical reliability assured</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="detective-box">
-            <h3>🕵️ DETECTIVE'S CASE SUMMARY</h3>
-            <p><strong>The Case:</strong> RetailMax customer retention crisis with ₹18 crore revenue at risk</p>
-            <p><strong>The Evidence:</strong> 11.9M records across customer, order, behavior, and support datasets</p>
-            <p><strong>The Breakthrough:</strong> March 2024 trigger event caused 55% churn rate with clear behavioral patterns</p>
-            <p><strong>The Suspects:</strong> Value-based differences suggest service/engagement issues for low-value customers</p>
-            <p><strong>Next Investigation:</strong> Deep customer segmentation to identify high-value retention targets</p>
-        </div>
+        
+    <div class="detective-box">
+        <h3>🕵️ DETECTIVE'S CASE SUMMARY</h3>
+        <p><strong>The Case:</strong> RetailMax customer retention crisis with ₹6.6 Crores revenue at risk</p>
+        <p><strong>The Evidence:</strong> 51,024 records across customer, order, behavior, and support datasets</p>
+        <p><strong>The Breakthrough:</strong> A March 2024 trigger event accelerated a crisis, leading to a 17.0% overall churn rate</p>
+        <p><strong>The Suspects:</strong> The Low-Value customer segment is the most vulnerable, with a 77.8% churn rate</p>
+        <p><strong>Next Investigation:</strong> Deep customer segmentation to identify high-value retention targets</p>
     </div>
+</div>
+
 
     <div class="footer">
         <p><strong>© 2025 Skill AI Path. All Rights Reserved.</strong></p>
